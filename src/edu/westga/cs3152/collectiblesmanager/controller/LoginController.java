@@ -1,0 +1,51 @@
+package edu.westga.cs3152.collectiblesmanager.controller;
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+import edu.westga.cs3152.collectiblesmanager.Main;
+import edu.westga.cs3152.collectiblesmanager.model.LoginManager;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.stage.Stage;
+
+/** 
+ * Controls the login screen
+ * 
+ * @author Steven Kight
+ * @version Fall 2022
+ */
+public class LoginController {
+	
+	private static final String GUI_FXML = "../view/MainPage.fxml";
+	
+	private Stage stage;
+	
+	@FXML private TextField user;
+	@FXML private TextField password;
+	
+	@FXML
+	private void validCredentials(ActionEvent event) throws IOException, SQLException {
+		
+		if (this.crossreferenceCredentials()) {
+			Parent root = FXMLLoader.load(getClass().getResource(GUI_FXML));
+			Scene scene = new Scene(root);
+			
+			this.stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+			this.stage.setScene(scene);
+		
+			this.stage.show();
+		}
+		
+	}
+
+	private boolean crossreferenceCredentials() throws SQLException {
+		return LoginManager.authorize(this.user.getText(), this.password.getText());
+	}
+}
