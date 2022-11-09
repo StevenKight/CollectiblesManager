@@ -5,7 +5,10 @@ import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
 import java.util.Collection;
+
+import edu.westga.cs3152.collectiblesmanager.Main;
 
 public class LoginManager {
 	
@@ -30,7 +33,9 @@ public class LoginManager {
                 username = rs.getString("username");
                 
                 if (inputedUsername.equals(username) && inputedPassword.equals(rs.getString("userPassword"))) {
-                	userCollection();
+                	
+                	collection = new ArrayList<Collectible>();
+                	
                 	return true;
                 }
                 
@@ -71,9 +76,7 @@ public class LoginManager {
      */
     public static Connection connect() {
     	
-    	// TODO Filename other places
-    	String filename = "collectiblesDatabase.db";
-		String databaseFile = System.getProperty("user.dir") + "\\sqlite\\" + filename;
+		String databaseFile = System.getProperty("user.dir") + "\\sqlite\\" + Main.getDatabaseDb();
     	
     	Connection connection = null;
     	

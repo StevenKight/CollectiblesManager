@@ -1,15 +1,11 @@
 package edu.westga.cs3152.collectiblesmanager;
 
 import java.io.IOException;
-import java.sql.Connection;
-import java.sql.DriverManager;
 
-import edu.westga.cs3152.collectiblesmanager.model.LoginManager;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
 /**
@@ -22,6 +18,12 @@ public class Main extends Application {
 
 	private static final String WINDOW_TITLE = "Collectibles Manager by Steven Kight";
 	private static final String GUI_FXML = "view/Login.fxml";
+	private static final String DATABASE_DB = "collectiblesDatabase.db";
+	
+	// TODO Should I do this?
+	public static String getDatabaseDb() {
+		return DATABASE_DB;
+	}
 
 	@Override
 	public void start(Stage primaryStage) {

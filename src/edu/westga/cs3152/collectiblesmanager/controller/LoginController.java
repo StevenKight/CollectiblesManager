@@ -1,10 +1,8 @@
 package edu.westga.cs3152.collectiblesmanager.controller;
+
 import java.io.IOException;
 import java.sql.SQLException;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
-import edu.westga.cs3152.collectiblesmanager.Main;
 import edu.westga.cs3152.collectiblesmanager.model.LoginManager;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -12,7 +10,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
+import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 /** 

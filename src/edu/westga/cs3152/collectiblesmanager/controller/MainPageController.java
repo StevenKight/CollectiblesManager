@@ -3,7 +3,6 @@ package edu.westga.cs3152.collectiblesmanager.controller;
 import java.io.IOException;
 import java.sql.SQLException;
 
-import edu.westga.cs3152.collectiblesmanager.Main;
 import edu.westga.cs3152.collectiblesmanager.model.Collectible;
 import edu.westga.cs3152.collectiblesmanager.model.LoginManager;
 import javafx.event.ActionEvent;
