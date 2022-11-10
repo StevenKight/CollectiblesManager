@@ -9,11 +9,11 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox xmlns="http://javafx.com/javafx/18.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.westga.cs3152.collectiblesmanager.controller.AddPageController">
+<VBox prefHeight="400.0" prefWidth="400.0" xmlns="http://javafx.com/javafx/18.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.westga.cs3152.collectiblesmanager.controller.AddPageController">
    <children>
       <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="400.0" prefWidth="400.0" VBox.vgrow="ALWAYS">
          <children>
-            <ToolBar fx:id="toolBar" prefHeight="40.0" prefWidth="400.0"/>
+            <ToolBar prefHeight="40.0" prefWidth="400.0" />
             <TextField fx:id="collectibleName" layoutX="202.0" layoutY="105.0" prefHeight="26.0" prefWidth="110.0" promptText="Enter a Name" />
             <Button layoutX="167.0" layoutY="269.0" mnemonicParsing="false" onAction="#addCollectible" prefHeight="26.0" prefWidth="65.0" text="Submit" />
             <Label layoutX="94.0" layoutY="209.0" text="Collectible Year:">

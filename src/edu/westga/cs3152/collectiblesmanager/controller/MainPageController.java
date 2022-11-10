@@ -44,7 +44,6 @@ public class MainPageController {
 	}
 	
 	@FXML
-	// TODO Check this
 	private void addCollectible() throws IOException {
 		this.changePage(ADD_GUI_FXML);
 	}

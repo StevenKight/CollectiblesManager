@@ -10,6 +10,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Control;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
@@ -39,11 +40,18 @@ public class LoginController {
 			this.stage.setScene(scene);
 		
 			this.stage.show();
+		} else {
+			this.alertError(this.user);
+			this.alertError(this.password);
 		}
 		
 	}
 
 	private boolean crossreferenceCredentials() throws SQLException {
 		return LoginManager.authorize(this.user.getText(), this.password.getText());
+	}
+	
+	private void alertError(Control control) {
+		control.setStyle("-fx-border-color: red ; -fx-border-width: 1px ;");
 	}
 }

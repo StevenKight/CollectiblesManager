@@ -13,8 +13,10 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.MenuButton;
+import javafx.scene.control.Control;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToolBar;
 import javafx.stage.Stage;
@@ -42,22 +44,17 @@ public class AddPageController {
 		
 		String name = this.collectibleName.getText();
 		String condition = this.collectibleCondition.getValue();
-		int year = this.collectibleYear.getValue();
 		
-		// TODO Tell user what to change
-		if (name.isBlank()) {
-			throw new IllegalArgumentException("Name cannot be blank.");
-		}
-		if (condition.isBlank()) {
-			throw new IllegalArgumentException("Condition cannot be blank.");
-		}
-		if (year <= 0) {
-			throw new IllegalArgumentException("Year cannot be 0 or less.");
-		}
+		boolean[] validInputs = this.validatInput(name, condition); 
 		
-		Collectible newCollectible = new Collectible(name, condition, year);
-		LoginManager.addCollectible(newCollectible);
-		this.changePage(MAIN_GUI_FXML);
+		// TODO Check if condition
+		if (validInputs[0] && validInputs[1] && validInputs[2]) {
+			int year = this.collectibleYear.getValue();
+			
+			Collectible newCollectible = new Collectible(name, condition, year);
+			LoginManager.addCollectible(newCollectible);
+			this.changePage(MAIN_GUI_FXML);
+		}
 	}
 	
 	private void changePage(String guiFXML) throws IOException {
@@ -86,5 +83,27 @@ public class AddPageController {
 		}
 		
 		this.collectibleYear.setItems(yearList);
+	}
+	
+	private boolean[] validatInput(String name, String condition) {
+		boolean[] validInputs = new boolean[]{true, true, true};
+		
+		if (name.isBlank()) {
+			this.alertError(this.collectibleName);
+			validInputs[0] = false;
+		}
+		if (condition == null || condition.isBlank()) {
+			this.alertError(this.collectibleCondition);
+			validInputs[1] = false;
+		} 
+		if (this.collectibleYear.getValue() == null) {
+			this.alertError(this.collectibleYear);
+			validInputs[2] = false;
+		}
+		return validInputs;
+	}
+	
+	private void alertError(Control control) {
+		control.setStyle("-fx-border-color: red ; -fx-border-width: 1px ;");
 	}
 }
