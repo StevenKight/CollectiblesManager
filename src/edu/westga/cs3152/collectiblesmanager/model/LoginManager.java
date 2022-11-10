@@ -11,6 +11,7 @@ import java.util.Collection;
 
 import edu.westga.cs3152.collectiblesmanager.Main;
 
+// TODO Clean up the model
 public class LoginManager extends BaseManger {
 	
 	private static String username;

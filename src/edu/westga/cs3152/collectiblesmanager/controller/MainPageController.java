@@ -5,6 +5,8 @@ import java.sql.SQLException;
 
 import edu.westga.cs3152.collectiblesmanager.model.Collectible;
 import edu.westga.cs3152.collectiblesmanager.model.LoginManager;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -13,7 +15,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.ListView;
 import javafx.scene.control.MenuButton;
-import javafx.scene.control.ToolBar;
+import javafx.scene.control.SplitPane;
+import javafx.scene.control.SplitPane.Divider;
 import javafx.stage.Stage;
 
 public class MainPageController {
@@ -23,7 +26,7 @@ public class MainPageController {
 	
 	private Stage stage;
 	
-	@FXML private ToolBar toolBar;
+	@FXML private SplitPane splitPane;
 	@FXML private MenuButton userBar;
 	@FXML private ListView<Collectible> collectibles;
 	
@@ -34,6 +37,7 @@ public class MainPageController {
 			this.collectibles.getItems().clear();
 		}
 		
+		this.setupSplitPlane();
 		this.collectibles.setItems(FXCollections.observableArrayList(LoginManager.userCollection()));
 		this.userBar.setText(LoginManager.getUsername());
 	}
@@ -52,9 +56,23 @@ public class MainPageController {
 		Parent root = FXMLLoader.load(getClass().getResource(guiFXML));
 		Scene scene = new Scene(root);
 		
-		this.stage = (Stage) this.toolBar.getScene().getWindow();
+		this.stage = (Stage) this.splitPane.getScene().getWindow();
 		this.stage.setScene(scene);
 	
 		this.stage.show();
+	}
+	
+	private void setupSplitPlane() {
+		
+		for (Divider divider : this.splitPane.getDividers()) {
+			double position = divider.getPosition();
+			
+		    divider.positionProperty().addListener(new ChangeListener<Number>() {
+		        @Override 
+		        public void changed(ObservableValue<? extends Number> observable, Number oldvalue, Number newvalue) {
+		            divider.setPosition(position);
+		        }
+		    });
+		}
 	}
 }

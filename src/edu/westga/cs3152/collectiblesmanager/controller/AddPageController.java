@@ -30,7 +30,6 @@ public class AddPageController {
 	@FXML private TextField collectibleName;
 	@FXML private ComboBox<String> collectibleCondition;
 	@FXML private ComboBox<Integer> collectibleYear;
-	@FXML private ToolBar toolBar;
 	
 	// TODO Document
 	public void initialize() throws SQLException {
@@ -61,7 +60,7 @@ public class AddPageController {
 		Parent root = FXMLLoader.load(getClass().getResource(guiFXML));
 		Scene scene = new Scene(root);
 		
-		this.stage = (Stage) this.toolBar.getScene().getWindow();
+		this.stage = (Stage) this.collectibleName.getScene().getWindow();
 		this.stage.setScene(scene);
 	
 		this.stage.show();
