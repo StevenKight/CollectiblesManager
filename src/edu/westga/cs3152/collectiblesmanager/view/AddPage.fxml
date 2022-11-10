@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/18.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.westga.cs3152.collectiblesmanager.controller.AddPageController">
+   <children>
+      <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="400.0" prefWidth="400.0" VBox.vgrow="ALWAYS">
+         <children>
+            <ToolBar fx:id="toolBar" prefHeight="40.0" prefWidth="400.0"/>
+            <TextField fx:id="collectibleName" layoutX="202.0" layoutY="105.0" prefHeight="26.0" prefWidth="110.0" promptText="Enter a Name" />
+            <Button layoutX="167.0" layoutY="269.0" mnemonicParsing="false" onAction="#addCollectible" prefHeight="26.0" prefWidth="65.0" text="Submit" />
+            <Label layoutX="94.0" layoutY="209.0" text="Collectible Year:">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <Label layoutX="60.0" layoutY="158.0" text="Collectible Condition:">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <Label layoutX="85.0" layoutY="108.0" text="Collectible Name:">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <ComboBox fx:id="collectibleCondition" layoutX="202.0" layoutY="155.0" prefHeight="26.0" prefWidth="110.0" />
+            <ComboBox fx:id="collectibleYear" layoutX="202.0" layoutY="206.0" prefHeight="26.0" prefWidth="110.0" />
+         </children>
+      </AnchorPane>
+   </children>
+</VBox>

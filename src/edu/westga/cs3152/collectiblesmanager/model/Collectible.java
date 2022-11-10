@@ -20,12 +20,27 @@ public class Collectible {
 		if (condition.isBlank()) {
 			throw new IllegalArgumentException("Condition cannot be blank.");
 		}
+		if (year <= 0) {
+			throw new IllegalArgumentException("Year cannot be 0 or less.");
+		}
 		
 		this.name = name;
 		this.condition = condition;
 		this.year = year;
 	}
 	
+	public String getName() {
+		return this.name;
+	}
+
+	public String getCondition() {
+		return this.condition;
+	}
+
+	public int getYear() {
+		return this.year;
+	}
+
 	@Override
 	public String toString() {
 		return this.name + " in " + this.condition + " condition from " + this.year;

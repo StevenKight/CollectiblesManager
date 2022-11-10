@@ -2,6 +2,7 @@ package edu.westga.cs3152.collectiblesmanager.model;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -10,7 +11,7 @@ import java.util.Collection;
 
 import edu.westga.cs3152.collectiblesmanager.Main;
 
-public class LoginManager {
+public class LoginManager extends BaseManger {
 	
 	private static String username;
 	
@@ -45,7 +46,7 @@ public class LoginManager {
 		return false; 
 	}
 	
-	// TODO Document
+	// TODO Document and make verb
 	public static Collection<Collectible> userCollection() throws SQLException {
 
 		String sql = "SELECT * FROM Collectible";
@@ -66,27 +67,37 @@ public class LoginManager {
 		}
 		
 		return collection;
+	}
+
+	// TODO Document
+	public static void addCollectible(Collectible newCollectible) throws SQLException {
 		
+		if (collection.size() != 0) {
+			collection.clear();
+		}
+		
+		String sql = "INSERT INTO Collectible(username, collName, collCondition, collYear) VALUES (?,?,?,?)";
+		
+		try (Connection connection = connect();
+				PreparedStatement stmt = connection.prepareStatement(sql);) {
+			
+			stmt.setString(1, username);
+			stmt.setString(2, newCollectible.getName());
+			stmt.setString(3, newCollectible.getCondition());
+			stmt.setInt(4, newCollectible.getYear());
+			stmt.executeUpdate();
+		}
 	}
 	
-	/**
-     * Connect to a sample database
-     * 
-	 * @return Connection to database
-     */
-    public static Connection connect() {
-    	
-		String databaseFile = System.getProperty("user.dir") + "\\sqlite\\" + Main.getDatabaseDb();
-    	
-    	Connection connection = null;
-    	
-    	try {
-			connection = DriverManager.getConnection("jdbc:sqlite:/" + databaseFile);
-        } catch (Exception e)  {
-			System.err.println(e.getClass().getName() + ": " + e.getMessage());
-			System.exit(0);
-        }
-        
-        return connection;
-    }
+	// TODO Document
+	public static Collection<String> getAllowedConditions() {
+		
+		Collection<String> conditions = new ArrayList<String>();
+		
+		conditions.add("Bad");
+		conditions.add("Good");
+		conditions.add("Mint");
+		
+		return conditions;
+	}
 }

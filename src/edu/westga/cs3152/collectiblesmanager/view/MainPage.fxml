@@ -32,6 +32,7 @@
   OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 -->
 
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.control.MenuItem?>
@@ -53,12 +54,15 @@
                   </MenuButton>
                </items>
             </ToolBar>
-            <SplitPane dividerPositions="0.09086345381526105" layoutX="-7.0" layoutY="40.0" prefHeight="360.0" prefWidth="400.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="40.0">
+            <SplitPane dividerPositions="0.8341708542713567" layoutX="-7.0" layoutY="40.0" prefHeight="360.0" prefWidth="400.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="40.0">
                <items>
-                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="300.0" prefWidth="66.0" />
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="300.0" prefWidth="66.0">
+                     <children>
+                        <ListView fx:id="collectibles" editable="true" fixedCellSize="50.0" prefHeight="358.0" prefWidth="324.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+                     </children></AnchorPane>
                 <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="300.0" prefWidth="277.0">
                      <children>
-                        <ListView fx:id="collectibles" layoutX="60.0" layoutY="39.0" prefHeight="300.0" prefWidth="359.2" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+                        <Button layoutX="11.0" layoutY="14.0" mnemonicParsing="false" onAction="#addCollectible" prefHeight="25.0" prefWidth="41.0" text="Add" />
                      </children>
                   </AnchorPane>
                </items>
