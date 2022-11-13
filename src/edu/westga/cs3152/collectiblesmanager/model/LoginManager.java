@@ -1,15 +1,12 @@
 package edu.westga.cs3152.collectiblesmanager.model;
 
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Collection;
-
-import edu.westga.cs3152.collectiblesmanager.Main;
 
 // TODO Clean up the model
 public class LoginManager extends BaseManger {
@@ -50,6 +47,10 @@ public class LoginManager extends BaseManger {
 	// TODO Document and make verb
 	public static Collection<Collectible> userCollection() throws SQLException {
 
+		if (collection.size() != 0) {
+			collection.clear();
+		}
+		
 		String sql = "SELECT * FROM Collectible";
 		
 		try (Connection connection = connect();

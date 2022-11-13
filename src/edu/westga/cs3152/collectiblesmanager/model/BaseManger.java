@@ -6,9 +6,9 @@ import java.sql.DriverManager;
 import edu.westga.cs3152.collectiblesmanager.Main;
 
 public class BaseManger {
+	
 	/**
      * Connect to a sample database
-     * TODO Move to another static class?
      * 
 	 * @return Connection to database
      */
