@@ -19,6 +19,12 @@ import javafx.scene.control.SplitPane;
 import javafx.scene.control.SplitPane.Divider;
 import javafx.stage.Stage;
 
+/**
+ * Controller for the main collectible view page.
+ * 
+ * @author Steven Kight
+ * @version Fall 2022
+ */
 public class MainPageController {
 	
 	private static final String LOGIN_GUI_FXML = "../view/Login.fxml";
@@ -30,7 +36,11 @@ public class MainPageController {
 	@FXML private MenuButton userBar;
 	@FXML private ListView<Collectible> collectibles;
 	
-	// TODO Document
+	/**
+	 * Initializes the view of the main view page.
+	 * 
+	 * @throws SQLException
+	 */
 	public void initialize() throws SQLException {
 		
 		if (this.collectibles.getItems().size() != 0) {
@@ -38,12 +48,13 @@ public class MainPageController {
 		}
 		
 		this.setupSplitPlane();
-		this.collectibles.setItems(FXCollections.observableArrayList(LoginManager.userCollection()));
+		this.collectibles.setItems(FXCollections.observableArrayList(LoginManager.getUserCollection()));
 		this.userBar.setText(LoginManager.getUsername());
 	}
 	
 	@FXML
 	private void logUserOut(ActionEvent event) throws IOException {
+		LoginManager.loggout();
 		this.changePage(LOGIN_GUI_FXML);
 	}
 	

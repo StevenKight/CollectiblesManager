@@ -14,8 +14,8 @@ import javafx.scene.control.Control;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
-/** 
- * Controls the login screen
+/**
+ * Controller for the login page.
  * 
  * @author Steven Kight
  * @version Fall 2022
@@ -33,13 +33,7 @@ public class LoginController {
 	private void validCredentials(ActionEvent event) throws IOException, SQLException {
 		
 		if (this.crossreferenceCredentials()) {
-			Parent root = FXMLLoader.load(getClass().getResource(GUI_FXML));
-			Scene scene = new Scene(root);
-			
-			this.stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-			this.stage.setScene(scene);
-		
-			this.stage.show();
+			this.changeScene(event);
 		} else {
 			this.alertError(this.user);
 			this.alertError(this.password);
@@ -49,6 +43,16 @@ public class LoginController {
 
 	private boolean crossreferenceCredentials() throws SQLException {
 		return LoginManager.authorize(this.user.getText(), this.password.getText());
+	}
+	
+	private void changeScene(ActionEvent event) throws IOException {
+		Parent root = FXMLLoader.load(getClass().getResource(GUI_FXML));
+		Scene scene = new Scene(root);
+		
+		this.stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+		this.stage.setScene(scene);
+
+		this.stage.show();
 	}
 	
 	private void alertError(Control control) {

@@ -8,18 +8,35 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Collection;
 
-// TODO Clean up the model
+/**
+ * Login manager that handles the login system and giving feedback to view.
+ * TODO Clean up model
+ * 
+ * @author Steven Kight
+ * @version Fall 2022
+ */
 public class LoginManager extends BaseManger {
 	
 	private static String username;
 	
 	private static Collection<Collectible> collection;
 	
+	/** 
+	 * Gets the user-name of the user.
+	 * @return The users user-name.
+	 */
 	public static String getUsername() {
 		return username;
 	}
 	
-	// TODO Document
+	/**
+	 * Check whether the user-name and password given are correct.
+	 * 
+	 * @param inputedUsername The user-name to verify.
+	 * @param inputedPassword The password given to check.
+	 * @return true if the user-name and password are valid or false otherwise.
+	 * @throws SQLException
+	 */
 	public static boolean authorize(String inputedUsername, String inputedPassword) throws SQLException {
 		
 		String sql = "SELECT * FROM Users";
@@ -44,8 +61,13 @@ public class LoginManager extends BaseManger {
 		return false; 
 	}
 	
-	// TODO Document and make verb
-	public static Collection<Collectible> userCollection() throws SQLException {
+	/**
+	 * Gets the collection for the user that has logged in.
+	 * 
+	 * @return The collection for the logged in user.
+	 * @throws SQLException
+	 */
+	public static Collection<Collectible> getUserCollection() throws SQLException {
 
 		if (collection.size() != 0) {
 			collection.clear();
@@ -71,7 +93,12 @@ public class LoginManager extends BaseManger {
 		return collection;
 	}
 
-	// TODO Document
+	/**
+	 * Adds a new given collectible to the users collection.
+	 * 
+	 * @param newCollectible The collectible to add to the users collection.
+	 * @throws SQLException
+	 */
 	public static void addCollectible(Collectible newCollectible) throws SQLException {
 		
 		if (collection.size() != 0) {
@@ -91,7 +118,7 @@ public class LoginManager extends BaseManger {
 		}
 	}
 	
-	// TODO Document
+	// TODO Is there a way to get the possible options of a sql variable.
 	public static Collection<String> getAllowedConditions() {
 		
 		Collection<String> conditions = new ArrayList<String>();
@@ -101,5 +128,13 @@ public class LoginManager extends BaseManger {
 		conditions.add("Mint");
 		
 		return conditions;
+	}
+	
+	/**
+	 * Logs the user out and removes all data.
+	 */
+	public static void loggout() {
+		username = "";
+		collection = new ArrayList<Collectible>();
 	}
 }

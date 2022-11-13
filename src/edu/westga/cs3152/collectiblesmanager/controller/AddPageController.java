@@ -18,6 +18,12 @@ import javafx.scene.control.Control;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
+/**
+ * Controller for the add collectible page.
+ * 
+ * @author Steven Kight
+ * @version Fall 2022
+ */
 public class AddPageController {
 	
 	private static final String MAIN_GUI_FXML = "../view/MainPage.fxml";
@@ -28,23 +34,25 @@ public class AddPageController {
 	@FXML private ComboBox<String> collectibleCondition;
 	@FXML private ComboBox<Integer> collectibleYear;
 	
-	// TODO Document
+	/**
+	 * Initializes the view of the add page.
+	 * 
+	 * @throws SQLException
+	 */
 	public void initialize() throws SQLException {
 		this.setupConditionComboBox();
 		this.setupYearComboBox();
 	}
 	
 	@FXML
-	// TODO Check this
 	private void addCollectible() throws SQLException, IOException {
 		
 		String name = this.collectibleName.getText();
 		String condition = this.collectibleCondition.getValue();
 		
-		boolean[] validInputs = this.validatInput(name, condition); 
+		boolean validInputs = this.validatInput(name, condition); 
 		
-		// TODO Check if condition
-		if (validInputs[0] && validInputs[1] && validInputs[2]) {
+		if (validInputs) {
 			int year = this.collectibleYear.getValue();
 			
 			Collectible newCollectible = new Collectible(name, condition, year);
@@ -86,7 +94,7 @@ public class AddPageController {
 		this.collectibleYear.setItems(yearList);
 	}
 	
-	private boolean[] validatInput(String name, String condition) {
+	private boolean validatInput(String name, String condition) {
 		boolean[] validInputs = new boolean[]{true, true, true};
 		
 		if (name.isBlank()) {
@@ -101,7 +109,8 @@ public class AddPageController {
 			this.alertError(this.collectibleYear);
 			validInputs[2] = false;
 		}
-		return validInputs;
+		
+		return validInputs[0] && validInputs[1] && validInputs[2];
 	}
 	
 	private void alertError(Control control) {

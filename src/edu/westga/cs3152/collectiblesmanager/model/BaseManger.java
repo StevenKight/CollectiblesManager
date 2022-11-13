@@ -3,9 +3,15 @@ package edu.westga.cs3152.collectiblesmanager.model;
 import java.sql.Connection;
 import java.sql.DriverManager;
 
-import edu.westga.cs3152.collectiblesmanager.Main;
-
+/**
+ * Base class for the manager classes to derive from.
+ * 
+ * @author Steven Kight
+ * @version Fall 2022
+ */
 public class BaseManger {
+	
+	private static final String DATABASE_DB = "collectiblesDatabase.db";
 	
 	/**
      * Connect to a sample database
@@ -14,7 +20,7 @@ public class BaseManger {
      */
     public static Connection connect() {
     	
-		String databaseFile = System.getProperty("user.dir") + "\\sqlite\\" + Main.getDatabaseDb();
+		String databaseFile = System.getProperty("user.dir") + "\\sqlite\\" + DATABASE_DB;
     	
     	Connection connection = null;
     	

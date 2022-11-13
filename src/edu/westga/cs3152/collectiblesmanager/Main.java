@@ -9,7 +9,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 /**
- * Entry point for the collectibles manager application
+ * Entry point for the collectible manager application
  * 
  * @author Steven Kight
  * @version Fall 2022
@@ -18,7 +18,6 @@ public class Main extends Application {
 
 	private static final String WINDOW_TITLE = "Collectibles Manager by Steven Kight";
 	private static final String GUI_FXML = "view/Login.fxml";
-	private static final String DATABASE_DB = "collectiblesDatabase.db";
 	private static final int MINIMUM_YEAR = 1800;
 
 	@Override
@@ -46,11 +45,7 @@ public class Main extends Application {
 		launch(args);
 	}
 
-	// TODO Should I do this?
-	public static String getDatabaseDb() {
-		return DATABASE_DB;
-	}
-	
+	// TODO Should I do this?	
 	public static int getMinimumYear() {
 		return MINIMUM_YEAR;
 	}
