@@ -18,7 +18,7 @@ public class BaseManager {
      * 
 	 * @return Connection to database
      */
-    public static Connection connect() {
+    public static Connection connectDatabase() {
     	
 		String databaseFile = System.getProperty("user.dir") + "\\sqlite\\" + DATABASE_DB;
     	

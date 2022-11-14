@@ -44,9 +44,10 @@ public class LoginManager extends BaseManager {
 		
 		String sql = "SELECT * FROM Users";
 		
-		try (Connection connection = connect();
-				Statement stmt = connection.createStatement();
-	             ResultSet rs = stmt.executeQuery(sql)) {
+		try (Connection connection = connectDatabase()) {
+			
+			Statement stmt = connection.createStatement();
+			ResultSet rs = stmt.executeQuery(sql);
 			
 			while (rs.next()) {
                 username = rs.getString("username");
@@ -61,7 +62,7 @@ public class LoginManager extends BaseManager {
             }
 		}
 		
-		return false; 
+		return false;
 	}
 	
 	/**
@@ -78,9 +79,10 @@ public class LoginManager extends BaseManager {
 		
 		String sql = "SELECT * FROM Collectible";
 		
-		try (Connection connection = connect();
-				Statement stmt = connection.createStatement();
-	             ResultSet rs = stmt.executeQuery(sql)) {
+		try (Connection connection = connectDatabase()) {
+			
+			Statement stmt = connection.createStatement();
+            ResultSet rs = stmt.executeQuery(sql);
 			
 			while (rs.next()) {
                 
@@ -110,7 +112,7 @@ public class LoginManager extends BaseManager {
 		
 		String sql = "INSERT INTO Collectible(username, collName, collCondition, collYear) VALUES (?,?,?,?)";
 		
-		try (Connection connection = connect();
+		try (Connection connection = connectDatabase();
 				PreparedStatement stmt = connection.prepareStatement(sql);) {
 			
 			stmt.setString(1, username);

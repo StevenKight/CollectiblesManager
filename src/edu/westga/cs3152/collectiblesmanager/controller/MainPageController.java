@@ -10,14 +10,10 @@ import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.ListView;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.SplitPane.Divider;
-import javafx.stage.Stage;
 
 /**
  * Controller for the main collectible view page.
@@ -25,12 +21,10 @@ import javafx.stage.Stage;
  * @author Steven Kight
  * @version Fall 2022
  */
-public class MainPageController {
+public class MainPageController extends BaseController {
 	
 	private static final String LOGIN_GUI_FXML = "../view/Login.fxml";
 	private static final String ADD_GUI_FXML = "../view/AddPage.fxml";
-	
-	private Stage stage;
 	
 	@FXML private SplitPane splitPane;
 	@FXML private MenuButton userBar;
@@ -55,22 +49,12 @@ public class MainPageController {
 	@FXML
 	private void logUserOut(ActionEvent event) throws IOException {
 		LoginManager.loggout();
-		this.changePage(LOGIN_GUI_FXML);
+		this.changeScene(this.splitPane, LOGIN_GUI_FXML);
 	}
 	
 	@FXML
 	private void addCollectible() throws IOException {
-		this.changePage(ADD_GUI_FXML);
-	}
-	
-	private void changePage(String guiFXML) throws IOException {
-		Parent root = FXMLLoader.load(getClass().getResource(guiFXML));
-		Scene scene = new Scene(root);
-		
-		this.stage = (Stage) this.splitPane.getScene().getWindow();
-		this.stage.setScene(scene);
-	
-		this.stage.show();
+		this.changeScene(this.splitPane, ADD_GUI_FXML);
 	}
 	
 	private void setupSplitPlane() {
