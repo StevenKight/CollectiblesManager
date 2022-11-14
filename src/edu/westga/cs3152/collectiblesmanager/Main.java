@@ -18,7 +18,6 @@ public class Main extends Application {
 
 	private static final String WINDOW_TITLE = "Collectibles Manager by Steven Kight";
 	private static final String GUI_FXML = "view/Login.fxml";
-	private static final int MINIMUM_YEAR = 1800;
 
 	@Override
 	public void start(Stage primaryStage) {
@@ -43,11 +42,6 @@ public class Main extends Application {
 	 */
 	public static void main(String[] args) {
 		launch(args);
-	}
-
-	// TODO Should I do this?	
-	public static int getMinimumYear() {
-		return MINIMUM_YEAR;
 	}
 	
 }

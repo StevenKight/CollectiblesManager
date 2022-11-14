@@ -74,5 +74,4 @@ public class Collectible {
 	public String toString() {
 		return this.name + " in " + this.condition + " condition from " + this.year;
 	}
-	
 }

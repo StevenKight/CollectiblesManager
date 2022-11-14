@@ -9,7 +9,7 @@ import java.sql.DriverManager;
  * @author Steven Kight
  * @version Fall 2022
  */
-public class BaseManger {
+public class BaseManager {
 	
 	private static final String DATABASE_DB = "collectiblesDatabase.db";
 	

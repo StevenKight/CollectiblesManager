@@ -39,7 +39,7 @@ class TestConstructor {
 	void testInvalidYear(int year, String testName) {
 		
 		assertThrows(IllegalArgumentException.class, () -> {
-			new Collectible("test", "mint", year);
+			new Collectible("Test", "Mint", year);
 		});
 		
 	}

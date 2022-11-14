@@ -10,12 +10,11 @@ import java.util.Collection;
 
 /**
  * Login manager that handles the login system and giving feedback to view.
- * TODO Clean up model
  * 
  * @author Steven Kight
  * @version Fall 2022
  */
-public class LoginManager extends BaseManger {
+public class LoginManager extends BaseManager {
 	
 	private static String username;
 	
@@ -38,6 +37,10 @@ public class LoginManager extends BaseManger {
 	 * @throws SQLException
 	 */
 	public static boolean authorize(String inputedUsername, String inputedPassword) throws SQLException {
+		
+		if (inputedUsername == null || inputedPassword == null) {
+			return false;
+		}
 		
 		String sql = "SELECT * FROM Users";
 		
@@ -68,7 +71,7 @@ public class LoginManager extends BaseManger {
 	 * @throws SQLException
 	 */
 	public static Collection<Collectible> getUserCollection() throws SQLException {
-
+		
 		if (collection.size() != 0) {
 			collection.clear();
 		}
@@ -118,7 +121,11 @@ public class LoginManager extends BaseManger {
 		}
 	}
 	
-	// TODO Is there a way to get the possible options of a sql variable.
+	/**
+	 * Gets the allowed values for the condition of a collectible.
+	 * 
+	 * @return A collection of possible condition values.
+	 */
 	public static Collection<String> getAllowedConditions() {
 		
 		Collection<String> conditions = new ArrayList<String>();

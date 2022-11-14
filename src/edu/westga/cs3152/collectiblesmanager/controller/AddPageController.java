@@ -27,6 +27,7 @@ import javafx.stage.Stage;
 public class AddPageController {
 	
 	private static final String MAIN_GUI_FXML = "../view/MainPage.fxml";
+	private static final int MINIMUM_YEAR = 1800;
 	
 	private Stage stage;
 	
@@ -85,7 +86,7 @@ public class AddPageController {
 		ObservableList<Integer> yearList = FXCollections.observableArrayList();
 		
 		int currentYear = Year.now().getValue();
-		int earliestYear = Main.getMinimumYear();
+		int earliestYear = MINIMUM_YEAR;
 		while (currentYear >= earliestYear) {      
 			yearList.add(currentYear);
 			currentYear -= 1;    
