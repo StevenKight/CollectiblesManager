@@ -1,4 +1,4 @@
-package edu.westga.cs3152.collectiblesmanager.model;
+package edu.westga.cs3211.collectiblesmanager.model;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

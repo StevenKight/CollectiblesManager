@@ -1,4 +1,4 @@
-package edu.westga.cs3152.collectiblesmanager.test.loginmanager;
+package edu.westga.cs3211.collectiblesmanager.test.loginmanager;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -13,9 +13,9 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import edu.westga.cs3152.collectiblesmanager.model.BaseManager;
-import edu.westga.cs3152.collectiblesmanager.model.Collectible;
-import edu.westga.cs3152.collectiblesmanager.model.LoginManager;
+import edu.westga.cs3211.collectiblesmanager.model.BaseManager;
+import edu.westga.cs3211.collectiblesmanager.model.Collectible;
+import edu.westga.cs3211.collectiblesmanager.model.LoginManager;
 
 class TestAddCollectible {
 	

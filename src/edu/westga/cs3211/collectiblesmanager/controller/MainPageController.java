@@ -1,10 +1,10 @@
-package edu.westga.cs3152.collectiblesmanager.controller;
+package edu.westga.cs3211.collectiblesmanager.controller;
 
 import java.io.IOException;
 import java.sql.SQLException;
 
-import edu.westga.cs3152.collectiblesmanager.model.Collectible;
-import edu.westga.cs3152.collectiblesmanager.model.LoginManager;
+import edu.westga.cs3211.collectiblesmanager.model.Collectible;
+import edu.westga.cs3211.collectiblesmanager.model.LoginManager;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;

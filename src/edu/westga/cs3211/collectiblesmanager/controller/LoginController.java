@@ -1,9 +1,9 @@
-package edu.westga.cs3152.collectiblesmanager.controller;
+package edu.westga.cs3211.collectiblesmanager.controller;
 
 import java.io.IOException;
 import java.sql.SQLException;
 
-import edu.westga.cs3152.collectiblesmanager.model.LoginManager;
+import edu.westga.cs3211.collectiblesmanager.model.LoginManager;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextField;

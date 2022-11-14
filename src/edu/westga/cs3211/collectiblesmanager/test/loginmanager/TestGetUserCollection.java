@@ -1,4 +1,4 @@
-package edu.westga.cs3152.collectiblesmanager.test.loginmanager;
+package edu.westga.cs3211.collectiblesmanager.test.loginmanager;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -8,8 +8,8 @@ import java.util.ArrayList;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
-import edu.westga.cs3152.collectiblesmanager.model.Collectible;
-import edu.westga.cs3152.collectiblesmanager.model.LoginManager;
+import edu.westga.cs3211.collectiblesmanager.model.Collectible;
+import edu.westga.cs3211.collectiblesmanager.model.LoginManager;
 
 /**
  *  Tests for get user run on base database

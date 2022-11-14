@@ -1,4 +1,4 @@
-package edu.westga.cs3152.collectiblesmanager.test.loginmanager;
+package edu.westga.cs3211.collectiblesmanager.test.loginmanager;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-import edu.westga.cs3152.collectiblesmanager.model.LoginManager;
+import edu.westga.cs3211.collectiblesmanager.model.LoginManager;
 
 class TestAuthorize {
 

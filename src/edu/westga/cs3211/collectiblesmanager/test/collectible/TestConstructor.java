@@ -1,4 +1,4 @@
-package edu.westga.cs3152.collectiblesmanager.test.collectible;
+package edu.westga.cs3211.collectiblesmanager.test.collectible;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-import edu.westga.cs3152.collectiblesmanager.model.Collectible;
+import edu.westga.cs3211.collectiblesmanager.model.Collectible;
 
 class TestConstructor {
 

@@ -1,4 +1,4 @@
-package edu.westga.cs3152.collectiblesmanager.controller;
+package edu.westga.cs3211.collectiblesmanager.controller;
 
 import java.io.IOException;
 
