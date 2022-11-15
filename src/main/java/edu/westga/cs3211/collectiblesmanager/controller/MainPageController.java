@@ -59,8 +59,8 @@ public class MainPageController extends BaseController {
 	
 	private void setupSplitPlane() {
 		
-		for (Divider divider : this.splitPane.getDividers()) {
-			double position = divider.getPosition();
+		for (final Divider divider : this.splitPane.getDividers()) {
+			final double position = divider.getPosition();
 			
 		    divider.positionProperty().addListener(new ChangeListener<Number>() {
 		        @Override 
