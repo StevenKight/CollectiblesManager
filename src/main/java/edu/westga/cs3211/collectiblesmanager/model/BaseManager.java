@@ -20,7 +20,7 @@ public class BaseManager {
      */
     public static Connection connectDatabase() {
     	
-		String databaseFile = System.getProperty("user.dir") + "\\resources\\sqlite\\" + DATABASE_DB;
+		String databaseFile = System.getProperty("user.dir") + "/resources/sqlite/" + DATABASE_DB;
     	
     	Connection connection = null;
     	
