@@ -23,7 +23,7 @@ class TestAuthorize {
 	
 	@Test
 	void testValidCrednetials() throws SQLException {
-		assertTrue(LoginManager.authorize("Steven", "Kight"));
+		assertTrue(LoginManager.authorize("Jonathan", "Corley"));
 	}
 
 }

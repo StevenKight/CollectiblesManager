@@ -28,7 +28,7 @@ class TestGetUserCollection {
 
 	@Test
 	void testNoCollectibles() throws SQLException {
-		LoginManager.authorize("Katie", "Tucker");
+		LoginManager.authorize("Anja", "Remshagen");
 		
 		ArrayList<Collectible> actual = (ArrayList<Collectible>) LoginManager.getUserCollection();
 		
