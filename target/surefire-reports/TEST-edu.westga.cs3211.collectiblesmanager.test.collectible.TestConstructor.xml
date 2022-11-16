@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" name="edu.westga.cs3211.collectiblesmanager.test.collectible.TestConstructor" time="0.054" tests="1" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" name="edu.westga.cs3211.collectiblesmanager.test.collectible.TestConstructor" time="0.024" tests="1" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="17"/>
     <property name="sun.cpu.isalist" value="amd64"/>
@@ -15,7 +15,7 @@
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="user.country" value="US"/>
     <property name="sun.boot.library.path" value="C:\Program Files\Java\jdk-17.0.4.1\bin"/>
-    <property name="sun.java.command" value="C:\Users\sgk07\AppData\Local\Temp\surefire1799925916104146017\surefirebooter4411039882180774943.jar C:\Users\sgk07\AppData\Local\Temp\surefire1799925916104146017 2022-11-15T10-15-04_421-jvmRun1 surefire684318327058304261tmp surefire_09627783144542293700tmp"/>
+    <property name="sun.java.command" value="C:\Users\sgk07\AppData\Local\Temp\surefire9420977480830118145\surefirebooter15306994239857726812.jar C:\Users\sgk07\AppData\Local\Temp\surefire9420977480830118145 2022-11-15T12-36-52_997-jvmRun1 surefire12237037527867776328tmp surefire_013456673479338749346tmp"/>
     <property name="jdk.debug" value="release"/>
     <property name="surefire.test.class.path" value="C:\Users\sgk07\OneDrive\Documents\Class Work\Fall 2022\SE1\Homeworks\CollectiblesManager\target\test-classes;C:\Users\sgk07\OneDrive\Documents\Class Work\Fall 2022\SE1\Homeworks\CollectiblesManager\target\classes;C:\Users\sgk07\.m2\repository\org\openjfx\javafx-controls\18\javafx-controls-18.jar;C:\Users\sgk07\.m2\repository\org\openjfx\javafx-controls\18\javafx-controls-18-win.jar;C:\Users\sgk07\.m2\repository\org\openjfx\javafx-graphics\18\javafx-graphics-18.jar;C:\Users\sgk07\.m2\repository\org\openjfx\javafx-graphics\18\javafx-graphics-18-win.jar;C:\Users\sgk07\.m2\repository\org\openjfx\javafx-base\18\javafx-base-18.jar;C:\Users\sgk07\.m2\repository\org\openjfx\javafx-base\18\javafx-base-18-win.jar;C:\Users\sgk07\.m2\repository\org\openjfx\javafx-fxml\18\javafx-fxml-18.jar;C:\Users\sgk07\.m2\repository\org\openjfx\javafx-fxml\18\javafx-fxml-18-win.jar;C:\Users\sgk07\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.5.1\junit-jupiter-api-5.5.1.jar;C:\Users\sgk07\.m2\repository\org\apiguardian\apiguardian-api\1.1.0\apiguardian-api-1.1.0.jar;C:\Users\sgk07\.m2\repository\org\opentest4j\opentest4j\1.2.0\opentest4j-1.2.0.jar;C:\Users\sgk07\.m2\repository\org\junit\platform\junit-platform-commons\1.5.1\junit-platform-commons-1.5.1.jar;C:\Users\sgk07\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.5.1\junit-jupiter-engine-5.5.1.jar;C:\Users\sgk07\.m2\repository\org\junit\platform\junit-platform-engine\1.5.1\junit-platform-engine-1.5.1.jar;C:\Users\sgk07\.m2\repository\org\xerial\sqlite-jdbc\3.39.4.0\sqlite-jdbc-3.39.4.0.jar;"/>
     <property name="sun.cpu.endian" value="little"/>
@@ -30,7 +30,7 @@
     <property name="line.separator" value="&#10;"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
-    <property name="surefire.real.class.path" value="C:\Users\sgk07\AppData\Local\Temp\surefire1799925916104146017\surefirebooter4411039882180774943.jar"/>
+    <property name="surefire.real.class.path" value="C:\Users\sgk07\AppData\Local\Temp\surefire9420977480830118145\surefirebooter15306994239857726812.jar"/>
     <property name="user.script" value=""/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="17.0.4.1+1-LTS-2"/>
@@ -56,5 +56,5 @@
     <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
     <property name="java.class.version" value="61.0"/>
   </properties>
-  <testcase name="testValidCollectible" classname="edu.westga.cs3211.collectiblesmanager.test.collectible.TestConstructor" time="0.045"/>
+  <testcase name="testValidCollectible" classname="edu.westga.cs3211.collectiblesmanager.test.collectible.TestConstructor" time="0.02"/>
 </testsuite>
