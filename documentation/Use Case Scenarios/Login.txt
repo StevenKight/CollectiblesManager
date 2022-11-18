@@ -1,0 +1,15 @@
+Login
+
+Context: None
+
+Primary Flow
+
+1.	Collector enters username and password
+2.	Collector submits credentials
+3.	System successfully verifies credentials
+4.	System displays collector’s collection
+Alternative Flow(s)
+Invalid Credentials
+A3.	System fails to verify credentials
+A4.	System notifies collector and prompts to try again
+A5.	Return to step 1

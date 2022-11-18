@@ -1,0 +1,20 @@
+Create Group
+
+Context: Collector has logged in
+
+Primary Flow
+
+1.Collector selects to add a group
+2.Collector inputs a name for the group
+3.System creates a new group for the user
+4.System displays collector’s collection with the new group in the Groups dropdown 
+
+Alternative Flow(s)
+
+- User hits cancel
+
+A1. Collector chooses to cancel out of the group creation dialog
+A2.System displays collector’s collection as it was before hitting add group button. 
+Group already exists
+B1.Collector attempts to input a group name that already exists. 
+B2. System informs user that name already exists and waits for different input.

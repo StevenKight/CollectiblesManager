@@ -1,0 +1,19 @@
+Remove Collectible
+
+Context: Collector has logged in
+
+Primary Flow
+
+1.	Collector selects an existing collectible
+2.	Collector selects to remove collectible
+3.	System removes collectible from collection
+4.	System displays collector’s collection excluding the collectible that was removed
+
+Alternative Flow(s)
+
+- Collectible not selected
+
+A1.	Collectors fails to select a collectible
+A2.	Collector selects to remove collectible
+A3.	System notifies collector that no collectible was selected and prompts to try again
+A4.	Return to step 1

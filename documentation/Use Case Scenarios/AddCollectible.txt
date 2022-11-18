@@ -1,0 +1,20 @@
+Add Collectible
+
+Context: Collector has logged in
+
+Primary Flow
+
+1.	Collector selects to add a new collectible
+2.	Collector enters collectible information (name, condition, year created)
+3.	Collector submits collectible information
+4.	System adds collectible to collection
+5.	System displays collector’s collection including new collectible
+
+Alternative Flow(s)
+
+- Incomplete collectible information
+
+A2.	Collectors fails to enter all collectible information
+A3.	Collector submits incomplete collectible information
+A4.	System notifies collector what information is missing and prompts to try again
+A5.	Return to step 2

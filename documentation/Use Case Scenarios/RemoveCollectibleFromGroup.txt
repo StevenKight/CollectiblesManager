@@ -1,0 +1,12 @@
+Remove collectible from Group
+
+Context: Collector has logged in
+
+Primary Flow
+
+1.User selects the collectible to be added to the collection
+2.User selects to manage groups the item is associated with
+3.User selects groups item will be removed from
+4.User confirms groups the item is not in
+5.System adds item to groups. 
+6.System displays user’s collection

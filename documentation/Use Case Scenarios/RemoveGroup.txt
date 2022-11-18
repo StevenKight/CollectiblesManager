@@ -1,0 +1,18 @@
+Remove Group
+
+Context: Collector has logged in
+
+Primary Flow
+
+1.Collector selects a group to be removed from dropdown
+2.Collector selects to remove the group.
+3.Collector confirms that they want the group removed
+4.System removes the group from the user’s groups
+5.System displays collector’s collection without the group that was removed.
+
+Alternative Flow(s)
+
+- User cancels out of removing group
+
+A1.User selects not to remove the group
+A2.System displayed unchanged collection
