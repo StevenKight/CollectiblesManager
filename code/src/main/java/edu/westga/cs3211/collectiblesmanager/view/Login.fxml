@@ -41,14 +41,14 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox prefHeight="400.0" prefWidth="400.0" xmlns="http://javafx.com/javafx/18.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.westga.cs3211.collectiblesmanager.controller.LoginController">
+<VBox prefHeight="400.0" prefWidth="400.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.westga.cs3211.collectiblesmanager.controller.LoginController">
   <children>
     <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="400.0" prefWidth="400.0" VBox.vgrow="ALWAYS">
       <children>
             <ToolBar prefHeight="40.0" prefWidth="400.0" />
             <TextField fx:id="user" layoutX="184.0" layoutY="129.0" prefHeight="26.0" prefWidth="110.0" promptText="Enter a Username" />
             <Button layoutX="226.0" layoutY="217.0" mnemonicParsing="false" onAction="#validCredentials" prefHeight="26.0" prefWidth="65.0" text="Submit" />
-            <Button layoutX="105.0" layoutY="217.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="110.0" text="Create Account" />
+            <Button fx:id="createAccountButton" layoutX="105.0" layoutY="217.0" mnemonicParsing="false" onAction="#navigateToCreateAccountPage" prefHeight="26.0" prefWidth="110.0" text="Create Account" />
             <PasswordField fx:id="password" layoutX="184.0" layoutY="170.0" prefHeight="26.0" prefWidth="110.0" promptText="Enter a Password" />
             <Label layoutX="105.0" layoutY="132.0" text="Username:">
                <font>
