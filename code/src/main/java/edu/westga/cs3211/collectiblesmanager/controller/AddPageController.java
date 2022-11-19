@@ -43,7 +43,7 @@ public class AddPageController extends BaseController {
 		String name = this.collectibleName.getText();
 		String condition = this.collectibleCondition.getValue();
 		
-		boolean validInputs = this.validatInput(name, condition); 
+		boolean validInputs = this.validateInput(name, condition); 
 		
 		if (validInputs) {
 			int year = this.collectibleYear.getValue();
@@ -77,7 +77,7 @@ public class AddPageController extends BaseController {
 		this.collectibleYear.setItems(yearList);
 	}
 	
-	private boolean validatInput(String name, String condition) {
+	private boolean validateInput(String name, String condition) {
 		boolean[] validInputs = new boolean[]{true, true, true};
 		
 		if (name.isBlank()) {
