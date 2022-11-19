@@ -22,52 +22,55 @@ import javafx.scene.control.SplitPane.Divider;
  * @version Fall 2022
  */
 public class MainPageController extends BaseController {
-	
+
 	private static final String LOGIN_GUI_FXML = "../view/Login.fxml";
 	private static final String ADD_GUI_FXML = "../view/AddPage.fxml";
-	
-	@FXML private SplitPane splitPane;
-	@FXML private MenuButton userBar;
-	@FXML private ListView<Collectible> collectibles;
-	
+
+	@FXML
+	private SplitPane splitPane;
+	@FXML
+	private MenuButton userBar;
+	@FXML
+	private ListView<Collectible> collectibles;
+
 	/**
 	 * Initializes the view of the main view page.
 	 * 
 	 * @throws SQLException
 	 */
 	public void initialize() throws SQLException {
-		
+
 		if (this.collectibles.getItems().size() != 0) {
 			this.collectibles.getItems().clear();
 		}
-		
+
 		this.setupSplitPlane();
 		this.collectibles.setItems(FXCollections.observableArrayList(LoginManager.getUserCollection()));
 		this.userBar.setText(LoginManager.getUsername());
 	}
-	
+
 	@FXML
 	private void logUserOut(ActionEvent event) throws IOException {
 		LoginManager.loggout();
 		this.changeScene(this.splitPane, LOGIN_GUI_FXML);
 	}
-	
+
 	@FXML
 	private void addCollectible() throws IOException {
 		this.changeScene(this.splitPane, ADD_GUI_FXML);
 	}
-	
+
 	private void setupSplitPlane() {
-		
+
 		for (final Divider divider : this.splitPane.getDividers()) {
 			final double position = divider.getPosition();
-			
-		    divider.positionProperty().addListener(new ChangeListener<Number>() {
-		        @Override 
-		        public void changed(ObservableValue<? extends Number> observable, Number oldvalue, Number newvalue) {
-		            divider.setPosition(position);
-		        }
-		    });
+
+			divider.positionProperty().addListener(new ChangeListener<Number>() {
+				@Override
+				public void changed(ObservableValue<? extends Number> observable, Number oldvalue, Number newvalue) {
+					divider.setPosition(position);
+				}
+			});
 		}
 	}
 }
