@@ -43,12 +43,10 @@ public class LoginManager extends BaseManager {
 			return false;
 		}
 
-		String sql = "SELECT * FROM Users";
-
 		try (Connection connection = connectDatabase()) {
 
 			Statement stmt = connection.createStatement();
-			ResultSet rs = stmt.executeQuery(sql);
+			ResultSet rs = stmt.executeQuery(Utilities.SQLStrings.SELECT_ALL_USERS);
 
 			while (rs.next()) {
 				username = rs.getString("username");
@@ -81,9 +79,8 @@ public class LoginManager extends BaseManager {
 			return false;
 		}
 
-		String sql = Utilities.SQLStrings.INSERT_USER_STATEMENT;
-
-		try (Connection connection = connectDatabase(); PreparedStatement stmt = connection.prepareStatement(sql);) {
+		try (Connection connection = connectDatabase();
+				PreparedStatement stmt = connection.prepareStatement(Utilities.SQLStrings.INSERT_USER);) {
 
 			stmt.setString(1, inputedUsername);
 			stmt.setString(2, inputedPassword);
@@ -102,9 +99,9 @@ public class LoginManager extends BaseManager {
 	 * @return boolean true if exists, false if not
 	 */
 	private static boolean containsUsername(String username) throws SQLException {
-		String sql = Utilities.SQLStrings.SELECT_SPECIFIC_USER_STATEMENT;
 
-		try (Connection connection = connectDatabase(); PreparedStatement stmt = connection.prepareStatement(sql);) {
+		try (Connection connection = connectDatabase();
+				PreparedStatement stmt = connection.prepareStatement(Utilities.SQLStrings.SELECT_SPECIFIC_USER);) {
 			stmt.setString(1, username);
 			ResultSet rs = stmt.executeQuery();
 
@@ -127,12 +124,10 @@ public class LoginManager extends BaseManager {
 			collection.clear();
 		}
 
-		String sql = "SELECT * FROM Collectible";
-
 		try (Connection connection = connectDatabase()) {
 
 			Statement stmt = connection.createStatement();
-			ResultSet rs = stmt.executeQuery(sql);
+			ResultSet rs = stmt.executeQuery(Utilities.SQLStrings.SELECT_ALL_COLLECTIBLES);
 
 			while (rs.next()) {
 
@@ -161,7 +156,7 @@ public class LoginManager extends BaseManager {
 			collection.clear();
 		}
 
-		String sql = "INSERT INTO Collectible(username, collName, collCondition, collYear) VALUES (?,?,?,?)";
+		String sql = Utilities.SQLStrings.INSERT_COLLECTIBLE;
 
 		try (Connection connection = connectDatabase(); PreparedStatement stmt = connection.prepareStatement(sql);) {
 

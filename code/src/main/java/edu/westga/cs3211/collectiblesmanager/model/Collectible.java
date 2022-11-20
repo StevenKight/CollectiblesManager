@@ -9,46 +9,45 @@ import java.util.Collection;
  * @version Fall 2022
  */
 public class Collectible {
-	
+
 	private Collection<String> conditions;
-	
+
 	private String name;
 	private String condition;
 	private int year;
-	
+
 	/**
 	 * Initializes a new collectible.
 	 * 
-	 * @pre name != null && !name.isBlank() &&
-	 * 		condition != null && !condition.isBlank() &&
-	 * 		year > 0
+	 * @pre name != null && !name.isBlank() && condition != null &&
+	 *      !condition.isBlank() && year > 0
 	 * 
 	 * @param name
 	 * @param condition
 	 * @param year
 	 */
 	public Collectible(String name, String condition, int year) {
-		
+
 		this.conditions = LoginManager.getAllowedConditions();
-		
+
 		if (name == null) {
-			throw new IllegalArgumentException("Name cannot be null.");
+			throw new IllegalArgumentException(Utilities.ExceptionMessages.NULL_NAME);
 		}
 		if (name.isBlank()) {
-			throw new IllegalArgumentException("Name cannot be blank.");
+			throw new IllegalArgumentException(Utilities.ExceptionMessages.BLANK_NAME);
 		}
 		if (!this.conditions.contains(condition)) {
-			throw new IllegalArgumentException("Condition cannot be null.");
+			throw new IllegalArgumentException(Utilities.ExceptionMessages.NULL_CONDITION);
 		}
 		if (year <= 0) {
-			throw new IllegalArgumentException("Year cannot be 0 or less.");
+			throw new IllegalArgumentException(Utilities.ExceptionMessages.LOWER_BOUND_YEAR);
 		}
-		
+
 		this.name = name;
 		this.condition = condition;
 		this.year = year;
 	}
-	
+
 	/*
 	 * Gets the name of the collectible.
 	 */
