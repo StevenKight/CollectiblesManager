@@ -98,7 +98,7 @@ public class LoginManager extends BaseManager {
 	 * @postcondition none
 	 * @return boolean true if exists, false if not
 	 */
-	private static boolean containsUsername(String username) throws SQLException {
+	public static boolean containsUsername(String username) throws SQLException {
 
 		try (Connection connection = connectDatabase();
 				PreparedStatement stmt = connection.prepareStatement(Utilities.SQLStrings.SELECT_SPECIFIC_USER);) {

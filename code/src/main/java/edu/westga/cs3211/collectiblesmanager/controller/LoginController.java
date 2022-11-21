@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.sql.SQLException;
 
 import edu.westga.cs3211.collectiblesmanager.model.LoginManager;
+import edu.westga.cs3211.collectiblesmanager.model.Utilities;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -17,11 +18,8 @@ import javafx.scene.control.TextField;
  */
 public class LoginController extends BaseController {
 
-	private static final String GUI_FXML = "../view/MainPage.fxml";
-	private static final String CREATE_ACCOUNT_FXML = "../view/CreateAccountPage.fxml";
-
-    @FXML
-    private Button createAccountButton;
+	@FXML
+	private Button createAccountButton;
 	@FXML
 	private TextField user;
 	@FXML
@@ -31,7 +29,7 @@ public class LoginController extends BaseController {
 	private void validCredentials(ActionEvent event) throws IOException, SQLException {
 
 		if (this.crossreferenceCredentials()) {
-			this.changeScene(this.user, GUI_FXML);
+			this.changeScene(this.user, Utilities.AppConstants.MAIN_GUI_FXML);
 		} else {
 			this.alertError(this.user);
 			this.alertError(this.password);
@@ -45,6 +43,6 @@ public class LoginController extends BaseController {
 
 	@FXML
 	void navigateToCreateAccountPage(ActionEvent event) throws IOException {
-		this.changeScene(this.user, CREATE_ACCOUNT_FXML);
+		this.changeScene(this.user, Utilities.AppConstants.CREATE_ACCOUNT_FXML);
 	}
 }

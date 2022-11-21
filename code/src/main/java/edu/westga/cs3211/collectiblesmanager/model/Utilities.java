@@ -7,6 +7,14 @@ package edu.westga.cs3211.collectiblesmanager.model;
  * @version Fall 2022
  */
 public class Utilities {
+
+	public static final class AppConstants {
+		public static final String MAIN_GUI_FXML = "../view/MainPage.fxml";
+		public static final String ADD_GUI_FXML = "../view/AddPage.fxml";
+		public static final String CREATE_ACCOUNT_FXML = "../view/CreateAccountPage.fxml";
+		public static final String LOGIN_FXML = "../view/Login.fxml";
+	}
+
 	/**
 	 * All SQL statements
 	 * 
@@ -34,6 +42,7 @@ public class Utilities {
 		public static final String BLANK_NAME = "Name cannot be blank.";
 		public static final String NULL_CONDITION = "Condition cannot be null.";
 		public static final String LOWER_BOUND_YEAR = "Year cannot be 0 or less.";
+		public static final String PASSWORD_MATCH_ERROR = "Passwords do not match!";
 
 	}
 }

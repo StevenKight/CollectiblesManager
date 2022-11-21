@@ -2,6 +2,7 @@ package edu.westga.cs3211.collectiblesmanager;
 
 import java.io.IOException;
 
+import edu.westga.cs3211.collectiblesmanager.model.Utilities;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -17,12 +18,11 @@ import javafx.stage.Stage;
 public class Main extends Application {
 
 	private static final String WINDOW_TITLE = "Collectibles Manager by Steven Kight";
-	private static final String GUI_FXML = "view/Login.fxml";
 
 	@Override
 	public void start(Stage primaryStage) {
 		try {
-			Parent root = FXMLLoader.load(getClass().getResource(GUI_FXML));
+			Parent root = FXMLLoader.load(getClass().getResource(Utilities.AppConstants.LOGIN_FXML));
 			Scene scene = new Scene(root);
 			primaryStage.setScene(scene);
 			primaryStage.setTitle(WINDOW_TITLE);
@@ -43,5 +43,5 @@ public class Main extends Application {
 	public static void main(String[] args) {
 		launch(args);
 	}
-	
+
 }

@@ -6,6 +6,7 @@ import java.time.Year;
 
 import edu.westga.cs3211.collectiblesmanager.model.Collectible;
 import edu.westga.cs3211.collectiblesmanager.model.LoginManager;
+import edu.westga.cs3211.collectiblesmanager.model.Utilities;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -19,14 +20,16 @@ import javafx.scene.control.TextField;
  * @version Fall 2022
  */
 public class AddPageController extends BaseController {
-	
-	private static final String MAIN_GUI_FXML = "../view/MainPage.fxml";
+
 	private static final int MINIMUM_YEAR = 1800;
-	
-	@FXML private TextField collectibleName;
-	@FXML private ComboBox<String> collectibleCondition;
-	@FXML private ComboBox<Integer> collectibleYear;
-	
+
+	@FXML
+	private TextField collectibleName;
+	@FXML
+	private ComboBox<String> collectibleCondition;
+	@FXML
+	private ComboBox<Integer> collectibleYear;
+
 	/**
 	 * Initializes the view of the add page.
 	 * 
@@ -36,50 +39,50 @@ public class AddPageController extends BaseController {
 		this.setupConditionComboBox();
 		this.setupYearComboBox();
 	}
-	
+
 	@FXML
 	private void addCollectible() throws SQLException, IOException {
-		
+
 		String name = this.collectibleName.getText();
 		String condition = this.collectibleCondition.getValue();
-		
-		boolean validInputs = this.validateInput(name, condition); 
-		
+
+		boolean validInputs = this.validateInput(name, condition);
+
 		if (validInputs) {
 			int year = this.collectibleYear.getValue();
-			
+
 			Collectible newCollectible = new Collectible(name, condition, year);
 			LoginManager.addCollectible(newCollectible);
-			this.changeScene(this.collectibleCondition, MAIN_GUI_FXML);
+			this.changeScene(this.collectibleCondition, Utilities.AppConstants.MAIN_GUI_FXML);
 		}
 	}
-	
+
 	@FXML
 	private void cancelAdd() throws IOException {
-		this.changeScene(this.collectibleCondition, MAIN_GUI_FXML);
+		this.changeScene(this.collectibleCondition, Utilities.AppConstants.MAIN_GUI_FXML);
 	}
-	
+
 	private void setupConditionComboBox() {
 		this.collectibleCondition.setItems(FXCollections.observableArrayList(LoginManager.getAllowedConditions()));
 	}
-	
+
 	private void setupYearComboBox() {
-		
+
 		ObservableList<Integer> yearList = FXCollections.observableArrayList();
-		
+
 		int currentYear = Year.now().getValue();
 		int earliestYear = MINIMUM_YEAR;
-		while (currentYear >= earliestYear) {      
+		while (currentYear >= earliestYear) {
 			yearList.add(currentYear);
-			currentYear -= 1;    
+			currentYear -= 1;
 		}
-		
+
 		this.collectibleYear.setItems(yearList);
 	}
-	
+
 	private boolean validateInput(String name, String condition) {
-		boolean[] validInputs = new boolean[]{true, true, true};
-		
+		boolean[] validInputs = new boolean[] { true, true, true };
+
 		if (name.isBlank()) {
 			this.alertError(this.collectibleName);
 			validInputs[0] = false;
@@ -87,12 +90,12 @@ public class AddPageController extends BaseController {
 		if (condition == null || condition.isBlank()) {
 			this.alertError(this.collectibleCondition);
 			validInputs[1] = false;
-		} 
+		}
 		if (this.collectibleYear.getValue() == null) {
 			this.alertError(this.collectibleYear);
 			validInputs[2] = false;
 		}
-		
+
 		return validInputs[0] && validInputs[1] && validInputs[2];
 	}
 }

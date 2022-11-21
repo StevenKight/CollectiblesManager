@@ -22,5 +22,6 @@
       <TextField fx:id="usernameTextField" layoutX="210.0" layoutY="180.0" />
       <TextField fx:id="firstPasswordTextField" layoutX="210.0" layoutY="229.0" />
       <TextField fx:id="secondPasswordTextField" layoutX="210.0" layoutY="287.0" />
+      <Label fx:id="passwordErrorLabel" layoutX="93.0" layoutY="320.0" prefHeight="17.0" prefWidth="388.0" text="Password Error" textFill="#f22c2c" visible="false" />
    </children>
 </AnchorPane>
