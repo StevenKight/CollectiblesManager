@@ -12,9 +12,9 @@ import java.util.List;
 public class GroupManager extends BaseManager {
 
 	private static Group collection;
-	
+
 	private static List<Group> groups;
-	
+
 	/**
 	 * Gets the groups for the user that has logged in.
 	 * 
@@ -22,14 +22,13 @@ public class GroupManager extends BaseManager {
 	 * @throws SQLException
 	 */
 	public static Collection<Group> getUserGroups() throws SQLException {
-		
+
 		if (groups == null) {
 			groups = new ArrayList<Group>();
-		}
-		else if (groups.size() != 0) {
+		} else if (groups.size() != 0) {
 			groups.clear();
 		}
-		
+
 		collection = new Group("Main");
 		groups.add(collection);
 
@@ -50,7 +49,7 @@ public class GroupManager extends BaseManager {
 		loadUserInformation();
 		return groups;
 	}
-	
+
 	public static Collection<Collectible> getUserCollection() {
 		return collection.getCollectibles();
 	}
@@ -62,7 +61,7 @@ public class GroupManager extends BaseManager {
 	 * @throws SQLException
 	 */
 	public static void addCollectible(Collectible newCollectible) throws SQLException {
-		
+
 		String sql = Utilities.SQLStrings.INSERT_COLLECTIBLE;
 
 		try (Connection connection = connectDatabase(); PreparedStatement stmt = connection.prepareStatement(sql);) {
@@ -73,10 +72,10 @@ public class GroupManager extends BaseManager {
 			stmt.setInt(4, newCollectible.getYear());
 			stmt.executeUpdate();
 		}
-		
+
 		collection.addCollectible(newCollectible);
 	}
-	
+
 	/**
 	 * Gets the collection for the user that has logged in.
 	 * 
@@ -101,16 +100,16 @@ public class GroupManager extends BaseManager {
 
 			}
 		}
-		
+
 		return null;
 	}
-	
+
 	private static void loadUserInformation() throws SQLException {
-		
+
 		loadCollectibles();
-		
+
 		loadGroups();
-		
+
 	}
 
 	private static void loadGroups() throws SQLException {
@@ -121,7 +120,7 @@ public class GroupManager extends BaseManager {
 				ResultSet rs = stmt.executeQuery(Utilities.SQLStrings.SELECT_ALL_GROUPS);
 
 				while (rs.next()) {
-					
+
 					if (checkGroup(group, rs)) {
 						group.addCollectible(getCollectible(rs.getInt("ID")));
 					}
@@ -146,9 +145,9 @@ public class GroupManager extends BaseManager {
 			}
 		}
 	}
-	
+
 	public static void changeCollection(String groupName) {
-		
+
 		for (Group group : groups) {
 			if (group.getName().equals(groupName)) {
 				collection = group;
@@ -157,7 +156,8 @@ public class GroupManager extends BaseManager {
 	}
 
 	private static boolean checkGroup(Group group, ResultSet rs) throws SQLException {
-		return group.getName().equals(rs.getString("groupName")) && LoginManager.getUsername().equals(rs.getString("userName"));
+		return group.getName().equals(rs.getString("groupName"))
+				&& LoginManager.getUsername().equals(rs.getString("userName"));
 	}
-	
+
 }

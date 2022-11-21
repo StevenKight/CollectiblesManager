@@ -53,13 +53,12 @@ public class AddPageController extends BaseController {
 			int year = this.collectibleYear.getValue();
 
 			Collectible newCollectible = new Collectible(name, condition, year);
-<<<<<<< HEAD
-			LoginManager.addCollectible(newCollectible);
-			this.changeScene(this.collectibleCondition, Utilities.AppConstants.MAIN_GUI_FXML);
-=======
+
+//			LoginManager.addCollectible(newCollectible);
+//			this.changeScene(this.collectibleCondition, Utilities.AppConstants.MAIN_GUI_FXML);
+
 			GroupManager.addCollectible(newCollectible);
-			this.changeScene(this.collectibleCondition, MAIN_GUI_FXML);
->>>>>>> refs/remotes/origin/main
+			this.changeScene(this.collectibleCondition, Utilities.AppConstants.MAIN_GUI_FXML);
 		}
 	}
 
