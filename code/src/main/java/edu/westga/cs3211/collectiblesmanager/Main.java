@@ -18,12 +18,13 @@ import javafx.stage.Stage;
 public class Main extends Application {
 
 	private static final String WINDOW_TITLE = "Collectible Manager";
+	private static final String GUI_FXML = "view/Login.fxml";
 
 
 	@Override
 	public void start(Stage primaryStage) {
 		try {
-			Parent root = FXMLLoader.load(getClass().getResource(Utilities.AppConstants.LOGIN_FXML));
+			Parent root = FXMLLoader.load(getClass().getResource(GUI_FXML));
 			Scene scene = new Scene(root);
 			primaryStage.setScene(scene);
 			primaryStage.setTitle(WINDOW_TITLE);
