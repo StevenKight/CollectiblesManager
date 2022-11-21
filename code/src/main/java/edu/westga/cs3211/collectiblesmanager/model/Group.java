@@ -45,6 +45,7 @@ public class Group {
 	
 	/**
 	 * Adds a new collectible to the group
+	 *
 	 */
 	public void addCollectible(Collectible collectible) {
 		this.collectibles.add(collectible);

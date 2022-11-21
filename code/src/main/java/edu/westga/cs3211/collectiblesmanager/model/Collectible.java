@@ -28,7 +28,7 @@ public class Collectible {
 	 */
 	public Collectible(String name, String condition, int year) {
 
-		this.conditions = LoginManager.getAllowedConditions();
+		this.conditions = GroupManager.getAllowedConditions();
 
 		if (name == null) {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.NULL_NAME);

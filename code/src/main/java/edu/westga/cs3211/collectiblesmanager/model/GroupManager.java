@@ -159,5 +159,21 @@ public class GroupManager extends BaseManager {
 		return group.getName().equals(rs.getString("groupName"))
 				&& LoginManager.getUsername().equals(rs.getString("userName"));
 	}
+	
+	/**
+	 * Gets the allowed values for the condition of a collectible.
+	 * 
+	 * @return A collection of possible condition values.
+	 */
+	public static Collection<String> getAllowedConditions() {
+
+		Collection<String> conditions = new ArrayList<String>();
+
+		conditions.add("Bad");
+		conditions.add("Good");
+		conditions.add("Mint");
+
+		return conditions;
+	}
 
 }

@@ -110,22 +110,6 @@ public class LoginManager extends BaseManager {
 	}
 
 	/**
-	 * Gets the allowed values for the condition of a collectible.
-	 * 
-	 * @return A collection of possible condition values.
-	 */
-	public static Collection<String> getAllowedConditions() {
-
-		Collection<String> conditions = new ArrayList<String>();
-
-		conditions.add("Bad");
-		conditions.add("Good");
-		conditions.add("Mint");
-
-		return conditions;
-	}
-
-	/**
 	 * Logs the user out and removes all data.
 	 */
 	public static void loggout() {

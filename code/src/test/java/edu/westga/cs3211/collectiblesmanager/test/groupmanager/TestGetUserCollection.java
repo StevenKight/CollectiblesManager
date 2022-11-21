@@ -1,4 +1,4 @@
-package edu.westga.cs3211.collectiblesmanager.test.loginmanager;
+package edu.westga.cs3211.collectiblesmanager.test.groupmanager;
 
 import static org.junit.jupiter.api.Assertions.*;
 

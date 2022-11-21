@@ -65,7 +65,7 @@ public class AddPageController extends BaseController {
 	}
 
 	private void setupConditionComboBox() {
-		this.collectibleCondition.setItems(FXCollections.observableArrayList(LoginManager.getAllowedConditions()));
+		this.collectibleCondition.setItems(FXCollections.observableArrayList(GroupManager.getAllowedConditions()));
 	}
 
 	private void setupYearComboBox() {
