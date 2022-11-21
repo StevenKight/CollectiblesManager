@@ -9,6 +9,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
 import edu.westga.cs3211.collectiblesmanager.model.Collectible;
+import edu.westga.cs3211.collectiblesmanager.model.GroupManager;
 import edu.westga.cs3211.collectiblesmanager.model.LoginManager;
 
 /**
@@ -29,8 +30,9 @@ class TestGetUserCollection {
 	@Test
 	void testNoCollectibles() throws SQLException {
 		LoginManager.authorize("Anja", "Remshagen");
+		GroupManager.getUserGroups();
 		
-		ArrayList<Collectible> actual = (ArrayList<Collectible>) LoginManager.getUserCollection();
+		ArrayList<Collectible> actual = (ArrayList<Collectible>) GroupManager.getUserCollection();
 		
 		assertEquals(0, actual.size());
 	}
@@ -38,12 +40,13 @@ class TestGetUserCollection {
 	@Test
 	void testOneCollectibles() throws SQLException {
 		LoginManager.authorize("Jonathan", "Corley");
+		GroupManager.getUserGroups();
 		
 		Collectible collectible = new Collectible("Pikachu", "Good", 2020);
 		ArrayList<Collectible> expected = new ArrayList<Collectible>();
 		expected.add(collectible);
 		
-		ArrayList<Collectible> actual = (ArrayList<Collectible>) LoginManager.getUserCollection();
+		ArrayList<Collectible> actual = (ArrayList<Collectible>) GroupManager.getUserCollection();
 		
 		this.runAssertStep(expected, actual);
 	}
@@ -51,6 +54,7 @@ class TestGetUserCollection {
 	@Test
 	void testMultipleCollectibles() throws SQLException {
 		LoginManager.authorize("Steven", "Kight");
+		GroupManager.getUserGroups();
 
 		Collectible collectible1 = new Collectible("Mewtwo", "Mint", 2017);
 		Collectible collectible2 = new Collectible("Raichu", "Good", 2017);
@@ -61,7 +65,7 @@ class TestGetUserCollection {
 		expected.add(collectible2);
 		expected.add(collectible3);
 		
-		ArrayList<Collectible> actual = (ArrayList<Collectible>) LoginManager.getUserCollection();
+		ArrayList<Collectible> actual = (ArrayList<Collectible>) GroupManager.getUserCollection();
 		
 		this.runAssertStep(expected, actual);
 		

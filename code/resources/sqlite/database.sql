@@ -38,5 +38,6 @@ CREATE TABLE UserGroups (
     PRIMARY KEY (username, groupName, ID)
 );
 INSERT INTO UserGroups VALUES('testuser','testGroup',5);
+INSERT INTO usergroups VALUES ("testuser", "testGroup2", null);
 
 COMMIT;

@@ -63,10 +63,6 @@ public class GroupManager extends BaseManager {
 	 */
 	public static void addCollectible(Collectible newCollectible) throws SQLException {
 		
-		if (collection.getCollectibles().size() != 0) {
-			collection.getCollectibles().clear();
-		}
-
 		String sql = Utilities.SQLStrings.INSERT_COLLECTIBLE;
 
 		try (Connection connection = connectDatabase(); PreparedStatement stmt = connection.prepareStatement(sql);) {
@@ -77,6 +73,8 @@ public class GroupManager extends BaseManager {
 			stmt.setInt(4, newCollectible.getYear());
 			stmt.executeUpdate();
 		}
+		
+		collection.addCollectible(newCollectible);
 	}
 	
 	/**

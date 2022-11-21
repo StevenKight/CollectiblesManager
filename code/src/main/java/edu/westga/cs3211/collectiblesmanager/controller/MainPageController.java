@@ -75,6 +75,10 @@ public class MainPageController extends BaseController {
 	@FXML
 	private void groupChange() {
 		this.collectibles.setItems(FXCollections.observableArrayList(this.groupsBar.getValue().getCollectibles()));
+		
+		if (this.collectibles.getItems().contains(null)) {
+			this.collectibles.getItems().clear();
+		}
 	}
 
 	private void setupSplitPlane() {

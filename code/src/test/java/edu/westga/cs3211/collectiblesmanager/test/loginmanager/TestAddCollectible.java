@@ -15,6 +15,7 @@ import org.junit.jupiter.api.Test;
 
 import edu.westga.cs3211.collectiblesmanager.model.BaseManager;
 import edu.westga.cs3211.collectiblesmanager.model.Collectible;
+import edu.westga.cs3211.collectiblesmanager.model.GroupManager;
 import edu.westga.cs3211.collectiblesmanager.model.LoginManager;
 
 class TestAddCollectible {
@@ -25,11 +26,12 @@ class TestAddCollectible {
 	@BeforeAll
 	public static void initialSetup() throws SQLException{
 		LoginManager.authorize("Jonathan", "Corley");
+		GroupManager.getUserGroups();
 	}
 	
 	@BeforeEach
 	public void setupEach() throws SQLException{
-		this.collectiblesBefore = LoginManager.getUserCollection().size();
+		this.collectiblesBefore = GroupManager.getUserCollection().size();
 		collectibleNames = new ArrayList<String>();
 	}
 	
@@ -61,9 +63,9 @@ class TestAddCollectible {
 		collectibleNames.add("Test One");
 		
 		Collectible newCollectible = new Collectible("Test One", "Good", 2002);
-		LoginManager.addCollectible(newCollectible);
+		GroupManager.addCollectible(newCollectible);
 		
-		ArrayList<Collectible> actual = (ArrayList<Collectible>) LoginManager.getUserCollection();
+		ArrayList<Collectible> actual = (ArrayList<Collectible>) GroupManager.getUserCollection();
 		
 		assertEquals(collectiblesBefore +1, actual.size());
 		
@@ -82,11 +84,11 @@ class TestAddCollectible {
 		Collectible newCollectibleOne = new Collectible("Test One", "Mint", 2021);
 		Collectible newCollectibleTwo = new Collectible("Test Two", "Bad", 1999);
 		Collectible newCollectibleThree = new Collectible("Test Three", "Good", 2010);
-		LoginManager.addCollectible(newCollectibleOne);
-		LoginManager.addCollectible(newCollectibleTwo);
-		LoginManager.addCollectible(newCollectibleThree);
+		GroupManager.addCollectible(newCollectibleOne);
+		GroupManager.addCollectible(newCollectibleTwo);
+		GroupManager.addCollectible(newCollectibleThree);
 		
-		ArrayList<Collectible> actual = (ArrayList<Collectible>) LoginManager.getUserCollection();
+		ArrayList<Collectible> actual = (ArrayList<Collectible>) GroupManager.getUserCollection();
 		
 		assertEquals(collectiblesBefore + 3, actual.size());
 		
