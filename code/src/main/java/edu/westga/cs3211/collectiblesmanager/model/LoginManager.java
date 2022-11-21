@@ -8,6 +8,8 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Collection;
 
+import javafx.scene.control.MenuItem;
+
 /**
  * Login manager that handles the login system and giving feedback to view.
  * 
@@ -17,8 +19,6 @@ import java.util.Collection;
 public class LoginManager extends BaseManager {
 
 	private static String username;
-
-	private static Collection<Collectible> collection;
 
 	/**
 	 * Gets the user-name of the user.
@@ -51,10 +51,7 @@ public class LoginManager extends BaseManager {
 			while (rs.next()) {
 				username = rs.getString("username");
 
-				if (inputedUsername.equals(username) && inputedPassword.equals(rs.getString("userPassword"))) {
-
-					collection = new ArrayList<Collectible>();
-
+				if (inputedUsername.equals(username) && inputedPassword.equals(rs.getString("userPassword"))) {					
 					return true;
 				}
 
@@ -67,12 +64,12 @@ public class LoginManager extends BaseManager {
 	/**
 	 * Creates a username and password if the username does not already exist
 	 * 
-	 * @precondition username does not already exist in the database
+	 * @precondition username does not already exist in the database or be blank
 	 * @postcondition username and password are inserted in the database
 	 * @return boolean true if added, false if not
 	 */
 	public static boolean createAccount(String inputedUsername, String inputedPassword) throws SQLException {
-		if (inputedUsername == null || inputedPassword == null) {
+		if (inputedUsername.isBlank() || inputedPassword.isBlank()) {
 			return false;
 		}
 		if (containsUsername(inputedUsername)) {
@@ -113,62 +110,6 @@ public class LoginManager extends BaseManager {
 	}
 
 	/**
-	 * Gets the collection for the user that has logged in.
-	 * 
-	 * @return The collection for the logged in user.
-	 * @throws SQLException
-	 */
-	public static Collection<Collectible> getUserCollection() throws SQLException {
-
-		if (collection.size() != 0) {
-			collection.clear();
-		}
-
-		try (Connection connection = connectDatabase()) {
-
-			Statement stmt = connection.createStatement();
-			ResultSet rs = stmt.executeQuery(Utilities.SQLStrings.SELECT_ALL_COLLECTIBLES);
-
-			while (rs.next()) {
-
-				if (username.equals(rs.getString("username"))) {
-
-					Collectible collectible = new Collectible(rs.getString("collName"), rs.getString("collCondition"),
-							rs.getInt("collYear"));
-					collection.add(collectible);
-				}
-
-			}
-		}
-
-		return collection;
-	}
-
-	/**
-	 * Adds a new given collectible to the users collection.
-	 * 
-	 * @param newCollectible The collectible to add to the users collection.
-	 * @throws SQLException
-	 */
-	public static void addCollectible(Collectible newCollectible) throws SQLException {
-
-		if (collection.size() != 0) {
-			collection.clear();
-		}
-
-		String sql = Utilities.SQLStrings.INSERT_COLLECTIBLE;
-
-		try (Connection connection = connectDatabase(); PreparedStatement stmt = connection.prepareStatement(sql);) {
-
-			stmt.setString(1, username);
-			stmt.setString(2, newCollectible.getName());
-			stmt.setString(3, newCollectible.getCondition());
-			stmt.setInt(4, newCollectible.getYear());
-			stmt.executeUpdate();
-		}
-	}
-
-	/**
 	 * Gets the allowed values for the condition of a collectible.
 	 * 
 	 * @return A collection of possible condition values.
@@ -189,6 +130,5 @@ public class LoginManager extends BaseManager {
 	 */
 	public static void loggout() {
 		username = "";
-		collection = new ArrayList<Collectible>();
 	}
 }

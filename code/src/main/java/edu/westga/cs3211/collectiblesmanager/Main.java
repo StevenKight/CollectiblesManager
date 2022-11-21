@@ -12,12 +12,17 @@ import javafx.stage.Stage;
 /**
  * Entry point for the collectible manager application
  * 
- * @author Steven Kight
+ * @author Steven Kight, Garrett Brenner and Gavin Coppola
  * @version Fall 2022
  */
 public class Main extends Application {
 
+<<<<<<< HEAD
 	private static final String WINDOW_TITLE = "Collectibles Manager by Steven Kight";
+=======
+	private static final String WINDOW_TITLE = "Collectible Manager";
+	private static final String GUI_FXML = "view/Login.fxml";
+>>>>>>> refs/remotes/origin/main
 
 	@Override
 	public void start(Stage primaryStage) {

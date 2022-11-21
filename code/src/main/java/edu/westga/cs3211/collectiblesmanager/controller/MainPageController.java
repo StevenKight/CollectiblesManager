@@ -4,14 +4,18 @@ import java.io.IOException;
 import java.sql.SQLException;
 
 import edu.westga.cs3211.collectiblesmanager.model.Collectible;
+import edu.westga.cs3211.collectiblesmanager.model.Group;
+import edu.westga.cs3211.collectiblesmanager.model.GroupManager;
 import edu.westga.cs3211.collectiblesmanager.model.LoginManager;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.ListView;
 import javafx.scene.control.MenuButton;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.SplitPane.Divider;
 
@@ -31,6 +35,8 @@ public class MainPageController extends BaseController {
 	@FXML
 	private MenuButton userBar;
 	@FXML
+	private ComboBox<Group> groupsBar;
+	@FXML
 	private ListView<Collectible> collectibles;
 
 	/**
@@ -45,7 +51,13 @@ public class MainPageController extends BaseController {
 		}
 
 		this.setupSplitPlane();
-		this.collectibles.setItems(FXCollections.observableArrayList(LoginManager.getUserCollection()));
+		
+		for (Group group : GroupManager.getUserGroups()) {
+			this.groupsBar.getItems().add(group);
+		}
+		
+		this.collectibles.setItems(FXCollections.observableArrayList(GroupManager.getUserCollection()));
+		
 		this.userBar.setText(LoginManager.getUsername());
 	}
 
@@ -58,6 +70,15 @@ public class MainPageController extends BaseController {
 	@FXML
 	private void addCollectible() throws IOException {
 		this.changeScene(this.splitPane, ADD_GUI_FXML);
+	}
+	
+	@FXML
+	private void groupChange() {
+		this.collectibles.setItems(FXCollections.observableArrayList(this.groupsBar.getValue().getCollectibles()));
+		
+		if (this.collectibles.getItems().contains(null)) {
+			this.collectibles.getItems().clear();
+		}
 	}
 
 	private void setupSplitPlane() {

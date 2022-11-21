@@ -24,9 +24,11 @@ public class Utilities {
 	public static final class SQLStrings {
 		public static final String DATABASE_DB = "collectiblesDatabase.db";
 		public static final String SELECT_ALL_USERS = "SELECT * FROM Users";
-		public static final String INSERT_USER = "INSERT INTO Users(username, userPassword) VALUES (?,?)";
-		public static final String SELECT_SPECIFIC_USER = "SELECT Username FROM Users WHERE Username = ?";
 		public static final String SELECT_ALL_COLLECTIBLES = "SELECT * FROM Collectible";
+		public static final String SELECT_ALL_GROUPS = "SELECT * FROM UserGroups";
+		public static final String SELECT_SPECIFIC_USER = "SELECT Username FROM Users WHERE Username = ?";
+		public static final String SELECT_SPECIFIC_GROUP_COLLECTIBLES = "SELECT ID FROM UserGroups WHERE groupName = ? AND Username = ?";
+		public static final String INSERT_USER = "INSERT INTO Users(username, userPassword) VALUES (?,?)";
 		public static final String INSERT_COLLECTIBLE = "INSERT INTO Collectible(username, collName, collCondition, collYear) VALUES (?,?,?,?)";
 	}
 
