@@ -47,7 +47,7 @@ public class LoginManager extends BaseManager {
 			while (rs.next()) {
 				username = rs.getString("username");
 
-				if (inputedUsername.equals(username) && inputedPassword.equals(rs.getString("userPassword"))) {					
+				if (inputedUsername.trim().equals(username) && inputedPassword.equals(rs.getString("userPassword"))) {
 					return true;
 				}
 
