@@ -70,7 +70,7 @@ public class CreateAccountController extends BaseController {
 					Utilities.ExceptionMessages.USERNAME_ERROR_MESSAGE);
 			return;
 		}
-		if (LoginManager.createAccount(this.usernameTextField.getText().toLowerCase(),
+		if (LoginManager.createAccount(this.usernameTextField.getText().toLowerCase().trim(),
 				this.secondPasswordTextField.getText())) {
 			this.changeScene(this.accountCreateButton, Utilities.AppConstants.LOGIN_FXML);
 		}
