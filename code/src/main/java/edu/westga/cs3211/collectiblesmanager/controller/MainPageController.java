@@ -8,6 +8,7 @@ import edu.westga.cs3211.collectiblesmanager.model.Group;
 import edu.westga.cs3211.collectiblesmanager.model.GroupManager;
 import edu.westga.cs3211.collectiblesmanager.model.LoginManager;
 import edu.westga.cs3211.collectiblesmanager.model.Utilities;
+import javafx.beans.binding.Bindings;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
@@ -15,6 +16,7 @@ import javafx.collections.ObservableArray;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.ListView;
 import javafx.scene.control.MenuButton;
@@ -38,6 +40,15 @@ public class MainPageController extends BaseController {
 	@FXML
 	private ListView<Collectible> collectibles;
 
+	@FXML
+	private Button manageGroupsButton;
+
+	@FXML
+	private Button removeGroupButton;
+
+	@FXML
+	private Button removeItemButton;
+
 	private Group main;
 
 	/**
@@ -46,6 +57,7 @@ public class MainPageController extends BaseController {
 	 * @throws SQLException
 	 */
 	public void initialize() throws SQLException {
+		this.setupButtonEnabling();
 
 		this.setupSplitPlane();
 
@@ -118,6 +130,13 @@ public class MainPageController extends BaseController {
 		}
 
 		GroupManager.changeCollection(this.groupsBar.getValue());
+	}
+
+	private void setupButtonEnabling() {
+		this.removeItemButton.disableProperty()
+				.bind(Bindings.isEmpty(this.collectibles.getSelectionModel().getSelectedItems()));
+		this.manageGroupsButton.disableProperty()
+				.bind(Bindings.isEmpty(this.collectibles.getSelectionModel().getSelectedItems()));
 	}
 
 	private void setupSplitPlane() {
