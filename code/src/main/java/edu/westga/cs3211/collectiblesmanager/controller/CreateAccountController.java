@@ -18,7 +18,7 @@ import javafx.scene.control.TextField;
 /**
  * CreateAccount controller
  * 
- * @author gavincoppola
+ * @author Gavin Coppola
  * @version Fall 2022
  *
  */
@@ -76,24 +76,11 @@ public class CreateAccountController extends BaseController {
 		}
 	}
 
-	private void showInfo(String title, String header, String message) {
-		Alert alert = new Alert(AlertType.ERROR);
-		alert.setTitle(title);
-		alert.setHeaderText(header);
-		alert.setContentText(message);
-		alert.showAndWait();
-	}
-
 	private void setupButtonEnabling() {
 		this.accountCreateButton.disableProperty().bind(Bindings.isEmpty(this.usernameTextField.textProperty())
 				.or(Bindings.isEmpty(this.firstPasswordTextField.textProperty())
 						.or(Bindings.isEmpty(this.secondPasswordTextField.textProperty()).or(this.firstPasswordTextField
 								.textProperty().isNotEqualTo(this.secondPasswordTextField.textProperty())))));
-	}
-
-	private void setPasswordErrorLabel(boolean visable, String message) {
-		this.passwordErrorLabel.setVisible(visable);
-		this.passwordErrorLabel.setText(message);
 	}
 
 	private void setUpPasswordValidation() {
@@ -120,5 +107,18 @@ public class CreateAccountController extends BaseController {
 
 		});
 
+	}
+
+	private void setPasswordErrorLabel(boolean visable, String message) {
+		this.passwordErrorLabel.setVisible(visable);
+		this.passwordErrorLabel.setText(message);
+	}
+
+	private void showInfo(String title, String header, String message) {
+		Alert alert = new Alert(AlertType.ERROR);
+		alert.setTitle(title);
+		alert.setHeaderText(header);
+		alert.setContentText(message);
+		alert.showAndWait();
 	}
 }
