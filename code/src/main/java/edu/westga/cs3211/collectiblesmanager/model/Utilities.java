@@ -23,6 +23,7 @@ public class Utilities {
 	 */
 	public static final class SQLStrings {
 		public static final String DATABASE_DB = "collectiblesDatabase.db";
+		public static final String RESET_SEQUENCE_COLLECTIBLE = "UPDATE SQLITE_SEQUENCE SET SEQ=0 WHERE NAME='Collectible';";
 		public static final String SELECT_ALL_USERS = "SELECT * FROM Users";
 		public static final String SELECT_ALL_COLLECTIBLES = "SELECT * FROM Collectible";
 		public static final String SELECT_ALL_GROUPS = "SELECT * FROM UserGroups";
@@ -30,6 +31,8 @@ public class Utilities {
 		public static final String SELECT_SPECIFIC_GROUP_COLLECTIBLES = "SELECT ID FROM UserGroups WHERE groupName = ? AND Username = ?";
 		public static final String INSERT_USER = "INSERT INTO Users(username, userPassword) VALUES (?,?)";
 		public static final String INSERT_COLLECTIBLE = "INSERT INTO Collectible(username, collName, collCondition, collYear) VALUES (?,?,?,?)";
+		public static final String DELETE_COLLECTIBLE = "DELETE FROM Collectible WHERE ID = ?";
+		public static final String UPDATE_COLLECTIBLE_GROUP = "UPDATE UserGroups SET ID = null WHERE username = ? AND groupName = ? AND ID = ?";
 	}
 
 	/**

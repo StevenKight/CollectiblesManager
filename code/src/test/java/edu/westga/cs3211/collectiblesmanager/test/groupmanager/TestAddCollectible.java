@@ -31,7 +31,8 @@ class TestAddCollectible {
 	
 	@BeforeEach
 	public void setupEach() throws SQLException{
-		this.collectiblesBefore = GroupManager.getUserCollection().size();
+		Collection<Collectible> test = GroupManager.getUserCollection();
+		this.collectiblesBefore = test.size();
 		collectibleNames = new ArrayList<String>();
 	}
 	
@@ -62,16 +63,16 @@ class TestAddCollectible {
 		
 		collectibleNames.add("Test One");
 		
+		ArrayList<Collectible> actual = (ArrayList<Collectible>) GroupManager.getUserCollection();
+		
 		Collectible newCollectible = new Collectible("Test One", "Good", 2002);
 		GroupManager.addCollectible(newCollectible);
 		
-		ArrayList<Collectible> actual = (ArrayList<Collectible>) GroupManager.getUserCollection();
+		actual = (ArrayList<Collectible>) GroupManager.getUserCollection();
 		
 		assertEquals(collectiblesBefore +1, actual.size());
 		
-		int lastIndex = actual.size() - 1;
-		this.runTests(newCollectible, actual, lastIndex);
-		
+		assertTrue(actual.contains(newCollectible));
 	}
 	
 	@Test
@@ -92,21 +93,9 @@ class TestAddCollectible {
 		
 		assertEquals(collectiblesBefore + 3, actual.size());
 		
-		int lastIndex = actual.size() - 1;
-		this.runTests(newCollectibleThree, actual, lastIndex);
-		
-		lastIndex -= 1;
-		this.runTests(newCollectibleTwo, actual, lastIndex);
-		
-		lastIndex -= 1;
-		this.runTests(newCollectibleOne, actual, lastIndex);
-		
-	}
-	
-	private void runTests(Collectible newCollectible, ArrayList<Collectible> actual, int lastIndex) {
-		assertEquals(newCollectible.getName(), actual.get(lastIndex).getName());
-		assertEquals(newCollectible.getCondition(), actual.get(lastIndex).getCondition());
-		assertEquals(newCollectible.getYear(), actual.get(lastIndex).getYear());
+		assertTrue(actual.contains(newCollectibleOne));
+		assertTrue(actual.contains(newCollectibleTwo));
+		assertTrue(actual.contains(newCollectibleThree));
 	}
 
 }

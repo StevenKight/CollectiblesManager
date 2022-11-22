@@ -52,12 +52,12 @@ public class CreateAccountController extends BaseController {
 
 	@FXML
 	void submitAccountCreation(ActionEvent event) throws SQLException, IOException {
-		if (LoginManager.containsUsername(usernameTextField.getText())) {
+		if (LoginManager.containsUsername(this.usernameTextField.getText())) {
 			this.showInfo("Username Error", "Username already exists.", "Please choose a new username");
 			return;
 		}
-		if (LoginManager.createAccount(usernameTextField.getText(), secondPasswordTextField.getText())) {
-			this.changeScene(accountCreateButton, Utilities.AppConstants.LOGIN_FXML);
+		if (LoginManager.createAccount(this.usernameTextField.getText(), this.secondPasswordTextField.getText())) {
+			this.changeScene(this.accountCreateButton, Utilities.AppConstants.LOGIN_FXML);
 		}
 	}
 

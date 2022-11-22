@@ -11,6 +11,7 @@ import java.util.List;
 
 public class GroupManager extends BaseManager {
 
+	private static Group beforeRemove;
 	private static Group collection;
 
 	private static List<Group> groups;
@@ -23,14 +24,11 @@ public class GroupManager extends BaseManager {
 	 */
 	public static Collection<Group> getUserGroups() throws SQLException {
 
-		if (groups == null) {
+		if (groups == null || groups.size() != 0) {
 			groups = new ArrayList<Group>();
-		} else if (groups.size() != 0) {
-			groups.clear();
+			collection = new Group("Main");
+			groups.add(collection);
 		}
-
-		collection = new Group("Main");
-		groups.add(collection);
 
 		try (Connection connection = connectDatabase()) {
 
@@ -38,19 +36,28 @@ public class GroupManager extends BaseManager {
 			ResultSet rs = stmt.executeQuery(Utilities.SQLStrings.SELECT_ALL_GROUPS);
 
 			while (rs.next()) {
-
-				if (LoginManager.getUsername().equals(rs.getString("username"))) {
+				
+				if (LoginManager.getUsername().equals(rs.getString("username")) && !checkGroupExistance(rs)) {
 					groups.add(new Group(rs.getString("groupName")));
 				}
 
 			}
 		}
 
-		loadUserInformation();
 		return groups;
 	}
 
-	public static Collection<Collectible> getUserCollection() {
+	private static boolean checkGroupExistance(ResultSet rs) throws SQLException {
+		for (Group group : groups) {
+			if (group.getName().equals(rs.getString("groupName"))) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public static Collection<Collectible> getUserCollection() throws SQLException {
+		loadUserInformation();
 		return collection.getCollectibles();
 	}
 
@@ -72,17 +79,44 @@ public class GroupManager extends BaseManager {
 			stmt.setInt(4, newCollectible.getYear());
 			stmt.executeUpdate();
 		}
+	}
+	
+	public static void removeCollectible(Collectible collectible) throws SQLException {
 
-		collection.addCollectible(newCollectible);
+		String sql = Utilities.SQLStrings.DELETE_COLLECTIBLE;
+
+		try (Connection connection = connectDatabase(); PreparedStatement stmt = connection.prepareStatement(sql);) {
+
+			stmt.setInt(1, collectible.getID());
+			stmt.executeUpdate();
+		}
+		
+		sql = Utilities.SQLStrings.UPDATE_COLLECTIBLE_GROUP;
+
+		try (Connection connection = connectDatabase(); PreparedStatement stmt = connection.prepareStatement(sql);) {
+
+			stmt.setString(1, LoginManager.getUsername());
+			stmt.setString(2, collection.getName());
+			stmt.setInt(3, collectible.getID());
+			stmt.executeUpdate();
+		}
+		
+		for (Group group : groups) {
+			group.removeCollectible(collectible);
+		}
+		
+		resetSequencing();
 	}
 
 	/**
 	 * Gets the collection for the user that has logged in.
 	 * 
+	 * @param id The id of the collectible to retrieve.
+	 * 
 	 * @return The collection for the logged in user.
 	 * @throws SQLException
 	 */
-	public static Collectible getCollectible(int ID) throws SQLException {
+	public static Collectible getCollectible(int id) throws SQLException {
 
 		try (Connection connection = connectDatabase()) {
 
@@ -91,10 +125,12 @@ public class GroupManager extends BaseManager {
 
 			while (rs.next()) {
 
-				if (ID == rs.getInt("ID")) {
+				if (id == rs.getInt("ID")) {
 
 					Collectible collectible = new Collectible(rs.getString("collName"), rs.getString("collCondition"),
 							rs.getInt("collYear"));
+					collectible.setID(rs.getInt("ID"));
+					
 					return collectible;
 				}
 
@@ -105,15 +141,15 @@ public class GroupManager extends BaseManager {
 	}
 
 	private static void loadUserInformation() throws SQLException {
-
+		collection.getCollectibles().clear();
+		
 		loadCollectibles();
-
 		loadGroups();
-
 	}
 
 	private static void loadGroups() throws SQLException {
 		for (Group group : groups) {
+			
 			try (Connection connection = connectDatabase()) {
 
 				Statement stmt = connection.createStatement();
@@ -146,11 +182,12 @@ public class GroupManager extends BaseManager {
 		}
 	}
 
-	public static void changeCollection(String groupName) {
+	public static void changeCollection(Group groupSelected) {
 
 		for (Group group : groups) {
-			if (group.getName().equals(groupName)) {
+			if (group.equals(groupSelected)) {
 				collection = group;
+				break;
 			}
 		}
 	}
@@ -174,6 +211,16 @@ public class GroupManager extends BaseManager {
 		conditions.add("Mint");
 
 		return conditions;
+	}
+	
+	private static void resetSequencing() throws SQLException {
+		String sql = Utilities.SQLStrings.RESET_SEQUENCE_COLLECTIBLE;
+		
+		try (Connection connection = BaseManager.connectDatabase();
+				PreparedStatement stmt = connection.prepareStatement(sql);) {
+			
+			stmt.executeUpdate();
+		}
 	}
 
 }

@@ -5,10 +5,6 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.util.ArrayList;
-import java.util.Collection;
-
-import javafx.scene.control.MenuItem;
 
 /**
  * Login manager that handles the login system and giving feedback to view.
@@ -66,6 +62,10 @@ public class LoginManager extends BaseManager {
 	 * 
 	 * @precondition username does not already exist in the database or be blank
 	 * @postcondition username and password are inserted in the database
+	 * 
+	 * @param inputedUsername The username given by the user.
+	 * @param inputedPassword The password given by the user.
+	 * 
 	 * @return boolean true if added, false if not
 	 */
 	public static boolean createAccount(String inputedUsername, String inputedPassword) throws SQLException {
@@ -93,6 +93,9 @@ public class LoginManager extends BaseManager {
 	 * 
 	 * @precondition username != null
 	 * @postcondition none
+	 * 
+	 * @param username The username to check for existance of.
+	 * 
 	 * @return boolean true if exists, false if not
 	 */
 	public static boolean containsUsername(String username) throws SQLException {

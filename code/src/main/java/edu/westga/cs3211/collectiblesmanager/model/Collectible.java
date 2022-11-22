@@ -12,6 +12,7 @@ public class Collectible {
 
 	private Collection<String> conditions;
 
+	private int id;
 	private String name;
 	private String condition;
 	private int year;
@@ -42,7 +43,7 @@ public class Collectible {
 		if (year <= 0) {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.LOWER_BOUND_YEAR);
 		}
-
+		
 		this.name = name;
 		this.condition = condition;
 		this.year = year;
@@ -69,8 +70,32 @@ public class Collectible {
 		return this.year;
 	}
 
+	public int getID() {
+		return this.id;
+	}
+
+	public void setID(int iD) {
+		this.id = iD;
+	}
+
 	@Override
 	public String toString() {
 		return this.name + " in " + this.condition + " condition from " + this.year;
 	}
+	
+	@Override
+    public boolean equals(Object object) {
+		Collectible collectible = (Collectible) object;
+		
+		try {
+			return this.name.equals(collectible.getName()) && this.condition.equals(collectible.getCondition()) && this.year == collectible.getYear();
+		} catch (Exception e) {
+			return false;
+		}
+	}
+	
+	@Override
+    public int hashCode() {
+        return this.id;
+    }
 }

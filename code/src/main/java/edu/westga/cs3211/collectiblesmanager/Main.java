@@ -2,7 +2,6 @@ package edu.westga.cs3211.collectiblesmanager;
 
 import java.io.IOException;
 
-import edu.westga.cs3211.collectiblesmanager.model.Utilities;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;

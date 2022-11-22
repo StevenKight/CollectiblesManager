@@ -31,6 +31,8 @@ public class Group {
 
 	/**
 	 * Gets the name of the collectible.
+	 * 
+	 * @return The name of the group.
 	 */
 	public String getName() {
 		return this.name;
@@ -38,6 +40,8 @@ public class Group {
 
 	/**
 	 * Gets the condition of the collectible.
+	 * 
+	 * @return A collection of the group's collectibles.
 	 */
 	public Collection<Collectible> getCollectibles() {
 		return this.collectibles;
@@ -45,10 +49,24 @@ public class Group {
 	
 	/**
 	 * Adds a new collectible to the group
+	 * 
+	 * @param collectible The collectible to add to the group.
 	 *
 	 */
 	public void addCollectible(Collectible collectible) {
 		this.collectibles.add(collectible);
+	}
+	
+	public void removeCollectible(Collectible collectible) {
+		Collectible remove = null;
+		for (Collectible value : this.collectibles) {
+			if (value.equals(collectible)) {
+				remove = value;
+				break;
+			}
+		}
+		
+		this.collectibles.remove(remove);
 	}
 	
 	@Override

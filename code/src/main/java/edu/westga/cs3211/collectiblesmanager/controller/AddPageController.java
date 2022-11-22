@@ -6,7 +6,6 @@ import java.time.Year;
 
 import edu.westga.cs3211.collectiblesmanager.model.Collectible;
 import edu.westga.cs3211.collectiblesmanager.model.GroupManager;
-import edu.westga.cs3211.collectiblesmanager.model.LoginManager;
 import edu.westga.cs3211.collectiblesmanager.model.Utilities;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
