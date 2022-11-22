@@ -7,9 +7,11 @@ import java.time.Year;
 import edu.westga.cs3211.collectiblesmanager.model.Collectible;
 import edu.westga.cs3211.collectiblesmanager.model.GroupManager;
 import edu.westga.cs3211.collectiblesmanager.model.Utilities;
+import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 
@@ -23,6 +25,8 @@ public class AddPageController extends BaseController {
 
 	private static final int MINIMUM_YEAR = 1800;
 
+	@FXML
+	private Button submitButton;
 	@FXML
 	private TextField collectibleName;
 	@FXML
@@ -38,6 +42,7 @@ public class AddPageController extends BaseController {
 	public void initialize() throws SQLException {
 		this.setupConditionComboBox();
 		this.setupYearComboBox();
+		this.setupButtonEnabling();
 	}
 
 	@FXML
@@ -98,5 +103,13 @@ public class AddPageController extends BaseController {
 		}
 
 		return validInputs[0] && validInputs[1] && validInputs[2];
+	}
+
+	private void setupButtonEnabling() {
+		this.submitButton.disableProperty()
+				.bind(Bindings.isEmpty(this.collectibleCondition.idProperty())
+						.or((this.collectibleYear.valueProperty().isNull())
+								.or(this.collectibleCondition.valueProperty().isNull())
+								.or(Bindings.isEmpty(this.collectibleName.textProperty()))));
 	}
 }

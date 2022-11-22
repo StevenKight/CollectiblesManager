@@ -8,12 +8,12 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<DialogPane prefHeight="290.0" prefWidth="420.0" xmlns="http://javafx.com/javafx/18.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.westga.cs3211.collectiblesmanager.controller.AddPageController">
+<DialogPane prefHeight="290.0" prefWidth="420.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.westga.cs3211.collectiblesmanager.controller.AddPageController">
    <content>
       <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="307.0" prefWidth="420.0">
          <children>
             <TextField fx:id="collectibleName" layoutX="217.0" layoutY="63.0" prefHeight="26.0" prefWidth="110.0" promptText="Enter a Name" />
-            <Button layoutX="239.0" layoutY="221.0" mnemonicParsing="false" onAction="#addCollectible" prefHeight="26.0" prefWidth="65.0" text="Submit" />
+            <Button fx:id="submitButton" layoutX="239.0" layoutY="221.0" mnemonicParsing="false" onAction="#addCollectible" prefHeight="26.0" prefWidth="65.0" text="Submit" />
             <Label layoutX="109.0" layoutY="167.0" text="Collectible Year:">
                <font>
                   <Font size="14.0" />
