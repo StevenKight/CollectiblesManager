@@ -19,6 +19,7 @@ import javafx.scene.control.TextField;
  * CreateAccount controller
  * 
  * @author gavincoppola
+ * @version Fall 2022
  *
  */
 
@@ -64,7 +65,9 @@ public class CreateAccountController extends BaseController {
 	@FXML
 	void submitAccountCreation(ActionEvent event) throws SQLException, IOException {
 		if (LoginManager.containsUsername(this.usernameTextField.getText())) {
-			this.showInfo(Utilities.ExceptionMessages.USERNAME_ERROR_HEADER, Utilities.ExceptionMessages.USERNAME_ERROR_TITLE, Utilities.ExceptionMessages.USERNAME_ERROR_MESSAGE);
+			this.showInfo(Utilities.ExceptionMessages.USERNAME_ERROR_HEADER,
+					Utilities.ExceptionMessages.USERNAME_ERROR_TITLE,
+					Utilities.ExceptionMessages.USERNAME_ERROR_MESSAGE);
 			return;
 		}
 		if (LoginManager.createAccount(this.usernameTextField.getText().toLowerCase(),
@@ -107,7 +110,7 @@ public class CreateAccountController extends BaseController {
 	private void setupPasswordRules() {
 		this.firstPasswordTextField.textProperty().addListener((observable, oldValue, newValue) -> {
 			if (newValue.isEmpty() || newValue.length() < 6
-					|| !newValue.matches("((?=.*\\d)(?=.*[a-z])(?=.*[A-Z]).{8,12})")) {
+					|| !newValue.matches(Utilities.AppConstants.PASSWORD_REQUIREMENTS_REGEX)) {
 				this.setPasswordErrorLabel(true, Utilities.ExceptionMessages.PASSWORD_REQUIREMENTS_ERROR);
 				this.secondPasswordTextField.setDisable(true);
 			} else {

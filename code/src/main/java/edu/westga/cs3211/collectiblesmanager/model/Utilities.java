@@ -15,10 +15,12 @@ public class Utilities {
 	 *
 	 */
 	public static final class AppConstants {
+
 		public static final String MAIN_GUI_FXML = "../view/MainPage.fxml";
 		public static final String ADD_GUI_FXML = "../view/AddPage.fxml";
 		public static final String CREATE_ACCOUNT_FXML = "../view/CreateAccountPage.fxml";
 		public static final String LOGIN_FXML = "../view/Login.fxml";
+		public static final String PASSWORD_REQUIREMENTS_REGEX = "((?=.*\\d)(?=.*[a-z])(?=.*[A-Z]).{8,12})";
 	}
 
 	/**
@@ -28,6 +30,7 @@ public class Utilities {
 	 * @version Fall 2022
 	 */
 	public static final class SQLStrings {
+
 		public static final String DATABASE_DB = "collectiblesDatabase.db";
 		public static final String RESET_SEQUENCE_COLLECTIBLE = "UPDATE SQLITE_SEQUENCE SET SEQ=0 WHERE NAME='Collectible';";
 		public static final String SELECT_ALL_USERS = "SELECT * FROM Users";
