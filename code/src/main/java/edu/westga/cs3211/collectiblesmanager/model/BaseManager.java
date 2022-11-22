@@ -24,8 +24,8 @@ public class BaseManager {
 
 		try {
 			connection = DriverManager.getConnection("jdbc:sqlite:/" + databaseFile);
-		} catch (Exception e) {
-			System.err.println(e.getClass().getName() + ": " + e.getMessage());
+		} catch (Exception exception) {
+			System.err.println(exception.getClass().getName() + ": " + exception.getMessage());
 			System.exit(0);
 		}
 
