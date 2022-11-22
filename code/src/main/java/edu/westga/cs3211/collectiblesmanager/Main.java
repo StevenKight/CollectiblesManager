@@ -19,7 +19,6 @@ public class Main extends Application {
 	private static final String WINDOW_TITLE = "Collectible Manager";
 	private static final String GUI_FXML = "view/Login.fxml";
 
-
 	@Override
 	public void start(Stage primaryStage) {
 		try {

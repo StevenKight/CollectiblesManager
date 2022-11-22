@@ -8,6 +8,12 @@ package edu.westga.cs3211.collectiblesmanager.model;
  */
 public class Utilities {
 
+	/**
+	 * All App fxml constants
+	 * 
+	 * @author gavincoppola
+	 *
+	 */
 	public static final class AppConstants {
 		public static final String MAIN_GUI_FXML = "../view/MainPage.fxml";
 		public static final String ADD_GUI_FXML = "../view/AddPage.fxml";
@@ -48,6 +54,10 @@ public class Utilities {
 		public static final String NULL_CONDITION = "Condition cannot be null.";
 		public static final String LOWER_BOUND_YEAR = "Year cannot be 0 or less.";
 		public static final String PASSWORD_MATCH_ERROR = "Passwords do not match!";
+		public static final String PASSWORD_REQUIREMENTS_ERROR = "Password does not meet requirements.";
+		public static final String USERNAME_ERROR_HEADER = "Username Error";
+		public static final String USERNAME_ERROR_TITLE = "Username already exists.";
+		public static final String USERNAME_ERROR_MESSAGE = "Please choose a new username.";
 
 	}
 }

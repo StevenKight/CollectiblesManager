@@ -18,10 +18,10 @@
       <Label fx:id="usernameLabel" layoutX="141.0" layoutY="184.0" text="Username:" />
       <Label fx:id="firstPasswordLabel" layoutX="108.0" layoutY="233.0" text="Enter Password:" />
       <Label fx:id="secondPasswordLabel" layoutX="90.0" layoutY="291.0" text="Re-enter Password:" />
-      <TextArea fx:id="passwordRequirementTextArea" editable="false" layoutX="379.0" layoutY="113.0" prefHeight="200.0" prefWidth="200.0" text="Password must be 6-12 characters in length and include at least one number and one special character." wrapText="true" />
+      <TextArea fx:id="passwordRequirementTextArea" editable="false" layoutX="379.0" layoutY="113.0" prefHeight="200.0" prefWidth="200.0" text="Password must be 8-12 characters in length and include at least one number, one lowercase letter, and one uppercase letter." wrapText="true" />
       <TextField fx:id="usernameTextField" layoutX="210.0" layoutY="180.0" />
       <TextField fx:id="firstPasswordTextField" layoutX="210.0" layoutY="229.0" />
       <TextField fx:id="secondPasswordTextField" layoutX="210.0" layoutY="287.0" />
-      <Label fx:id="passwordErrorLabel" layoutX="93.0" layoutY="320.0" prefHeight="17.0" prefWidth="388.0" text="Password Error" textFill="#f22c2c" visible="false" />
+      <Label fx:id="passwordErrorLabel" layoutX="148.0" layoutY="313.0" prefHeight="17.0" prefWidth="256.0" text="Password Validation" textFill="#e41313" visible="false" />
    </children>
 </AnchorPane>

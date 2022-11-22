@@ -36,7 +36,7 @@ public class GroupManager extends BaseManager {
 			ResultSet rs = stmt.executeQuery(Utilities.SQLStrings.SELECT_ALL_GROUPS);
 
 			while (rs.next()) {
-				
+
 				if (LoginManager.getUsername().equals(rs.getString("username")) && !checkGroupExistance(rs)) {
 					groups.add(new Group(rs.getString("groupName")));
 				}
@@ -80,7 +80,7 @@ public class GroupManager extends BaseManager {
 			stmt.executeUpdate();
 		}
 	}
-	
+
 	public static void removeCollectible(Collectible collectible) throws SQLException {
 
 		String sql = Utilities.SQLStrings.DELETE_COLLECTIBLE;
@@ -90,7 +90,7 @@ public class GroupManager extends BaseManager {
 			stmt.setInt(1, collectible.getID());
 			stmt.executeUpdate();
 		}
-		
+
 		sql = Utilities.SQLStrings.UPDATE_COLLECTIBLE_GROUP;
 
 		try (Connection connection = connectDatabase(); PreparedStatement stmt = connection.prepareStatement(sql);) {
@@ -100,11 +100,11 @@ public class GroupManager extends BaseManager {
 			stmt.setInt(3, collectible.getID());
 			stmt.executeUpdate();
 		}
-		
+
 		for (Group group : groups) {
 			group.removeCollectible(collectible);
 		}
-		
+
 		resetSequencing();
 	}
 
@@ -130,7 +130,7 @@ public class GroupManager extends BaseManager {
 					Collectible collectible = new Collectible(rs.getString("collName"), rs.getString("collCondition"),
 							rs.getInt("collYear"));
 					collectible.setID(rs.getInt("ID"));
-					
+
 					return collectible;
 				}
 
@@ -142,14 +142,14 @@ public class GroupManager extends BaseManager {
 
 	private static void loadUserInformation() throws SQLException {
 		collection.getCollectibles().clear();
-		
+
 		loadCollectibles();
 		loadGroups();
 	}
 
 	private static void loadGroups() throws SQLException {
 		for (Group group : groups) {
-			
+
 			try (Connection connection = connectDatabase()) {
 
 				Statement stmt = connection.createStatement();
@@ -196,7 +196,7 @@ public class GroupManager extends BaseManager {
 		return group.getName().equals(rs.getString("groupName"))
 				&& LoginManager.getUsername().equals(rs.getString("userName"));
 	}
-	
+
 	/**
 	 * Gets the allowed values for the condition of a collectible.
 	 * 
@@ -212,13 +212,13 @@ public class GroupManager extends BaseManager {
 
 		return conditions;
 	}
-	
+
 	private static void resetSequencing() throws SQLException {
 		String sql = Utilities.SQLStrings.RESET_SEQUENCE_COLLECTIBLE;
-		
+
 		try (Connection connection = BaseManager.connectDatabase();
 				PreparedStatement stmt = connection.prepareStatement(sql);) {
-			
+
 			stmt.executeUpdate();
 		}
 	}

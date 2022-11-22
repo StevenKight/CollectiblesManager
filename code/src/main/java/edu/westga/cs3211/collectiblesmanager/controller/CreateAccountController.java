@@ -15,6 +15,13 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
+/**
+ * CreateAccount controller
+ * 
+ * @author gavincoppola
+ *
+ */
+
 public class CreateAccountController extends BaseController {
 
 	@FXML
@@ -45,18 +52,23 @@ public class CreateAccountController extends BaseController {
 	@FXML
 	private TextField usernameTextField;
 
+	/**
+	 * Initializes the controller
+	 */
 	public void initialize() {
 		this.setUpPasswordValidation();
 		this.setupButtonEnabling();
+		this.setupPasswordRules();
 	}
 
 	@FXML
 	void submitAccountCreation(ActionEvent event) throws SQLException, IOException {
 		if (LoginManager.containsUsername(this.usernameTextField.getText())) {
-			this.showInfo("Username Error", "Username already exists.", "Please choose a new username");
+			this.showInfo(Utilities.ExceptionMessages.USERNAME_ERROR_HEADER, Utilities.ExceptionMessages.USERNAME_ERROR_TITLE, Utilities.ExceptionMessages.USERNAME_ERROR_MESSAGE);
 			return;
 		}
-		if (LoginManager.createAccount(this.usernameTextField.getText(), this.secondPasswordTextField.getText())) {
+		if (LoginManager.createAccount(this.usernameTextField.getText().toLowerCase(),
+				this.secondPasswordTextField.getText())) {
 			this.changeScene(this.accountCreateButton, Utilities.AppConstants.LOGIN_FXML);
 		}
 	}
@@ -90,5 +102,20 @@ public class CreateAccountController extends BaseController {
 			}
 
 		});
+	}
+
+	private void setupPasswordRules() {
+		this.firstPasswordTextField.textProperty().addListener((observable, oldValue, newValue) -> {
+			if (newValue.isEmpty() || newValue.length() < 6
+					|| !newValue.matches("((?=.*\\d)(?=.*[a-z])(?=.*[A-Z]).{8,12})")) {
+				this.setPasswordErrorLabel(true, Utilities.ExceptionMessages.PASSWORD_REQUIREMENTS_ERROR);
+				this.secondPasswordTextField.setDisable(true);
+			} else {
+				this.secondPasswordTextField.setDisable(false);
+				this.setPasswordErrorLabel(false, "");
+			}
+
+		});
+
 	}
 }
