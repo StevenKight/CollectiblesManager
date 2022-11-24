@@ -9,6 +9,13 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
+/**
+ * Manager for the groups
+ * 
+ * @author Gavin Coppola
+ * @version Fall 2022
+ *
+ */
 public class GroupManager extends BaseManager {
 
 	private static Group beforeRemove;
@@ -56,6 +63,12 @@ public class GroupManager extends BaseManager {
 		return false;
 	}
 
+	/**
+	 * Gets the UserCollection
+	 * 
+	 * @return Collection the collection of collectibles
+	 * @throws SQLException
+	 */
 	public static Collection<Collectible> getUserCollection() throws SQLException {
 		loadUserInformation();
 		return collection.getCollectibles();
@@ -81,6 +94,12 @@ public class GroupManager extends BaseManager {
 		}
 	}
 
+	/**
+	 * Removes the Collectible from the group
+	 * 
+	 * @param collectible the collectible in the collection
+	 * @throws SQLException
+	 */
 	public static void removeCollectible(Collectible collectible) throws SQLException {
 
 		String sql = Utilities.SQLStrings.DELETE_COLLECTIBLE;
@@ -182,6 +201,11 @@ public class GroupManager extends BaseManager {
 		}
 	}
 
+	/**
+	 * Changes the collection
+	 * 
+	 * @param groupSelected selected group
+	 */
 	public static void changeCollection(Group groupSelected) {
 
 		for (Group group : groups) {

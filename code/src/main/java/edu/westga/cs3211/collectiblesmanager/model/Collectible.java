@@ -23,10 +23,11 @@ public class Collectible {
 	 * @pre name != null && !name.isBlank() && condition != null &&
 	 *      !condition.isBlank() && year > 0
 	 * 
-	 * @param name
-	 * @param condition
-	 * @param year
+	 * @param name      name of Collectible
+	 * @param condition condition of Collectible
+	 * @param year      year of Collectible
 	 */
+
 	public Collectible(String name, String condition, int year) {
 
 		this.conditions = GroupManager.getAllowedConditions();
@@ -43,37 +44,53 @@ public class Collectible {
 		if (year <= 0) {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.LOWER_BOUND_YEAR);
 		}
-		
+
 		this.name = name;
 		this.condition = condition;
 		this.year = year;
 	}
 
-	/*
+	/**
 	 * Gets the name of the collectible.
+	 * 
+	 * @return String the name
 	 */
 	public String getName() {
 		return this.name;
 	}
 
-	/*
+	/**
 	 * Gets the condition of the collectible.
+	 * 
+	 * @return String the condition
 	 */
 	public String getCondition() {
 		return this.condition;
 	}
 
-	/*
+	/**
 	 * Gets the year of the collectible.
+	 * 
+	 * @return int the year
 	 */
 	public int getYear() {
 		return this.year;
 	}
 
+	/**
+	 * Gets the id
+	 * 
+	 * @return int the id
+	 */
 	public int getID() {
 		return this.id;
 	}
 
+	/**
+	 * Sets the id of the collectible
+	 * 
+	 * @param iD the id of the collectible
+	 */
 	public void setID(int iD) {
 		this.id = iD;
 	}
@@ -82,20 +99,21 @@ public class Collectible {
 	public String toString() {
 		return this.name + " in " + this.condition + " condition from " + this.year;
 	}
-	
+
 	@Override
-    public boolean equals(Object object) {
+	public boolean equals(Object object) {
 		Collectible collectible = (Collectible) object;
-		
+
 		try {
-			return this.name.equals(collectible.getName()) && this.condition.equals(collectible.getCondition()) && this.year == collectible.getYear();
-		} catch (Exception e) {
+			return this.name.equals(collectible.getName()) && this.condition.equals(collectible.getCondition())
+					&& this.year == collectible.getYear();
+		} catch (Exception exception) {
 			return false;
 		}
 	}
-	
+
 	@Override
-    public int hashCode() {
-        return this.id;
-    }
+	public int hashCode() {
+		return this.id;
+	}
 }

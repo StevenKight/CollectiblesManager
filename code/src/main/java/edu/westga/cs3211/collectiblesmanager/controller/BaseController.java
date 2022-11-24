@@ -8,25 +8,32 @@ import javafx.scene.Scene;
 import javafx.scene.control.Control;
 import javafx.stage.Stage;
 
+/**
+ * Controller to change scenes
+ * 
+ * @author Gavin Coppola
+ * @version Fall 2022
+ *
+ */
 public class BaseController {
 
 	/**
 	 * Changes the view to the next given FXML view.
 	 * 
 	 * @param control The control to get the stage of the view.
-	 * @param fxml The file path to the next view
+	 * @param fxml    The file path to the next view
 	 * @throws IOException
 	 */
 	public void changeScene(Control control, String fxml) throws IOException {
 		Parent root = FXMLLoader.load(getClass().getResource(fxml));
 		Scene scene = new Scene(root);
-		
+
 		Stage stage = (Stage) control.getScene().getWindow();
 		stage.setScene(scene);
 
 		stage.show();
 	}
-	
+
 	/**
 	 * Sets the given control to have a red outline.
 	 * 
