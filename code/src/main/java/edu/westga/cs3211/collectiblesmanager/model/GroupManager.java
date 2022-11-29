@@ -51,6 +51,7 @@ public class GroupManager extends BaseManager {
 			}
 		}
 
+		loadUserInformation();
 		return groups;
 	}
 
@@ -106,7 +107,6 @@ public class GroupManager extends BaseManager {
 	 * @throws SQLException
 	 */
 	public static Collection<Collectible> getUserCollection() throws SQLException {
-		loadUserInformation();
 		return collection.getCollectibles();
 	}
 

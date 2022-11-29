@@ -273,7 +273,7 @@ public class MainPageController extends BaseController {
 
 	private final class GroupCheckBox extends CheckBox {
 
-		public GroupCheckBox(String groupName) {
+		GroupCheckBox(String groupName) {
 			this.setText(groupName);
 			this.setOnAction(event -> {
 				System.out.println("Im on");
