@@ -20,6 +20,7 @@ public class Utilities {
 		public static final String ADD_GUI_FXML = "../view/AddPage.fxml";
 		public static final String CREATE_ACCOUNT_FXML = "../view/CreateAccountPage.fxml";
 		public static final String LOGIN_FXML = "../view/Login.fxml";
+		public static final String MANAGE_GROUPS_FXML = "../view/ManageGroups.fxml";
 		public static final String PASSWORD_REQUIREMENTS_REGEX = "((?=.*\\d)(?=.*[a-z])(?=.*[A-Z]).{8,12})";
 	}
 

@@ -16,24 +16,20 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.Dialog;
-import javafx.scene.control.DialogPane;
+import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.MenuButton;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.SplitPane.Divider;
 import javafx.scene.control.TextInputDialog;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
-import javafx.stage.StageStyle;
+import javafx.scene.layout.VBox;
 
 /**
  * Controller for the main collectible view page.
@@ -65,6 +61,15 @@ public class MainPageController extends BaseController {
 	private Button removeItemButton;
 
 	private Group main;
+
+	@FXML
+	private Button manageGroupCloseButton;
+
+	@FXML
+	private Label manageGroupCollectibleLabel;
+
+	@FXML
+	private ScrollPane manageGroupScrollPane;
 
 	/**
 	 * Initializes the view of the main view page.
@@ -142,14 +147,14 @@ public class MainPageController extends BaseController {
 
 	@FXML
 	private void groupChange() {
-		
+
 		if (this.groupsBar.getValue() != null) {
 			this.collectibles.setItems(FXCollections.observableArrayList(this.groupsBar.getValue().getCollectibles()));
-		
+
 			if (this.collectibles.getItems().contains(null)) {
 				this.collectibles.getItems().clear();
 			}
-		
+
 			GroupManager.changeCollection(this.groupsBar.getValue());
 		}
 	}
@@ -176,8 +181,13 @@ public class MainPageController extends BaseController {
 	}
 
 	@FXML
-	void manageGroups(ActionEvent event) {
-		return;
+	void closeManageGroup(ActionEvent event) throws IOException {
+		this.changeScene(this.manageGroupCloseButton, Utilities.AppConstants.MAIN_GUI_FXML);
+	}
+
+	@FXML
+	void manageGroups(ActionEvent event) throws IOException, SQLException {
+		this.showManageGroups(this.collectibles.getSelectionModel().getSelectedItem());
 	}
 
 	@FXML
@@ -202,7 +212,7 @@ public class MainPageController extends BaseController {
 		alert.setContentText("Are you ok with deleting this group?");
 
 		Optional<ButtonType> result = alert.showAndWait();
-		
+
 		Group selected = this.groupsBar.getValue();
 		boolean validRemove = selected != null && !selected.getName().equals("Main");
 		if (result.get() == ButtonType.OK && validRemove) {
@@ -210,5 +220,43 @@ public class MainPageController extends BaseController {
 			this.initialize();
 			this.resetGroupSelection();
 		}
+	}
+
+	/**
+	 * Opens a Confirmation Alert with checkboxes to manage groups
+	 * 
+	 * @param collectible the collectible to manage
+	 * 
+	 * @throws SQLException
+	 */
+	private void showManageGroups(Collectible collectible) throws SQLException {
+		Alert alert = new Alert(AlertType.CONFIRMATION);
+		alert.setTitle("Manage Groups");
+		alert.setHeaderText(collectible.getName());
+		alert.setContentText("Collectible");
+
+		ScrollPane scrollPane = new ScrollPane();
+
+		scrollPane.setContent(this.updateCheckBoxes());
+		scrollPane.setMinWidth(300);
+		alert.getDialogPane().setContent(scrollPane);
+
+		alert.showAndWait();
+	}
+
+	/**
+	 * Loops through the groups for this user and adds checkboxes to the vbox
+	 * 
+	 * @return VBox the VBox with checkboxes
+	 * @throws SQLException
+	 */
+	private VBox updateCheckBoxes() throws SQLException {
+		VBox vbox = new VBox();
+		for (Group group : GroupManager.getUserGroups()) {
+			CheckBox checkbox = new CheckBox(group.getName());
+
+			vbox.getChildren().add(checkbox);
+		}
+		return vbox;
 	}
 }
