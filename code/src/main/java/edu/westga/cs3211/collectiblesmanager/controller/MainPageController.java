@@ -259,13 +259,14 @@ public class MainPageController extends BaseController {
 			 * You can comment out the main check to test the group thing because Main
 			 * should have the collectible in there.
 			 */
-			if (!group.getName().equals("Main")) {
-				CheckBox checkbox = new GroupCheckBox(group.getName());
-				if (group.contains(collectible)) {
-					checkbox.setSelected(true);
-				}
-				vbox.getChildren().add(checkbox);
+//			if (!group.getName().equals("Main")) {
+			CheckBox checkbox = new GroupCheckBox(group.getName());
+			if (group.contains(collectible)) {
+				System.out.println("true");
+				checkbox.setSelected(true);
 			}
+			vbox.getChildren().add(checkbox);
+//			}
 		}
 		return vbox;
 	}

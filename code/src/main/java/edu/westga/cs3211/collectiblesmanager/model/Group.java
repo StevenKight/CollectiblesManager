@@ -81,6 +81,12 @@ public class Group {
 	}
 
 	public boolean contains(Collectible collectible) {
+		System.out.println("--------");
+		System.out.println(this.name);
+		for (Collectible coll : this.collectibles) {
+			System.out.println(coll.getName());
+
+		}
 		return this.collectibles.contains(collectible);
 	}
 
