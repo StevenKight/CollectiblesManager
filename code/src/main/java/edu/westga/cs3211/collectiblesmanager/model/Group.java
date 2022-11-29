@@ -71,7 +71,7 @@ public class Group {
 	public void removeCollectible(Collectible collectible) {
 		Collectible remove = null;
 		for (Collectible value : this.collectibles) {
-			if (value.equals(collectible)) {
+			if (value != null && value.equals(collectible)) {
 				remove = value;
 				break;
 			}

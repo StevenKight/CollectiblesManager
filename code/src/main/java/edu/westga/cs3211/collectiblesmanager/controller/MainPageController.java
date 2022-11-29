@@ -110,14 +110,18 @@ public class MainPageController extends BaseController {
 
 		GroupManager.removeCollectible(selected);
 
+		this.resetGroupSelection();
+
+		this.initialize();
+
+	}
+
+	private void resetGroupSelection() {
 		for (Group group : this.groupsBar.getItems()) {
 			if (group.getName().equals("Main")) {
 				this.groupsBar.setValue(group);
 			}
 		}
-
-		this.initialize();
-
 	}
 
 	private void displayCollectibles() throws SQLException {
@@ -138,13 +142,16 @@ public class MainPageController extends BaseController {
 
 	@FXML
 	private void groupChange() {
-		this.collectibles.setItems(FXCollections.observableArrayList(this.groupsBar.getValue().getCollectibles()));
-
-		if (this.collectibles.getItems().contains(null)) {
-			this.collectibles.getItems().clear();
+		
+		if (this.groupsBar.getValue() != null) {
+			this.collectibles.setItems(FXCollections.observableArrayList(this.groupsBar.getValue().getCollectibles()));
+		
+			if (this.collectibles.getItems().contains(null)) {
+				this.collectibles.getItems().clear();
+			}
+		
+			GroupManager.changeCollection(this.groupsBar.getValue());
 		}
-
-		GroupManager.changeCollection(this.groupsBar.getValue());
 	}
 
 	private void setupButtonEnabling() {
@@ -169,7 +176,7 @@ public class MainPageController extends BaseController {
 	}
 
 	@FXML
-	void addGroup() throws IOException {
+	void addGroup() throws IOException, SQLException {
 		TextInputDialog dialog = new TextInputDialog();
 		dialog.setTitle("Add group");
 		dialog.setHeaderText(null);
@@ -177,22 +184,26 @@ public class MainPageController extends BaseController {
 
 		Optional<String> result = dialog.showAndWait();
 		if (result.isPresent()) {
-			System.out.println(result.get());
+			GroupManager.addUserGroup(result.get());
+			this.initialize();
 		}
 	}
 
 	@FXML
-	void removeGroup() throws IOException {
+	void removeGroup() throws IOException, SQLException {
 		Alert alert = new Alert(AlertType.CONFIRMATION);
 		alert.setTitle("Remove group");
 		alert.setHeaderText(null);
 		alert.setContentText("Are you ok with deleting this group?");
 
 		Optional<ButtonType> result = alert.showAndWait();
-		if (result.get() == ButtonType.OK) {
-			System.out.println("ok button pressed");
-		} else {
-			System.out.println("Cancel button pressed");
+		
+		Group selected = this.groupsBar.getValue();
+		boolean validRemove = selected != null && !selected.getName().equals("Main");
+		if (result.get() == ButtonType.OK && validRemove) {
+			GroupManager.removeUserGroup(selected.getName());
+			this.initialize();
+			this.resetGroupSelection();
 		}
 	}
 }
