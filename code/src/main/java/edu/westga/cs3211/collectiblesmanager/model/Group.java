@@ -80,6 +80,10 @@ public class Group {
 		this.collectibles.remove(remove);
 	}
 
+	public boolean contains(Collectible collectible) {
+		return this.collectibles.contains(collectible);
+	}
+
 	@Override
 	public String toString() {
 		return this.name;

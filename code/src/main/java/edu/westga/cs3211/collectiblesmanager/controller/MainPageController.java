@@ -15,6 +15,7 @@ import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
@@ -237,7 +238,7 @@ public class MainPageController extends BaseController {
 
 		ScrollPane scrollPane = new ScrollPane();
 
-		scrollPane.setContent(this.updateCheckBoxes());
+		scrollPane.setContent(this.updateCheckBoxes(collectible));
 		scrollPane.setMinWidth(300);
 		alert.getDialogPane().setContent(scrollPane);
 
@@ -248,17 +249,36 @@ public class MainPageController extends BaseController {
 	 * Loops through the groups for this user and adds checkboxes to the vbox
 	 * 
 	 * @return VBox the VBox with checkboxes
+	 * @param collectible the collectible to check
 	 * @throws SQLException
 	 */
-	private VBox updateCheckBoxes() throws SQLException {
+	private VBox updateCheckBoxes(Collectible collectible) throws SQLException {
 		VBox vbox = new VBox();
 		for (Group group : GroupManager.getUserGroups()) {
+			/**
+			 * You can comment out the main check to test the group thing because Main
+			 * should have the collectible in there.
+			 */
 			if (!group.getName().equals("Main")) {
-				CheckBox checkbox = new CheckBox(group.getName());
-	
+				CheckBox checkbox = new GroupCheckBox(group.getName());
+				if (group.contains(collectible)) {
+					checkbox.setSelected(true);
+				}
 				vbox.getChildren().add(checkbox);
 			}
 		}
 		return vbox;
+	}
+
+	private final class GroupCheckBox extends CheckBox {
+
+		public GroupCheckBox(String groupName) {
+			this.setText(groupName);
+			this.setOnAction(event -> {
+				System.out.println("Im on");
+				;
+			});
+		}
+
 	}
 }
