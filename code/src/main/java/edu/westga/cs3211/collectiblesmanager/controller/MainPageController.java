@@ -176,7 +176,16 @@ public class MainPageController extends BaseController {
 	}
 
 	@FXML
+<<<<<<< HEAD
 	void addGroup() throws IOException, SQLException {
+=======
+	void manageGroups(ActionEvent event) {
+		return;
+	}
+
+	@FXML
+	void addGroup() throws IOException {
+>>>>>>> 8c16a4f6b7bffcf6f4ef9ab6adcf4702c8042f00
 		TextInputDialog dialog = new TextInputDialog();
 		dialog.setTitle("Add group");
 		dialog.setHeaderText(null);
