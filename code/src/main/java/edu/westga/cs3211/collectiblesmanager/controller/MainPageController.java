@@ -169,6 +169,11 @@ public class MainPageController extends BaseController {
 	}
 
 	@FXML
+	void manageGroups(ActionEvent event) {
+		return;
+	}
+
+	@FXML
 	void addGroup() throws IOException {
 		TextInputDialog dialog = new TextInputDialog();
 		dialog.setTitle("Add group");
