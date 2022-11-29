@@ -11,8 +11,8 @@ public class Utilities {
 	/**
 	 * All App fxml constants
 	 * 
-	 * @author gavincoppola
-	 *
+	 * @author Gavin Coppola
+	 * @version Fall 2022
 	 */
 	public static final class AppConstants {
 
@@ -47,7 +47,7 @@ public class Utilities {
 		public static final String DELETE_GROUP = "DELETE FROM UserGroups WHERE username = ? AND groupName = ?;";
 		public static final String UPDATE_COLLECTIBLE_GROUP = "UPDATE UserGroups SET ID = null WHERE username = ? AND groupName = ? AND ID = ?";
 	}
-
+	
 	/**
 	 * All Error Messages
 	 * 

@@ -253,9 +253,11 @@ public class MainPageController extends BaseController {
 	private VBox updateCheckBoxes() throws SQLException {
 		VBox vbox = new VBox();
 		for (Group group : GroupManager.getUserGroups()) {
-			CheckBox checkbox = new CheckBox(group.getName());
-
-			vbox.getChildren().add(checkbox);
+			if (!group.getName().equals("Main")) {
+				CheckBox checkbox = new CheckBox(group.getName());
+	
+				vbox.getChildren().add(checkbox);
+			}
 		}
 		return vbox;
 	}
