@@ -43,7 +43,8 @@ public class GroupManager extends BaseManager {
 
 			while (rs.next()) {
 
-				if (LoginManager.getUsername().equals(rs.getString("username")) && !checkGroupExistance(rs.getString("groupName"))) {
+				if (LoginManager.getUsername().equals(rs.getString("username"))
+						&& !checkGroupExistance(rs.getString("groupName"))) {
 					groups.add(new Group(rs.getString("groupName")));
 				}
 
@@ -52,43 +53,43 @@ public class GroupManager extends BaseManager {
 
 		return groups;
 	}
-	
+
 	public static boolean addUserGroup(String groupName) throws SQLException {
-			
+
 		if (!checkGroupExistance(groupName)) {
-			
+
 			String sql = Utilities.SQLStrings.INSERT_GROUP;
 			try (Connection connection = connectDatabase();
 					PreparedStatement insertStmt = connection.prepareStatement(sql);) {
-				
+
 				insertStmt.setString(1, LoginManager.getUsername());
 				insertStmt.setString(2, groupName);
 				insertStmt.executeUpdate();
 			}
 			return true;
 		}
-		
+
 		return false;
 	}
-	
+
 	public static boolean removeUserGroup(String groupName) throws SQLException {
-		
+
 		if (checkGroupExistance(groupName)) {
-			
+
 			String sql = Utilities.SQLStrings.DELETE_GROUP;
 			try (Connection connection = connectDatabase();
 					PreparedStatement insertStmt = connection.prepareStatement(sql);) {
-				
+
 				insertStmt.setString(1, LoginManager.getUsername());
 				insertStmt.setString(2, groupName);
 				insertStmt.executeUpdate();
 			}
 			return true;
 		}
-		
+
 		return false;
 	}
-	
+
 	private static boolean checkGroupExistance(String groupName) throws SQLException {
 		for (Group group : groups) {
 			if (group.getName().equals(groupName)) {
