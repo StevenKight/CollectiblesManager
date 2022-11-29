@@ -2,6 +2,7 @@ package edu.westga.cs3211.collectiblesmanager.controller;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.Optional;
 
 import edu.westga.cs3211.collectiblesmanager.model.Collectible;
 import edu.westga.cs3211.collectiblesmanager.model.Group;
@@ -15,12 +16,24 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Dialog;
+import javafx.scene.control.DialogPane;
 import javafx.scene.control.ListView;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.SplitPane.Divider;
+import javafx.scene.control.TextInputDialog;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 
 /**
  * Controller for the main collectible view page.
@@ -41,6 +54,9 @@ public class MainPageController extends BaseController {
 
 	@FXML
 	private Button manageGroupsButton;
+
+	@FXML
+	private Button addGroupButton;
 
 	@FXML
 	private Button removeGroupButton;
@@ -149,6 +165,34 @@ public class MainPageController extends BaseController {
 					divider.setPosition(position);
 				}
 			});
+		}
+	}
+
+	@FXML
+	void addGroup() throws IOException {
+		TextInputDialog dialog = new TextInputDialog();
+		dialog.setTitle("Add group");
+		dialog.setHeaderText(null);
+		dialog.setContentText("Please enter your group name:");
+
+		Optional<String> result = dialog.showAndWait();
+		if (result.isPresent()) {
+			System.out.println(result.get());
+		}
+	}
+
+	@FXML
+	void removeGroup() throws IOException {
+		Alert alert = new Alert(AlertType.CONFIRMATION);
+		alert.setTitle("Remove group");
+		alert.setHeaderText(null);
+		alert.setContentText("Are you ok with deleting this group?");
+
+		Optional<ButtonType> result = alert.showAndWait();
+		if (result.get() == ButtonType.OK) {
+			System.out.println("ok button pressed");
+		} else {
+			System.out.println("Cancel button pressed");
 		}
 	}
 }
