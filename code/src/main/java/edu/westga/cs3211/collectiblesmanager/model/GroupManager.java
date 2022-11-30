@@ -131,6 +131,33 @@ public class GroupManager extends BaseManager {
 	}
 
 	/**
+	 * Adds a new given collectible to the specified group.
+	 * 
+	 * @param newCollectible The collectible to add to the users collection.
+	 * @param groupName      the name of the group to add the collectible in
+	 * @throws SQLException
+	 */
+	public static void addCollectibleToSpecificGroup(Collectible newCollectible, String groupName) throws SQLException {
+
+		String sql = Utilities.SQLStrings.INSERT_SPECIFIC_GROUP_COLLECTIBLES;
+
+		try (Connection connection = connectDatabase(); PreparedStatement stmt = connection.prepareStatement(sql);) {
+
+			stmt.setString(1, LoginManager.getUsername());
+			stmt.setString(2, groupName);
+			stmt.setString(3, String.valueOf(newCollectible.getID()));
+			stmt.executeUpdate();
+		}
+
+		for (Group group : groups) {
+			if (group.getName().equals(groupName)) {
+				group.addCollectible(newCollectible);
+			}
+		}
+
+	}
+
+	/**
 	 * Removes the Collectible from the group
 	 * 
 	 * @param collectible the collectible in the collection
@@ -154,10 +181,6 @@ public class GroupManager extends BaseManager {
 			stmt.setString(2, collection.getName());
 			stmt.setInt(3, collectible.getID());
 			stmt.executeUpdate();
-		}
-
-		for (Group group : groups) {
-			group.removeCollectible(collectible);
 		}
 
 		resetSequencing();
