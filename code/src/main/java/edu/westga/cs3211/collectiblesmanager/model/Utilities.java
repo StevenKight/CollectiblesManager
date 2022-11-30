@@ -45,6 +45,7 @@ public class Utilities {
 		public static final String INSERT_COLLECTIBLE = "INSERT INTO Collectible(username, collName, collCondition, collYear) VALUES (?,?,?,?)";
 		public static final String DELETE_COLLECTIBLE = "DELETE FROM Collectible WHERE ID = ?";
 		public static final String DELETE_GROUP = "DELETE FROM UserGroups WHERE username = ? AND groupName = ?;";
+		public static final String DELETE_EMPTY_GROUP = "DELETE FROM UserGroups WHERE username = ? AND groupName = ? AND ID is null;";
 		public static final String UPDATE_COLLECTIBLE_GROUP = "UPDATE UserGroups SET ID = null WHERE username = ? AND groupName = ? AND ID = ?";
 	}
 	

@@ -137,8 +137,7 @@ public class GroupManager extends BaseManager {
 	 * @param groupName      the name of the group to add the collectible in
 	 * @throws SQLException
 	 */
-	public static void addCollectibleToSpecificGroup(Collectible newCollectible, String groupName) throws SQLException {
-
+	public static void addCollectibleToGroup(Collectible newCollectible, String groupName) throws SQLException {
 		String sql = Utilities.SQLStrings.INSERT_SPECIFIC_GROUP_COLLECTIBLES;
 
 		try (Connection connection = connectDatabase(); PreparedStatement stmt = connection.prepareStatement(sql);) {
@@ -148,13 +147,14 @@ public class GroupManager extends BaseManager {
 			stmt.setString(3, String.valueOf(newCollectible.getID()));
 			stmt.executeUpdate();
 		}
+		
+		sql = Utilities.SQLStrings.DELETE_EMPTY_GROUP;
+		try (Connection connection = connectDatabase(); PreparedStatement stmt = connection.prepareStatement(sql);) {
 
-		for (Group group : groups) {
-			if (group.getName().equals(groupName)) {
-				group.addCollectible(newCollectible);
-			}
+			stmt.setString(1, LoginManager.getUsername());
+			stmt.setString(2, groupName);
+			stmt.executeUpdate();
 		}
-
 	}
 
 	/**

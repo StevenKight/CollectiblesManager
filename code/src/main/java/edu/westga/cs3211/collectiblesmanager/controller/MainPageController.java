@@ -246,6 +246,7 @@ public class MainPageController extends BaseController {
 		alert.getDialogPane().setContent(scrollPane);
 
 		alert.showAndWait();
+		this.initialize();
 	}
 
 	/**
@@ -266,8 +267,12 @@ public class MainPageController extends BaseController {
 
 				checkbox.selectedProperty().addListener((obs, wasChecked, isNowChecked) -> {
 					if (isNowChecked) {
-						System.out.println("Checked");
-
+						
+						try {
+							GroupManager.addCollectibleToGroup(collectible, checkbox.getText());
+						} catch (SQLException e) {
+							e.printStackTrace();
+						}
 					} else {
 						System.out.println("Not Checked");
 					}
