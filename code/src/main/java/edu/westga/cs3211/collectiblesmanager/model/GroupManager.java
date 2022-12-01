@@ -210,6 +210,8 @@ public class GroupManager extends BaseManager {
 		}
 
 		resetSequencing();
+		
+		// TODO Remove collectible from 
 	}
 
 	/**
@@ -233,6 +235,9 @@ public class GroupManager extends BaseManager {
 			stmt.setString(3, LoginManager.getUsername());
 			stmt.executeUpdate();
 		}
+		
+		// TODO Check if it was the last item in the group
+		// TODO If it was, re add the null entry
 
 	}
 
