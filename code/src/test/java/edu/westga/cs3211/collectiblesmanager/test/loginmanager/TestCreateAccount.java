@@ -8,6 +8,8 @@ import java.sql.SQLException;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import edu.westga.cs3211.collectiblesmanager.model.BaseManager;
 import edu.westga.cs3211.collectiblesmanager.model.LoginManager;
@@ -29,4 +31,9 @@ class TestCreateAccount {
 		assertTrue( LoginManager.createAccount("TestUser", "Testpass"));
 	}
 
+	@ParameterizedTest
+	@CsvSource ({"'', 'password'", "'Garrett' , 'password", "'TestUserName', ''"})
+	void testInvalidInput(String user, String pass) throws SQLException {
+		assertFalse(LoginManager.createAccount(user, pass));
+	}
 }
