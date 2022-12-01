@@ -9,6 +9,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
 import edu.westga.cs3211.collectiblesmanager.model.Collectible;
+import edu.westga.cs3211.collectiblesmanager.model.Condition;
 import edu.westga.cs3211.collectiblesmanager.model.GroupManager;
 import edu.westga.cs3211.collectiblesmanager.model.LoginManager;
 
@@ -42,7 +43,7 @@ class TestGetUserCollection {
 		LoginManager.authorize("Jonathan", "Corley");
 		GroupManager.getUserGroups();
 		
-		Collectible collectible = new Collectible("Pikachu", "Good", 2020);
+		Collectible collectible = new Collectible("Pikachu", Condition.GOOD, 2020);
 		ArrayList<Collectible> expected = new ArrayList<Collectible>();
 		expected.add(collectible);
 		
@@ -56,9 +57,9 @@ class TestGetUserCollection {
 		LoginManager.authorize("Steven", "Kight");
 		GroupManager.getUserGroups();
 
-		Collectible collectible1 = new Collectible("Mewtwo", "Mint", 2017);
-		Collectible collectible2 = new Collectible("Raichu", "Good", 2017);
-		Collectible collectible3 = new Collectible("Pikachu", "Good", 2014);
+		Collectible collectible1 = new Collectible("Mewtwo", Condition.MINT, 2017);
+		Collectible collectible2 = new Collectible("Raichu", Condition.GOOD, 2017);
+		Collectible collectible3 = new Collectible("Pikachu", Condition.GOOD, 2014);
 		
 		ArrayList<Collectible> expected = new ArrayList<Collectible>();
 		expected.add(collectible1);

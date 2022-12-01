@@ -15,6 +15,7 @@ import org.junit.jupiter.api.Test;
 
 import edu.westga.cs3211.collectiblesmanager.model.BaseManager;
 import edu.westga.cs3211.collectiblesmanager.model.Collectible;
+import edu.westga.cs3211.collectiblesmanager.model.Condition;
 import edu.westga.cs3211.collectiblesmanager.model.GroupManager;
 import edu.westga.cs3211.collectiblesmanager.model.LoginManager;
 
@@ -65,7 +66,7 @@ class TestAddCollectible {
 		
 		ArrayList<Collectible> actual = (ArrayList<Collectible>) GroupManager.getUserCollection();
 		
-		Collectible newCollectible = new Collectible("Test One", "Good", 2002);
+		Collectible newCollectible = new Collectible("Test One", Condition.GOOD, 2002);
 		GroupManager.addCollectible(newCollectible);
 		
 		actual = (ArrayList<Collectible>) GroupManager.getUserCollection();
@@ -82,9 +83,9 @@ class TestAddCollectible {
 		collectibleNames.add("Test Two");
 		collectibleNames.add("Test Three");
 		
-		Collectible newCollectibleOne = new Collectible("Test One", "Mint", 2021);
-		Collectible newCollectibleTwo = new Collectible("Test Two", "Bad", 1999);
-		Collectible newCollectibleThree = new Collectible("Test Three", "Good", 2010);
+		Collectible newCollectibleOne = new Collectible("Test One", Condition.MINT, 2021);
+		Collectible newCollectibleTwo = new Collectible("Test Two", Condition.BAD, 1999);
+		Collectible newCollectibleThree = new Collectible("Test Three", Condition.GOOD, 2010);
 		GroupManager.addCollectible(newCollectibleOne);
 		GroupManager.addCollectible(newCollectibleTwo);
 		GroupManager.addCollectible(newCollectibleThree);

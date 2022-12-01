@@ -145,7 +145,7 @@ public class GroupManager extends BaseManager {
 
 			stmt.setString(1, LoginManager.getUsername());
 			stmt.setString(2, newCollectible.getName());
-			stmt.setString(3, newCollectible.getCondition());
+			stmt.setString(3, newCollectible.getCondition().getValue());
 			stmt.setInt(4, newCollectible.getYear());
 			stmt.executeUpdate();
 		}
@@ -267,8 +267,8 @@ public class GroupManager extends BaseManager {
 
 				if (id == rs.getInt("ID")) {
 
-					Collectible collectible = new Collectible(rs.getString("collName"), rs.getString("collCondition"),
-							rs.getInt("collYear"));
+					Collectible collectible = new Collectible(rs.getString("collName"),
+							Condition.of(rs.getString("collCondition")), rs.getInt("collYear"));
 					collectible.setID(rs.getInt("ID"));
 
 					return collectible;
@@ -351,9 +351,9 @@ public class GroupManager extends BaseManager {
 
 		Collection<String> conditions = new ArrayList<String>();
 
-		conditions.add("Bad");
-		conditions.add("Good");
-		conditions.add("Mint");
+		conditions.add(Condition.BAD.getValue());
+		conditions.add(Condition.GOOD.getValue());
+		conditions.add(Condition.MINT.getValue());
 
 		return conditions;
 	}

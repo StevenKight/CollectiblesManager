@@ -11,8 +11,6 @@ import edu.westga.cs3211.collectiblesmanager.model.LoginManager;
 import edu.westga.cs3211.collectiblesmanager.model.Utilities;
 import javafx.beans.binding.Bindings;
 import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableObjectValue;
-import javafx.beans.value.ObservableStringValue;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
