@@ -30,7 +30,7 @@ class TestAddCollectibleToGroup {
 	
 	@BeforeAll
 	public static void initialSetup() throws SQLException{
-		LoginManager.authorize("Jonathan", "Corley");
+		LoginManager.authorize("Anja", "Remshagen");
 		ArrayList<Group> groups = (ArrayList<Group>) GroupManager.getUserGroups();
 		group = groups.get(1);
 		GroupManager.changeCollection(group);
@@ -60,7 +60,7 @@ class TestAddCollectibleToGroup {
 		ArrayList<Collectible> afterAdding = (ArrayList<Collectible>) GroupManager.getUserCollection();
 		assertEquals(1, afterAdding.size());
 		
-		this.testStage(afterAdding);
+		assertTrue(afterAdding.contains(newCollectibleOne));
 	}
 	
 	@Test
@@ -80,7 +80,8 @@ class TestAddCollectibleToGroup {
 		ArrayList<Collectible> afterAdding = (ArrayList<Collectible>) GroupManager.getUserCollection();
 		assertEquals(2, afterAdding.size());
 		
-		this.testStage(afterAdding);
+		assertTrue(afterAdding.contains(newCollectibleOne));
+		assertTrue(afterAdding.contains(newCollectibleTwo));
 	}
 	
 	@Test
@@ -106,13 +107,9 @@ class TestAddCollectibleToGroup {
 		ArrayList<Collectible> afterAdding = (ArrayList<Collectible>) GroupManager.getUserCollection();
 		assertEquals(3, afterAdding.size());
 		
-		this.testStage(afterAdding);
-	}
-	
-	private void testStage(ArrayList<Collectible> collection) {
-		for (int i = 0; i < collection.size(); i++) {
-			assertEquals(collectibles.get(i), collection.get(i));
-		}
+		assertTrue(afterAdding.contains(newCollectibleOne));
+		assertTrue(afterAdding.contains(newCollectibleTwo));
+		assertTrue(afterAdding.contains(newCollectibleThree));
 	}
 	
 	private void removeCollectibles(Collectible collectible) throws SQLException {

@@ -139,6 +139,8 @@ public class GroupManager extends BaseManager {
 	 */
 	public static void addCollectible(Collectible newCollectible) throws SQLException {
 
+		resetSequencing();
+		
 		String sql = Utilities.SQLStrings.INSERT_COLLECTIBLE;
 
 		try (Connection connection = connectDatabase(); PreparedStatement stmt = connection.prepareStatement(sql);) {
@@ -148,6 +150,16 @@ public class GroupManager extends BaseManager {
 			stmt.setString(3, newCollectible.getCondition().getValue());
 			stmt.setInt(4, newCollectible.getYear());
 			stmt.executeUpdate();
+		}
+		
+		String groupBefore = collection.getName();
+		getUserGroups();
+		
+		for (Group group : groups) {
+			if (group.getName().equals(groupBefore)) {
+				changeCollection(group);
+				break;
+			}
 		}
 	}
 
