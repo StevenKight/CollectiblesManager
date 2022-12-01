@@ -57,7 +57,7 @@ public class AddPageController extends BaseController {
 		if (validInputs) {
 			int year = this.collectibleYear.getValue();
 
-			Collectible newCollectible = new Collectible(name, Condition.valueOf(condition), year);
+			Collectible newCollectible = new Collectible(name, Condition.of(condition), year);
 
 			GroupManager.addCollectible(newCollectible);
 			this.changeScene(this.collectibleCondition, Utilities.AppConstants.MAIN_GUI_FXML);
