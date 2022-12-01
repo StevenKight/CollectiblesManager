@@ -15,9 +15,7 @@ import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.fxml.FXML;
-import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
@@ -63,8 +61,6 @@ public class MainPageController extends BaseController {
 	private Button removeItemButton;
 
 	private Group main;
-
-	private VBox vbox;
 
 	@FXML
 	private Button manageGroupCloseButton;
@@ -270,14 +266,14 @@ public class MainPageController extends BaseController {
 
 						try {
 							GroupManager.addCollectibleToGroup(collectible, checkbox.getText());
-						} catch (SQLException e) {
-							e.printStackTrace();
+						} catch (SQLException exception) {
+							exception.printStackTrace();
 						}
 					} else {
 						try {
 							GroupManager.removeCollectibleFromGroup(collectible, checkbox.getText());
-						} catch (SQLException e) {
-							e.printStackTrace();
+						} catch (SQLException exception) {
+							exception.printStackTrace();
 						}
 					}
 				});

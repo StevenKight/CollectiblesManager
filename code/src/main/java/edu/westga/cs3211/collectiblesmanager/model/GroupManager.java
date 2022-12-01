@@ -55,6 +55,13 @@ public class GroupManager extends BaseManager {
 		return groups;
 	}
 
+	/**
+	 * Adds a group to the database
+	 * 
+	 * @param groupName the group to add
+	 * @return true if added, false if not
+	 * @throws SQLException
+	 */
 	public static boolean addUserGroup(String groupName) throws SQLException {
 
 		if (!checkGroupExistance(groupName)) {
@@ -73,6 +80,13 @@ public class GroupManager extends BaseManager {
 		return false;
 	}
 
+	/**
+	 * Removes a user group from the database
+	 * 
+	 * @param groupName the group to remove
+	 * @return boolean true if removed, false if not
+	 * @throws SQLException
+	 */
 	public static boolean removeUserGroup(String groupName) throws SQLException {
 
 		if (checkGroupExistance(groupName)) {
@@ -91,6 +105,13 @@ public class GroupManager extends BaseManager {
 		return false;
 	}
 
+	/**
+	 * Checks if a group exists with the given group name
+	 * 
+	 * @param groupName the group to check
+	 * @return boolean true if it exists, false if not
+	 * @throws SQLException
+	 */
 	private static boolean checkGroupExistance(String groupName) throws SQLException {
 		for (Group group : groups) {
 			if (group.getName().equals(groupName)) {
@@ -191,6 +212,13 @@ public class GroupManager extends BaseManager {
 		resetSequencing();
 	}
 
+	/**
+	 * Removes a collectible from a given group
+	 * 
+	 * @param collectible the collectible to remove
+	 * @param groupName   the group to remove it from
+	 * @throws SQLException
+	 */
 	public static void removeCollectibleFromGroup(Collectible collectible, String groupName) throws SQLException {
 
 		if (!containsCollectible(collectible, groupName)) {
@@ -318,6 +346,14 @@ public class GroupManager extends BaseManager {
 		return conditions;
 	}
 
+	/**
+	 * Checks if a group contains a collectible in the database
+	 * 
+	 * @param collectible the collectible to check
+	 * @param groupName   the group to check
+	 * @return boolean true if it contains, false if not
+	 * @throws SQLException
+	 */
 	public static boolean containsCollectible(Collectible collectible, String groupName) throws SQLException {
 		String sql = Utilities.SQLStrings.SELECT_SPECIFIC_COLLECTIBLE_FROM_SPECIFIC_GROUP;
 

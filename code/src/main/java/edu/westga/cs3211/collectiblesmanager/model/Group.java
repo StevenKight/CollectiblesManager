@@ -80,6 +80,12 @@ public class Group {
 		this.collectibles.remove(remove);
 	}
 
+	/**
+	 * Checks if the group contains the given collectible
+	 * 
+	 * @param collectible the collectible to check
+	 * @return boolean true if it does, false if not
+	 */
 	public boolean contains(Collectible collectible) {
 		return this.collectibles.contains(collectible);
 	}
