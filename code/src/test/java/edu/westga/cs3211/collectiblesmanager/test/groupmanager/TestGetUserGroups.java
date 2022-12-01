@@ -1,18 +1,25 @@
 package edu.westga.cs3211.collectiblesmanager.test.groupmanager;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import java.sql.SQLException;
 import java.util.ArrayList;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
+import edu.westga.cs3211.collectiblesmanager.model.Collectible;
+import edu.westga.cs3211.collectiblesmanager.model.Condition;
 import edu.westga.cs3211.collectiblesmanager.model.Group;
 import edu.westga.cs3211.collectiblesmanager.model.GroupManager;
 import edu.westga.cs3211.collectiblesmanager.model.LoginManager;
 
 class TestGetUserGroups {
 
+	
 	private static ArrayList<String> groupNames;
 	private static int groupsBefore;
 
@@ -37,5 +44,6 @@ class TestGetUserGroups {
 			GroupManager.removeUserGroup(groupName);
 		}
 	}
+	
 
 }
