@@ -33,7 +33,7 @@ class TestAddCollectibleToGroup {
 		LoginManager.authorize("Anja", "Remshagen");
 		ArrayList<Group> groups = (ArrayList<Group>) GroupManager.getUserGroups();
 		group = groups.get(1);
-		GroupManager.changeCollection(group);
+		GroupManager.changeCollection(group.getName());
 	}
 	
 	@BeforeEach

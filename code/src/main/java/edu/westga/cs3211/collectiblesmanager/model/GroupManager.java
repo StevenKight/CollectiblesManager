@@ -140,7 +140,7 @@ public class GroupManager extends BaseManager {
 	public static void addCollectible(Collectible newCollectible) throws SQLException {
 
 		resetSequencing();
-		
+
 		String sql = Utilities.SQLStrings.INSERT_COLLECTIBLE;
 
 		try (Connection connection = connectDatabase(); PreparedStatement stmt = connection.prepareStatement(sql);) {
@@ -151,13 +151,13 @@ public class GroupManager extends BaseManager {
 			stmt.setInt(4, newCollectible.getYear());
 			stmt.executeUpdate();
 		}
-		
+
 		String groupBefore = collection.getName();
 		getUserGroups();
-		
+
 		for (Group group : groups) {
 			if (group.getName().equals(groupBefore)) {
-				changeCollection(group);
+				changeCollection(group.getName());
 				break;
 			}
 		}
@@ -174,16 +174,16 @@ public class GroupManager extends BaseManager {
 	public static boolean addCollectibleToGroup(Collectible newCollectible, String groupName) throws SQLException {
 
 		resetSequencing();
-		
+
 		if (containsCollectible(newCollectible, groupName)) {
-			
+
 			if (collection.getCollectibles().contains(null)) {
 				collection.removeCollectible(null);
 			}
-			
+
 			return false;
 		}
-		
+
 		if (!containsCollectible(newCollectible, "Main")) {
 			addCollectible(newCollectible);
 		}
@@ -204,20 +204,20 @@ public class GroupManager extends BaseManager {
 			stmt.setString(2, groupName);
 			stmt.executeUpdate();
 		}
-		
+
 		getUserGroups();
-		
+
 		for (Group group : groups) {
 			if (group.getName().equals(groupName)) {
-				changeCollection(group);
+				changeCollection(group.getName());
 				break;
 			}
 		}
-		
+
 		if (collection.getCollectibles().contains(null)) {
 			collection.removeCollectible(null);
 		}
-		
+
 		return true;
 	}
 
@@ -271,20 +271,20 @@ public class GroupManager extends BaseManager {
 			stmt.setString(3, LoginManager.getUsername());
 			stmt.executeUpdate();
 		}
-		
+
 		getUserGroups();
 		if (!checkGroupExistance(groupName)) {
 			addUserGroup(groupName);
 			getUserGroups();
-			
+
 			for (Group group : groups) {
 				if (group.getName().equals(groupName)) {
-					changeCollection(group);
+					changeCollection(group.getName());
 					break;
 				}
 			}
 		}
-		
+
 		return true;
 	}
 
@@ -367,10 +367,10 @@ public class GroupManager extends BaseManager {
 	 * 
 	 * @param groupSelected selected group
 	 */
-	public static void changeCollection(Group groupSelected) {
+	public static void changeCollection(String groupSelected) {
 
 		for (Group group : groups) {
-			if (group.equals(groupSelected)) {
+			if (group.getName().equals(groupSelected)) {
 				collection = group;
 				break;
 			}
@@ -429,12 +429,12 @@ public class GroupManager extends BaseManager {
 
 		try (Connection connection = BaseManager.connectDatabase();
 				PreparedStatement stmt = connection.prepareStatement(sql);) {
-			
+
 			stmt.setInt(1, getMaxId());
 			stmt.executeUpdate();
 		}
 	}
-	
+
 	private static int getMaxId() throws SQLException {
 		Collection<Integer> ids = new ArrayList<Integer>();
 		try (Connection connection = BaseManager.connectDatabase()) {
@@ -446,14 +446,14 @@ public class GroupManager extends BaseManager {
 				ids.add(rs.getInt("ID"));
 			}
 		}
-		
+
 		int max = Integer.MIN_VALUE;
 		for (int value : ids) {
 			if (value > max) {
 				max = value;
 			}
 		}
-		
+
 		return max;
 	}
 
