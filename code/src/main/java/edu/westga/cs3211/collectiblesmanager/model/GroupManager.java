@@ -182,6 +182,7 @@ public class GroupManager extends BaseManager {
 			stmt.setString(2, groupName);
 			stmt.executeUpdate();
 		}
+		loadUserInformation();
 		return true;
 	}
 
@@ -238,6 +239,8 @@ public class GroupManager extends BaseManager {
 			stmt.setString(3, LoginManager.getUsername());
 			stmt.executeUpdate();
 		}
+
+		loadUserInformation();
 		return true;
 
 		// TODO Check if it was the last item in the group
