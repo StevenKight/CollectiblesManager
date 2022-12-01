@@ -252,7 +252,7 @@ public class MainPageController extends BaseController {
 		VBox vbox = new VBox();
 		for (Group group : GroupManager.getUserGroups()) {
 			if (!group.getName().equals("Main")) {
-				CheckBox checkbox = new GroupCheckBox(group.getName());
+				CheckBox checkbox = new CheckBox(group.getName());
 				if (group.contains(collectible)) {
 					checkbox.setSelected(true);
 				}
@@ -277,13 +277,5 @@ public class MainPageController extends BaseController {
 			}
 		}
 		return vbox;
-	}
-
-	private final class GroupCheckBox extends CheckBox {
-
-		GroupCheckBox(String groupName) {
-			this.setText(groupName);
-		}
-
 	}
 }
