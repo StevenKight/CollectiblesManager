@@ -49,9 +49,7 @@ public enum Condition {
 	 */
 	public static Condition of(String name) {
 		Condition result = MAP.get(name);
-		if (result == null) {
-			throw new IllegalArgumentException("Invalid category name: " + name);
-		}
+		
 		return result;
 	}
 

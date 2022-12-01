@@ -60,5 +60,13 @@ class TestAddUserGroup {
 		
 		assertEquals(groupsBefore + 3, GroupManager.getUserGroups().size());
 	}
+	
+	@Test
+	void testGroupAlreadyExists() throws SQLException {
+		GroupManager.addUserGroup("Test Group");
+		groupNames.add("Test Group");
+		
+		assertFalse(GroupManager.addUserGroup("Test Group"));
+	}
 
 }

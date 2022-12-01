@@ -74,6 +74,8 @@ public class GroupManager extends BaseManager {
 				insertStmt.setString(2, groupName);
 				insertStmt.executeUpdate();
 			}
+			
+			getUserGroups();
 			return true;
 		}
 
@@ -99,6 +101,8 @@ public class GroupManager extends BaseManager {
 				insertStmt.setString(2, groupName);
 				insertStmt.executeUpdate();
 			}
+			
+			getUserGroups();
 			return true;
 		}
 
