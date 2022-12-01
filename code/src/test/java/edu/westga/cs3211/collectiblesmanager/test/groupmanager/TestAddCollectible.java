@@ -1,12 +1,11 @@
 package edu.westga.cs3211.collectiblesmanager.test.groupmanager;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Collection;
 
@@ -20,7 +19,6 @@ import edu.westga.cs3211.collectiblesmanager.model.Collectible;
 import edu.westga.cs3211.collectiblesmanager.model.Condition;
 import edu.westga.cs3211.collectiblesmanager.model.GroupManager;
 import edu.westga.cs3211.collectiblesmanager.model.LoginManager;
-import edu.westga.cs3211.collectiblesmanager.model.Utilities;
 
 class TestAddCollectible {
 	

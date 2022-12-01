@@ -1,7 +1,5 @@
 package edu.westga.cs3211.collectiblesmanager.model;
 
-import java.util.Collection;
-
 /**
  * Collectible object to store in the database.
  * 
@@ -9,8 +7,6 @@ import java.util.Collection;
  * @version Fall 2022
  */
 public class Collectible {
-
-	private Collection<String> conditions;
 
 	private int id;
 	private String name;

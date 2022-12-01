@@ -106,22 +106,6 @@ public class GroupManager extends BaseManager {
 	}
 
 	/**
-	 * Checks if a group exists with the given group name
-	 * 
-	 * @param groupName the group to check
-	 * @return boolean true if it exists, false if not
-	 * @throws SQLException
-	 */
-	private static boolean checkGroupExistance(String groupName) throws SQLException {
-		for (Group group : groups) {
-			if (group.getName().equals(groupName)) {
-				return true;
-			}
-		}
-		return false;
-	}
-
-	/**
 	 * Gets the UserCollection
 	 * 
 	 * @return Collection the collection of collectibles
@@ -320,48 +304,6 @@ public class GroupManager extends BaseManager {
 		return null;
 	}
 
-	private static void loadUserInformation() throws SQLException {
-		collection.getCollectibles().clear();
-
-		loadCollectibles();
-		loadGroups();
-	}
-
-	private static void loadGroups() throws SQLException {
-		for (Group group : groups) {
-
-			try (Connection connection = connectDatabase()) {
-
-				Statement stmt = connection.createStatement();
-				ResultSet rs = stmt.executeQuery(Utilities.SQLStrings.SELECT_ALL_GROUPS);
-
-				while (rs.next()) {
-
-					if (checkGroup(group, rs)) {
-						group.addCollectible(getCollectible(rs.getInt("ID")));
-					}
-				}
-			}
-		}
-	}
-
-	private static void loadCollectibles() throws SQLException {
-		try (Connection connection = connectDatabase()) {
-
-			Statement stmt = connection.createStatement();
-			ResultSet rs = stmt.executeQuery(Utilities.SQLStrings.SELECT_ALL_COLLECTIBLES);
-
-			while (rs.next()) {
-
-				if (LoginManager.getUsername().equals(rs.getString("userName"))) {
-
-					collection.addCollectible(getCollectible(rs.getInt("ID")));
-				}
-
-			}
-		}
-	}
-
 	/**
 	 * Changes the collection
 	 * 
@@ -375,11 +317,6 @@ public class GroupManager extends BaseManager {
 				break;
 			}
 		}
-	}
-
-	private static boolean checkGroup(Group group, ResultSet rs) throws SQLException {
-		return group.getName().equals(rs.getString("groupName"))
-				&& LoginManager.getUsername().equals(rs.getString("userName"));
 	}
 
 	/**
@@ -422,6 +359,69 @@ public class GroupManager extends BaseManager {
 			}
 		}
 		return false;
+	}
+
+	private static void loadUserInformation() throws SQLException {
+		collection.getCollectibles().clear();
+	
+		loadCollectibles();
+		loadGroups();
+	}
+
+	private static void loadGroups() throws SQLException {
+		for (Group group : groups) {
+	
+			try (Connection connection = connectDatabase()) {
+	
+				Statement stmt = connection.createStatement();
+				ResultSet rs = stmt.executeQuery(Utilities.SQLStrings.SELECT_ALL_GROUPS);
+	
+				while (rs.next()) {
+	
+					if (checkGroup(group, rs)) {
+						group.addCollectible(getCollectible(rs.getInt("ID")));
+					}
+				}
+			}
+		}
+	}
+
+	private static void loadCollectibles() throws SQLException {
+		try (Connection connection = connectDatabase()) {
+	
+			Statement stmt = connection.createStatement();
+			ResultSet rs = stmt.executeQuery(Utilities.SQLStrings.SELECT_ALL_COLLECTIBLES);
+	
+			while (rs.next()) {
+	
+				if (LoginManager.getUsername().equals(rs.getString("userName"))) {
+	
+					collection.addCollectible(getCollectible(rs.getInt("ID")));
+				}
+	
+			}
+		}
+	}
+
+	/**
+	 * Checks if a group exists with the given group name
+	 * 
+	 * @param groupName the group to check
+	 * @return boolean true if it exists, false if not
+	 * @throws SQLException
+	 */
+	private static boolean checkGroupExistance(String groupName) throws SQLException {
+		for (Group group : groups) {
+			if (group.getName().equals(groupName)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static boolean checkGroup(Group group, ResultSet rs) throws SQLException {
+		return group.getName().equals(rs.getString("groupName"))
+				&& LoginManager.getUsername().equals(rs.getString("userName"));
 	}
 
 	private static void resetSequencing() throws SQLException {
