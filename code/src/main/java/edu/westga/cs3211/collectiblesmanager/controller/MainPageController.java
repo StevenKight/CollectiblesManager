@@ -122,11 +122,7 @@ public class MainPageController extends BaseController {
 	}
 
 	private void resetGroupSelection() {
-		for (Group group : this.groupsBar.getItems()) {
-			if (group.getName().equals("Main")) {
-				this.groupsBar.setValue(group);
-			}
-		}
+		this.groupsBar.setValue(this.main);
 	}
 
 	private void displayCollectibles() throws SQLException {
@@ -142,7 +138,7 @@ public class MainPageController extends BaseController {
 
 		this.collectibles.setItems(items);
 
-		this.groupsBar.setValue(null);
+		this.groupsBar.setValue(this.main);
 	}
 
 	@FXML
@@ -164,6 +160,7 @@ public class MainPageController extends BaseController {
 				.bind(Bindings.isEmpty(this.collectibles.getSelectionModel().getSelectedItems()));
 		this.manageGroupsButton.disableProperty()
 				.bind(Bindings.isEmpty(this.collectibles.getSelectionModel().getSelectedItems()));
+
 	}
 
 	private void setupSplitPlane() {
@@ -206,16 +203,26 @@ public class MainPageController extends BaseController {
 
 	@FXML
 	void removeGroup() throws IOException, SQLException {
+		Group selected = this.groupsBar.getValue();
+		if (selected.getName().equals("Main")) {
+			this.showAlert("Remove Group Error", "Cannot remove Main",
+					"Main is the default group and cannot be removed!");
+			return;
+		}
+		this.removeValidGroup();
+
+	}
+
+	private void removeValidGroup() throws IOException, SQLException {
 		Alert alert = new Alert(AlertType.CONFIRMATION);
 		alert.setTitle("Remove group");
 		alert.setHeaderText(null);
 		alert.setContentText("Are you ok with deleting this group?");
+		Group selected = this.groupsBar.getValue();
 
 		Optional<ButtonType> result = alert.showAndWait();
 
-		Group selected = this.groupsBar.getValue();
-		boolean validRemove = selected != null && !selected.getName().equals("Main");
-		if (result.get() == ButtonType.OK && validRemove) {
+		if (result.get() == ButtonType.OK && selected != null) {
 			GroupManager.removeUserGroup(selected.getName());
 			this.initialize();
 			this.resetGroupSelection();
@@ -230,7 +237,7 @@ public class MainPageController extends BaseController {
 	 * @throws SQLException
 	 */
 	private void showManageGroups(Collectible collectible) throws SQLException {
-		Alert alert = new Alert(AlertType.CONFIRMATION);
+		Alert alert = new Alert(AlertType.INFORMATION);
 		alert.setTitle("Manage Groups");
 		alert.setHeaderText(collectible.getName());
 		alert.setContentText("Collectible");
@@ -256,24 +263,23 @@ public class MainPageController extends BaseController {
 		VBox vbox = new VBox();
 		for (Group group : GroupManager.getUserGroups()) {
 			if (!group.getName().equals("Main")) {
-				CheckBox checkbox = new GroupCheckBox(group.getName());
+				CheckBox checkbox = new CheckBox(group.getName());
 				if (group.contains(collectible)) {
 					checkbox.setSelected(true);
 				}
 
 				checkbox.selectedProperty().addListener((obs, wasChecked, isNowChecked) -> {
 					if (isNowChecked) {
-
 						try {
 							GroupManager.addCollectibleToGroup(collectible, checkbox.getText());
 						} catch (SQLException exception) {
-							exception.printStackTrace();
+							this.showAlert("Error", "SQL Error", "Unexpected SQL Error");
 						}
 					} else {
 						try {
 							GroupManager.removeCollectibleFromGroup(collectible, checkbox.getText());
 						} catch (SQLException exception) {
-							exception.printStackTrace();
+							this.showAlert("Error", "SQL Error", "Unexpected SQL Error");
 						}
 					}
 				});
@@ -284,11 +290,11 @@ public class MainPageController extends BaseController {
 		return vbox;
 	}
 
-	private final class GroupCheckBox extends CheckBox {
-
-		GroupCheckBox(String groupName) {
-			this.setText(groupName);
-		}
-
+	private void showAlert(String title, String header, String message) {
+		Alert alert = new Alert(AlertType.ERROR);
+		alert.setTitle(title);
+		alert.setHeaderText(header);
+		alert.setContentText(message);
+		alert.showAndWait();
 	}
 }

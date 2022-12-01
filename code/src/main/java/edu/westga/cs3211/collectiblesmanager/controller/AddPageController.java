@@ -5,6 +5,7 @@ import java.sql.SQLException;
 import java.time.Year;
 
 import edu.westga.cs3211.collectiblesmanager.model.Collectible;
+import edu.westga.cs3211.collectiblesmanager.model.Condition;
 import edu.westga.cs3211.collectiblesmanager.model.GroupManager;
 import edu.westga.cs3211.collectiblesmanager.model.Utilities;
 import javafx.beans.binding.Bindings;
@@ -56,7 +57,7 @@ public class AddPageController extends BaseController {
 		if (validInputs) {
 			int year = this.collectibleYear.getValue();
 
-			Collectible newCollectible = new Collectible(name, condition, year);
+			Collectible newCollectible = new Collectible(name, Condition.valueOf(condition), year);
 
 			GroupManager.addCollectible(newCollectible);
 			this.changeScene(this.collectibleCondition, Utilities.AppConstants.MAIN_GUI_FXML);

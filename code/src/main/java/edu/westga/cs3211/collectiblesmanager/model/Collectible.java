@@ -14,7 +14,7 @@ public class Collectible {
 
 	private int id;
 	private String name;
-	private String condition;
+	private Condition condition;
 	private int year;
 
 	/**
@@ -28,9 +28,7 @@ public class Collectible {
 	 * @param year      year of Collectible
 	 */
 
-	public Collectible(String name, String condition, int year) {
-
-		this.conditions = GroupManager.getAllowedConditions();
+	public Collectible(String name, Condition condition, int year) {
 
 		if (name == null) {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.NULL_NAME);
@@ -38,7 +36,7 @@ public class Collectible {
 		if (name.isBlank()) {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.BLANK_NAME);
 		}
-		if (!this.conditions.contains(condition)) {
+		if (condition == null) {
 			throw new IllegalArgumentException(Utilities.ExceptionMessages.NULL_CONDITION);
 		}
 		if (year <= 0) {
@@ -64,7 +62,7 @@ public class Collectible {
 	 * 
 	 * @return String the condition
 	 */
-	public String getCondition() {
+	public Condition getCondition() {
 		return this.condition;
 	}
 
@@ -97,7 +95,7 @@ public class Collectible {
 
 	@Override
 	public String toString() {
-		return this.name + " in " + this.condition + " condition from " + this.year;
+		return this.name + " in " + this.condition.getValue() + " condition from " + this.year;
 	}
 
 	@Override

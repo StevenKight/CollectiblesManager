@@ -145,7 +145,7 @@ public class GroupManager extends BaseManager {
 
 			stmt.setString(1, LoginManager.getUsername());
 			stmt.setString(2, newCollectible.getName());
-			stmt.setString(3, newCollectible.getCondition());
+			stmt.setString(3, newCollectible.getCondition().getValue());
 			stmt.setInt(4, newCollectible.getYear());
 			stmt.executeUpdate();
 		}
@@ -157,8 +157,9 @@ public class GroupManager extends BaseManager {
 	 * @param newCollectible The collectible to add to the users collection.
 	 * @param groupName      the name of the group to add the collectible in
 	 * @throws SQLException
+	 * @return boolean true if added, false if not
 	 */
-	public static void addCollectibleToGroup(Collectible newCollectible, String groupName) throws SQLException {
+	public static boolean addCollectibleToGroup(Collectible newCollectible, String groupName) throws SQLException {
 
 		resetSequencing();
 		
@@ -168,7 +169,7 @@ public class GroupManager extends BaseManager {
 				collection.removeCollectible(null);
 			}
 			
-			return;
+			return false;
 		}
 		
 		if (!containsCollectible(newCollectible, "Main")) {
@@ -178,7 +179,6 @@ public class GroupManager extends BaseManager {
 		String sql = Utilities.SQLStrings.INSERT_SPECIFIC_GROUP_COLLECTIBLES;
 
 		try (Connection connection = connectDatabase(); PreparedStatement stmt = connection.prepareStatement(sql);) {
-
 			stmt.setString(1, LoginManager.getUsername());
 			stmt.setString(2, groupName);
 			stmt.setString(3, String.valueOf(newCollectible.getID()));
@@ -205,6 +205,8 @@ public class GroupManager extends BaseManager {
 		if (collection.getCollectibles().contains(null)) {
 			collection.removeCollectible(null);
 		}
+		
+		return true;
 	}
 
 	/**
@@ -242,16 +244,16 @@ public class GroupManager extends BaseManager {
 	 * @param collectible the collectible to remove
 	 * @param groupName   the group to remove it from
 	 * @throws SQLException
+	 * @return boolean true if added false if not
 	 */
-	public static void removeCollectibleFromGroup(Collectible collectible, String groupName) throws SQLException {		
-		
+	public static boolean removeCollectibleFromGroup(Collectible collectible, String groupName) throws SQLException {
+
 		if (!containsCollectible(collectible, groupName)) {
-			return;
+			return false;
 		}
 		String sql = Utilities.SQLStrings.DELETE_COLLECTIBLE_FROM_GROUP;
 
 		try (Connection connection = connectDatabase(); PreparedStatement stmt = connection.prepareStatement(sql);) {
-
 			stmt.setInt(1, collectible.getID());
 			stmt.setString(2, groupName);
 			stmt.setString(3, LoginManager.getUsername());
@@ -270,6 +272,8 @@ public class GroupManager extends BaseManager {
 				}
 			}
 		}
+		
+		return true;
 	}
 
 	/**
@@ -291,8 +295,8 @@ public class GroupManager extends BaseManager {
 
 				if (id == rs.getInt("ID")) {
 
-					Collectible collectible = new Collectible(rs.getString("collName"), rs.getString("collCondition"),
-							rs.getInt("collYear"));
+					Collectible collectible = new Collectible(rs.getString("collName"),
+							Condition.of(rs.getString("collCondition")), rs.getInt("collYear"));
 					collectible.setID(rs.getInt("ID"));
 
 					return collectible;
@@ -375,9 +379,9 @@ public class GroupManager extends BaseManager {
 
 		Collection<String> conditions = new ArrayList<String>();
 
-		conditions.add("Bad");
-		conditions.add("Good");
-		conditions.add("Mint");
+		conditions.add(Condition.BAD.getValue());
+		conditions.add(Condition.GOOD.getValue());
+		conditions.add(Condition.MINT.getValue());
 
 		return conditions;
 	}

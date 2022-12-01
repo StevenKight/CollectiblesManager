@@ -17,6 +17,7 @@ import org.junit.jupiter.api.Test;
 
 import edu.westga.cs3211.collectiblesmanager.model.BaseManager;
 import edu.westga.cs3211.collectiblesmanager.model.Collectible;
+import edu.westga.cs3211.collectiblesmanager.model.Condition;
 import edu.westga.cs3211.collectiblesmanager.model.Group;
 import edu.westga.cs3211.collectiblesmanager.model.GroupManager;
 import edu.westga.cs3211.collectiblesmanager.model.LoginManager;
@@ -50,7 +51,7 @@ class TestAddCollectibleToGroup {
 	
 	@Test
 	void testAddOneCollectible() throws SQLException {
-		Collectible newCollectibleOne = new Collectible("Test One", "Mint", 2021);
+		Collectible newCollectibleOne = new Collectible("Test One", Condition.MINT, 2021);
 		newCollectibleOne.setID(getNextId());
 		
 		collectibles.add(newCollectibleOne);
@@ -64,13 +65,13 @@ class TestAddCollectibleToGroup {
 	
 	@Test
 	void testAddTwoCollectible() throws SQLException {
-		Collectible newCollectibleOne = new Collectible("Test One", "Mint", 2021);
+		Collectible newCollectibleOne = new Collectible("Test One", Condition.MINT, 2021);
 		newCollectibleOne.setID(getNextId());
 		
 		collectibles.add(newCollectibleOne);
 		GroupManager.addCollectibleToGroup(newCollectibleOne , group.getName());
 		
-		Collectible newCollectibleTwo = new Collectible("Test Two", "Bad", 1999);
+		Collectible newCollectibleTwo = new Collectible("Test Two", Condition.MINT, 1999);
 		newCollectibleTwo.setID(getNextId());
 		
 		collectibles.add(newCollectibleTwo);
@@ -84,19 +85,19 @@ class TestAddCollectibleToGroup {
 	
 	@Test
 	void testAddMultipleCollectible() throws SQLException {
-		Collectible newCollectibleOne = new Collectible("Test One", "Mint", 2021);
+		Collectible newCollectibleOne = new Collectible("Test One", Condition.MINT, 2021);
 		newCollectibleOne.setID(getNextId());
 		
 		collectibles.add(newCollectibleOne);
 		GroupManager.addCollectibleToGroup(newCollectibleOne , group.getName());
 		
-		Collectible newCollectibleTwo = new Collectible("Test Two", "Bad", 1999);
+		Collectible newCollectibleTwo = new Collectible("Test Two", Condition.MINT, 1999);
 		newCollectibleTwo.setID(getNextId());
 		
 		collectibles.add(newCollectibleTwo);
 		GroupManager.addCollectibleToGroup(newCollectibleTwo , group.getName());
 		
-		Collectible newCollectibleThree = new Collectible("Test Three", "Good", 2010);
+		Collectible newCollectibleThree = new Collectible("Test Three", Condition.MINT, 2010);
 		newCollectibleThree.setID(getNextId());
 		
 		collectibles.add(newCollectibleThree);
