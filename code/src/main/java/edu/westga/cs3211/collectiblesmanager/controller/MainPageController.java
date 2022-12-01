@@ -11,6 +11,8 @@ import edu.westga.cs3211.collectiblesmanager.model.LoginManager;
 import edu.westga.cs3211.collectiblesmanager.model.Utilities;
 import javafx.beans.binding.Bindings;
 import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableObjectValue;
+import javafx.beans.value.ObservableStringValue;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -160,6 +162,7 @@ public class MainPageController extends BaseController {
 				.bind(Bindings.isEmpty(this.collectibles.getSelectionModel().getSelectedItems()));
 		this.manageGroupsButton.disableProperty()
 				.bind(Bindings.isEmpty(this.collectibles.getSelectionModel().getSelectedItems()));
+
 	}
 
 	private void setupSplitPlane() {
@@ -202,16 +205,26 @@ public class MainPageController extends BaseController {
 
 	@FXML
 	void removeGroup() throws IOException, SQLException {
+		Group selected = this.groupsBar.getValue();
+		if (selected.getName().equals("Main")) {
+			this.showAlert("Remove Group Error", "Cannot remove Main",
+					"Main is the default group and cannot be removed!");
+			return;
+		}
+		this.removeValidGroup();
+
+	}
+
+	private void removeValidGroup() throws IOException, SQLException {
 		Alert alert = new Alert(AlertType.CONFIRMATION);
 		alert.setTitle("Remove group");
 		alert.setHeaderText(null);
 		alert.setContentText("Are you ok with deleting this group?");
+		Group selected = this.groupsBar.getValue();
 
 		Optional<ButtonType> result = alert.showAndWait();
 
-		Group selected = this.groupsBar.getValue();
-		boolean validRemove = selected != null && !selected.getName().equals("Main");
-		if (result.get() == ButtonType.OK && validRemove) {
+		if (result.get() == ButtonType.OK && selected != null) {
 			GroupManager.removeUserGroup(selected.getName());
 			this.initialize();
 			this.resetGroupSelection();
@@ -226,7 +239,7 @@ public class MainPageController extends BaseController {
 	 * @throws SQLException
 	 */
 	private void showManageGroups(Collectible collectible) throws SQLException {
-		Alert alert = new Alert(AlertType.CONFIRMATION);
+		Alert alert = new Alert(AlertType.INFORMATION);
 		alert.setTitle("Manage Groups");
 		alert.setHeaderText(collectible.getName());
 		alert.setContentText("Collectible");
@@ -262,13 +275,13 @@ public class MainPageController extends BaseController {
 						try {
 							GroupManager.addCollectibleToGroup(collectible, checkbox.getText());
 						} catch (SQLException exception) {
-							exception.printStackTrace();
+							this.showAlert("Error", "SQL Error", "Unexpected SQL Error");
 						}
 					} else {
 						try {
 							GroupManager.removeCollectibleFromGroup(collectible, checkbox.getText());
 						} catch (SQLException exception) {
-							exception.printStackTrace();
+							this.showAlert("Error", "SQL Error", "Unexpected SQL Error");
 						}
 					}
 				});
@@ -277,5 +290,13 @@ public class MainPageController extends BaseController {
 			}
 		}
 		return vbox;
+	}
+
+	private void showAlert(String title, String header, String message) {
+		Alert alert = new Alert(AlertType.ERROR);
+		alert.setTitle(title);
+		alert.setHeaderText(header);
+		alert.setContentText(message);
+		alert.showAndWait();
 	}
 }
