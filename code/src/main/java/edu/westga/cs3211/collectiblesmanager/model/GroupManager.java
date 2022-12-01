@@ -138,6 +138,11 @@ public class GroupManager extends BaseManager {
 	 * @throws SQLException
 	 */
 	public static void addCollectibleToGroup(Collectible newCollectible, String groupName) throws SQLException {
+
+		if (containsCollectible(newCollectible, groupName)) {
+			return;
+		}
+
 		String sql = Utilities.SQLStrings.INSERT_SPECIFIC_GROUP_COLLECTIBLES;
 
 		try (Connection connection = connectDatabase(); PreparedStatement stmt = connection.prepareStatement(sql);) {
@@ -147,7 +152,7 @@ public class GroupManager extends BaseManager {
 			stmt.setString(3, String.valueOf(newCollectible.getID()));
 			stmt.executeUpdate();
 		}
-		
+
 		sql = Utilities.SQLStrings.DELETE_EMPTY_GROUP;
 		try (Connection connection = connectDatabase(); PreparedStatement stmt = connection.prepareStatement(sql);) {
 
@@ -184,6 +189,23 @@ public class GroupManager extends BaseManager {
 		}
 
 		resetSequencing();
+	}
+
+	public static void removeCollectibleFromGroup(Collectible collectible, String groupName) throws SQLException {
+
+		if (!containsCollectible(collectible, groupName)) {
+			return;
+		}
+		String sql = Utilities.SQLStrings.DELETE_COLLECTIBLE_FROM_GROUP;
+
+		try (Connection connection = connectDatabase(); PreparedStatement stmt = connection.prepareStatement(sql);) {
+
+			stmt.setInt(1, collectible.getID());
+			stmt.setString(2, groupName);
+			stmt.setString(3, LoginManager.getUsername());
+			stmt.executeUpdate();
+		}
+
 	}
 
 	/**
@@ -294,6 +316,24 @@ public class GroupManager extends BaseManager {
 		conditions.add("Mint");
 
 		return conditions;
+	}
+
+	public static boolean containsCollectible(Collectible collectible, String groupName) throws SQLException {
+		String sql = Utilities.SQLStrings.SELECT_SPECIFIC_COLLECTIBLE_FROM_SPECIFIC_GROUP;
+
+		try (Connection connection = BaseManager.connectDatabase();
+				PreparedStatement stmt = connection.prepareStatement(sql);) {
+			stmt.setString(1, groupName);
+			stmt.setString(2, LoginManager.getUsername());
+			stmt.setInt(3, collectible.getID());
+
+			ResultSet rs = stmt.executeQuery();
+
+			if (rs.next()) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	private static void resetSequencing() throws SQLException {

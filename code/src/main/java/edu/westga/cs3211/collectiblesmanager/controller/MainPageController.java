@@ -267,14 +267,18 @@ public class MainPageController extends BaseController {
 
 				checkbox.selectedProperty().addListener((obs, wasChecked, isNowChecked) -> {
 					if (isNowChecked) {
-						
+
 						try {
 							GroupManager.addCollectibleToGroup(collectible, checkbox.getText());
 						} catch (SQLException e) {
 							e.printStackTrace();
 						}
 					} else {
-						System.out.println("Not Checked");
+						try {
+							GroupManager.removeCollectibleFromGroup(collectible, checkbox.getText());
+						} catch (SQLException e) {
+							e.printStackTrace();
+						}
 					}
 				});
 
