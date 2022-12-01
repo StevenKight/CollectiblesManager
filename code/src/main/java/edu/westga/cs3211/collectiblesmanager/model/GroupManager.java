@@ -225,16 +225,9 @@ public class GroupManager extends BaseManager {
 			stmt.executeUpdate();
 		}
 
-		sql = Utilities.SQLStrings.UPDATE_COLLECTIBLE_GROUP;
+		removeCollectibleFromGroup(collectible, collection.getName());
 
-		try (Connection connection = connectDatabase(); PreparedStatement stmt = connection.prepareStatement(sql);) {
-
-			stmt.setString(1, LoginManager.getUsername());
-			stmt.setString(2, collection.getName());
-			stmt.setInt(3, collectible.getID());
-			stmt.executeUpdate();
-		}
-
+		getUserGroups();
 		resetSequencing();
 	}
 
