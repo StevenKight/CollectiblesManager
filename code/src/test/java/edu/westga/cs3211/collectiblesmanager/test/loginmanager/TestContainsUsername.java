@@ -8,7 +8,7 @@ class TestContainsUsername {
 
 	@Test
 	void test() {
-		assert
+		fail("Not yet implemented");
 	}
 
 }
