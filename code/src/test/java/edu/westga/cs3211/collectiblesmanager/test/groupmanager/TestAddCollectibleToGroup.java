@@ -31,6 +31,9 @@ class TestAddCollectibleToGroup {
 	@BeforeAll
 	public static void initialSetup() throws SQLException{
 		LoginManager.authorize("Anja", "Remshagen");
+		
+		groupExists();
+		
 		ArrayList<Group> groups = (ArrayList<Group>) GroupManager.getUserGroups();
 		group = groups.get(1);
 		GroupManager.changeCollection(group.getName());
@@ -142,6 +145,19 @@ class TestAddCollectibleToGroup {
 		}
 		
 		return max + 1;
+	}
+	
+	private static void groupExists() throws SQLException {
+		boolean exists = false;
+		for (Group group : GroupManager.getUserGroups()) {
+			if (group.getName().equals("Test Group Main")) {
+				exists = true;
+			}
+		}
+		
+		if (!exists) {
+			GroupManager.addUserGroup("Test Group Main");
+		}
 	}
 
 }

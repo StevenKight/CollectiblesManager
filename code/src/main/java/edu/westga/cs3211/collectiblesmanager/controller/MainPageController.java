@@ -151,7 +151,7 @@ public class MainPageController extends BaseController {
 				this.collectibles.getItems().clear();
 			}
 
-			GroupManager.changeCollection(this.groupsBar.getValue());
+			GroupManager.changeCollection(this.groupsBar.getValue().getName());
 		}
 	}
 
