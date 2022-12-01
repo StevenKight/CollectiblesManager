@@ -157,17 +157,18 @@ public class GroupManager extends BaseManager {
 	 * @param newCollectible The collectible to add to the users collection.
 	 * @param groupName      the name of the group to add the collectible in
 	 * @throws SQLException
+	 * @return boolean true if added, false if not
 	 */
-	public static void addCollectibleToGroup(Collectible newCollectible, String groupName) throws SQLException {
+	public static boolean addCollectibleToGroup(Collectible newCollectible, String groupName) throws SQLException {
 
 		if (containsCollectible(newCollectible, groupName)) {
-			return;
+			return false;
 		}
 
 		String sql = Utilities.SQLStrings.INSERT_SPECIFIC_GROUP_COLLECTIBLES;
 
 		try (Connection connection = connectDatabase(); PreparedStatement stmt = connection.prepareStatement(sql);) {
-
+			System.out.println("Added");
 			stmt.setString(1, LoginManager.getUsername());
 			stmt.setString(2, groupName);
 			stmt.setString(3, String.valueOf(newCollectible.getID()));
@@ -181,6 +182,7 @@ public class GroupManager extends BaseManager {
 			stmt.setString(2, groupName);
 			stmt.executeUpdate();
 		}
+		return true;
 	}
 
 	/**
@@ -210,8 +212,8 @@ public class GroupManager extends BaseManager {
 		}
 
 		resetSequencing();
-		
-		// TODO Remove collectible from 
+
+		// TODO Remove collectible from
 	}
 
 	/**
@@ -220,24 +222,26 @@ public class GroupManager extends BaseManager {
 	 * @param collectible the collectible to remove
 	 * @param groupName   the group to remove it from
 	 * @throws SQLException
+	 * @return boolean true if added false if not
 	 */
-	public static void removeCollectibleFromGroup(Collectible collectible, String groupName) throws SQLException {
+	public static boolean removeCollectibleFromGroup(Collectible collectible, String groupName) throws SQLException {
 
 		if (!containsCollectible(collectible, groupName)) {
-			return;
+			return false;
 		}
 		String sql = Utilities.SQLStrings.DELETE_COLLECTIBLE_FROM_GROUP;
 
 		try (Connection connection = connectDatabase(); PreparedStatement stmt = connection.prepareStatement(sql);) {
-
+			System.out.println("Deleted");
 			stmt.setInt(1, collectible.getID());
 			stmt.setString(2, groupName);
 			stmt.setString(3, LoginManager.getUsername());
 			stmt.executeUpdate();
 		}
-		
+
 		// TODO Check if it was the last item in the group
 		// TODO If it was, re add the null entry
+		return true;
 
 	}
 

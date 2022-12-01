@@ -122,11 +122,7 @@ public class MainPageController extends BaseController {
 	}
 
 	private void resetGroupSelection() {
-		for (Group group : this.groupsBar.getItems()) {
-			if (group.getName().equals("Main")) {
-				this.groupsBar.setValue(group);
-			}
-		}
+		this.groupsBar.setValue(this.main);
 	}
 
 	private void displayCollectibles() throws SQLException {
@@ -142,7 +138,7 @@ public class MainPageController extends BaseController {
 
 		this.collectibles.setItems(items);
 
-		this.groupsBar.setValue(null);
+		this.groupsBar.setValue(this.main);
 	}
 
 	@FXML
@@ -263,7 +259,6 @@ public class MainPageController extends BaseController {
 
 				checkbox.selectedProperty().addListener((obs, wasChecked, isNowChecked) -> {
 					if (isNowChecked) {
-
 						try {
 							GroupManager.addCollectibleToGroup(collectible, checkbox.getText());
 						} catch (SQLException exception) {
