@@ -1,0 +1,119 @@
+2022-12-01 21:30:06 -0500 Steven Kight <sgk0711@gmail.com> 4c4e1e2 Refactoring-and-updating-documentation
+2022-12-01 21:05:22 -0500 Steven Kight <sgk0711@gmail.com> b9a7174 Finallize-Testing
+2022-12-01 20:16:33 -0500 GBrenner1 <gbrenne1@gmail.com> 6eaf980 TestChangeCollection-class-complete
+2022-12-01 20:06:39 -0500 Steven Kight <sgk0711@gmail.com> 6da1d7e Refactoring
+2022-12-01 19:50:30 -0500 Steven Kight <sgk0711@gmail.com> f48219e Merge-testing
+2022-12-01 19:41:29 -0500 Steven Kight <sgk0711@gmail.com> 939b3e2 Fix-minor-bugs-in-add-to-group-feature
+2022-12-01 19:41:15 -0500 GBrenner1 <gbrenne1@gmail.com> e40db1c Save-issue-in-testRemoveFromGroup-Fix
+2022-12-01 19:38:27 -0500 GBrenner1 <gbrenne1@gmail.com> 50f0b11 TestRemoveCollectibleFromGroup-tests-completed
+2022-12-01 18:59:00 -0500 Steven Kight <sgk0711@gmail.com> 58aa2f1 Merge-branch-main-of-https-github.com-StevenKight-CollectiblesManager
+2022-12-01 18:57:19 -0500 Steven Kight <sgk0711@gmail.com> 12a733a Begin-Remove-Collectible-Test
+2022-12-01 18:55:08 -0500 gavcop <gavin.coppola@outlook.com> 27c675f Adds-TestRemoveUserGroup
+2022-12-01 18:37:09 -0500 gavcop <gavin.coppola@outlook.com> 07a25b3 Adds-TestRemoveCollectible-test-but-does-not-pass
+2022-12-01 18:24:12 -0500 gavcop <gavin.coppola@outlook.com> 3ceb649 Starts-TestGetUserGroups-but-only-the-Before-and-Afters
+2022-12-01 18:04:16 -0500 gavcop <gavin.coppola@outlook.com> dae9b00 Adds-TestGetCollectible
+2022-12-01 16:51:11 -0500 Steven Kight <sgk0711@gmail.com> 3d83a3a Fix-test-for-add-and-remove-functions
+2022-12-01 15:49:12 -0500 Steven Kight <sgk0711@gmail.com> 98cf705 Fix-merge-errors
+2022-12-01 15:36:06 -0500 Steven Kight <sgk0711@gmail.com> be9ccff Merge-branch-main-of-https-github.com-StevenKight-CollectiblesManager
+2022-12-01 15:35:51 -0500 Steven Kight <sgk0711@gmail.com> 1c1fc1c Test-adding-user-group
+2022-12-01 15:03:13 -0500 gavcop <gavin.coppola@outlook.com> 26f8f86 Adds-TestContainsCollection
+2022-12-01 14:50:33 -0500 gavcop <gavin.coppola@outlook.com> 81d5801 Restructures-the-GroupManager-class-and-puts-private-helpers-at-the-end
+2022-12-01 14:37:13 -0500 gavcop <gavin.coppola@outlook.com> 97dd4f7 Removes-TestGetAllowedConditions
+2022-12-01 13:46:03 -0500 Steven Kight <sgk0711@gmail.com> f294338 Merge-branch-main-of-https-github.com-StevenKight-CollectiblesManager
+2022-12-01 13:45:40 -0500 Steven Kight <sgk0711@gmail.com> ca4d294 Fix-test-add-collectible
+2022-12-01 13:45:31 -0500 gavcop <gavin.coppola@outlook.com> d4b8ecf Fixes-add-Collectible-method-to-comply-with-Enum
+2022-12-01 13:32:32 -0500 Steven Kight <sgk0711@gmail.com> 91db00a Merge-branch-main-of-https-github.com-StevenKight-CollectiblesManager
+2022-12-01 13:25:51 -0500 Steven Kight <sgk0711@gmail.com> dec7522 Fix-add-to-group-and-implement-testing-for-add-to-group
+2022-12-01 13:23:17 -0500 gavcop <gavin.coppola@outlook.com> 2020674 Removes-Condition-Strings-and-implements-them-as-Enums
+2022-12-01 12:10:30 -0500 gavcop <gavin.coppola@outlook.com> b86f282 Changes-RemoveGroup-method-to-not-allow-removing-main
+2022-12-01 11:41:39 -0500 gavcop <gavin.coppola@outlook.com> 461604c Removes-private-GroupCheckBox-class-because-it-was-not-needed
+2022-12-01 11:21:19 -0500 gavcop <gavin.coppola@outlook.com> b4891ad Adds-loadUserInformation-at-the-end-of-add-remove-collectiblefromgroup
+2022-12-01 11:13:09 -0500 gavcop <gavin.coppola@outlook.com> f51efee Tries-to-resolve-merge-conflicts
+2022-12-01 11:10:37 -0500 gavcop <gavin.coppola@outlook.com> 42919fa Adds-boolean-return-value-to-add-removeCollictibleGroup
+2022-12-01 11:08:33 -0500 gavcop <gavin.coppola@outlook.com> dac45b3 Sets-group-to-main-automatically
+2022-12-01 11:06:31 -0500 GBrenner1 <gbrenne1@gmail.com> bdac4ac TestLoginManagerContains-Done
+2022-12-01 10:50:37 -0500 GBrenner1 <gbrenne1@gmail.com> 688a996 TestsCreateAccount-compleated
+2022-12-01 10:39:09 -0500 Steven Kight <sgk0711@gmail.com> cf30855 Fix-create-account-test
+2022-12-01 10:35:14 -0500 GBrenner1 <gbrenne1@gmail.com> 001451f Merge-branch-main-of-https-github.com-StevenKight-CollectiblesManager
+2022-12-01 10:35:05 -0500 GBrenner1 <gbrenne1@gmail.com> b166154 Testing-push
+2022-12-01 10:11:41 -0500 Steven Kight <sgk0711@gmail.com> caf4531 Merge-branch-main-of-https-github.com-StevenKight-CollectiblesManager
+2022-12-01 10:11:30 -0500 Steven Kight <sgk0711@gmail.com> fc0b788 Test-Remove-Collectible
+2022-12-01 10:11:16 -0500 GBrenner1 <gbrenne1@gmail.com> c17a3d3 TestContains-tests-written
+2022-12-01 10:03:49 -0500 GBrenner1 <gbrenne1@gmail.com> 1dbfd9f TestEquals-for-collectibles-written
+2022-12-01 09:56:38 -0500 GBrenner1 <gbrenne1@gmail.com> a44c17c Added-test-classes
+2022-11-30 21:57:05 -0500 gavcop <gavin.coppola@outlook.com> 3ff6ca3 Fixes-checkstyle-issues
+2022-11-30 19:19:43 -0500 gavcop <gavin.coppola@outlook.com> 718d8d3 Adds-Manage-Group-full-functionailty-but-will-auto-delete-an-empty-group
+2022-11-29 21:55:43 -0500 Steven Kight <sgk0711@gmail.com> a1ade7a Remove-null-entry-from-group-after-adding-Item-to-it
+2022-11-29 20:01:07 -0500 gavcop <gavin.coppola@outlook.com> 1be8986 Adds-ManageGroup-check-box-functionality-in-order-to-add-Collectible-into-specific-groups-later
+2022-11-29 18:46:15 -0500 Steven Kight <sgk0711@gmail.com> be1efbb Fix-loading-groups-implementation
+2022-11-29 18:36:10 -0500 gavcop <gavin.coppola@outlook.com> 75e6a25 Removes-random-private-helper
+2022-11-29 18:24:39 -0500 gavcop <gavin.coppola@outlook.com> e3ecbf3 Adds-print-statements-to-Group.contains
+2022-11-29 17:01:48 -0500 gavcop <gavin.coppola@outlook.com> b2a208e Adds-contains-method-in-group-and-adjustments-to-managegroup-popup
+2022-11-29 15:06:39 -0500 Steven Kight <sgk0711@gmail.com> 5bd515f Modify-Sprint-Backlog
+2022-11-29 14:56:18 -0500 gavcop <gavin.coppola@outlook.com> 58e9bc7 Adds-ManageGroup-alert-with-checkbox-functionality
+2022-11-29 12:01:13 -0500 Steven Kight <sgk0711@gmail.com> 078e43f Fix-merge-issue
+2022-11-29 11:58:43 -0500 Steven Kight <sgk0711@gmail.com> 9a4a121 Merge-Group-Backend-into-main
+2022-11-29 11:56:50 -0500 Steven Kight <sgk0711@gmail.com> af0307c Implement-remove-and-add-group-function
+2022-11-29 11:54:07 -0500 gavcop <gavin.coppola@outlook.com> 8c16a4f Adds-manageGroups-FXML-method
+2022-11-29 10:21:19 -0500 GBrenner1 <gbrenne1@gmail.com> cb5742b add-group-dialog-and-remove-group-dialog-added
+2022-11-24 12:53:55 -0500 gavcop <gavin.coppola@outlook.com> 03600cf Fixes-checkstyle-errors
+2022-11-22 10:44:21 -0500 gavcop <gavin.coppola@outlook.com> 135cb6a Cleans-up-CreateAccountController
+2022-11-22 10:37:43 -0500 gavcop <gavin.coppola@outlook.com> 50221db Adds-small-checkstyle-fix
+2022-11-22 10:31:13 -0500 gavcop <gavin.coppola@outlook.com> fd32174 Adds-trim-to-login-username-validation
+2022-11-22 10:29:43 -0500 gavcop <gavin.coppola@outlook.com> db696f8 Adds-trim-to-createaccount-username-submission
+2022-11-22 10:28:04 -0500 gavcop <gavin.coppola@outlook.com> b87da4e Adds-button-bindings-for-Main-page
+2022-11-22 10:05:34 -0500 gavcop <gavin.coppola@outlook.com> 124f24e adds-minor-checkstyle-fixes
+2022-11-21 21:36:48 -0500 gavcop <gavin.coppola@outlook.com> 747cb48 adds-button-binding-for-add-collectible
+2022-11-21 21:23:33 -0500 gavcop <gavin.coppola@outlook.com> 0e6b07c adds-checkstyle-fixes
+2022-11-21 21:20:45 -0500 gavcop <gavin.coppola@outlook.com> 470830d finishes-Create-Account-functionallity
+2022-11-21 19:38:24 -0500 Steven Kight <sgk0711@gmail.com> 055e10f Implement-Remove-Item-and-fix-tests
+2022-11-21 15:57:17 -0500 Steven Kight <sgk0711@gmail.com> 8dd66e6 Alter-Test-Structure-and-test-new-methods
+2022-11-21 15:42:29 -0500 Steven Kight <sgk0711@gmail.com> 6a47a03 Implement-group-function-in-database
+2022-11-21 15:03:00 -0500 gavcop <gavin.coppola@outlook.com> fff4364 adds-the-original-FXML-designation-in-main-to-prevent-crash
+2022-11-21 14:59:24 -0500 gavcop <gavin.coppola@outlook.com> 69173a3 solves-merge-conflicts.-Needs-second-look-at-addCollectibles
+2022-11-21 14:55:49 -0500 gavcop <gavin.coppola@outlook.com> ba5808e adds-create-account-changes
+2022-11-21 14:48:39 -0500 gavcop <gavin.coppola@outlook.com> efb2fca Adds-CreateAccount-functionality-for-password-username-validation
+2022-11-21 14:44:53 -0500 Steven Kight <sgk0711@gmail.com> 294a01c Fix-testing
+2022-11-21 14:26:22 -0500 Steven Kight <sgk0711@gmail.com> 86ff20a Implement-group-display-and-storage-in-database
+2022-11-19 20:04:50 -0500 gavcop <gavin.coppola@outlook.com> bbc68f4 Removes-magic-sql-strings-and-puts-them-in-Utilities-class
+2022-11-18 21:30:08 -0500 Coppola1739 <66189023+Coppola1739@users.noreply.github.com> dc2e3d8 Merge-pull-request-10-from-StevenKight-gavin
+2022-11-18 21:28:34 -0500 gavcop <gavin.coppola@outlook.com> 4bdbf7f Validates-that-CreateAccount-works
+2022-11-18 21:23:19 -0500 gavincoppola@t2systems.com <gc00030@my.westga.edu> 1d63452 Adds-functioning-CreateAccount-but-needs-UI-validation
+2022-11-18 19:57:44 -0500 gavincoppola@t2systems.com <gc00030@my.westga.edu> 4fa3493 corrected-spelling-of-AddPageController-validateInput.-Added-CreateAccountPage
+2022-11-18 02:24:10 -0500 Steven Kight <sgk0711@gmail.com> 3842ad9 Simplify-code-setup
+2022-11-18 02:21:21 -0500 Steven Kight <sgk0711@gmail.com> 23fabf8 Develop-base-class-diagram
+2022-11-18 01:36:20 -0500 Steven Kight <sgk0711@gmail.com> 066d8ec Modify-Documentation-Structure
+2022-11-17 14:09:09 -0500 GBrenner1 <gbrenne1@gmail.com> 35eba84 Created-use-case-scenarios-document
+2022-11-17 13:25:25 -0500 Steven Kight <sgk0711@gmail.com> 46d1519 Modify-sprint-2-backlog
+2022-11-17 13:23:38 -0500 Steven Kight <sgk0711@gmail.com> ba296c5 Modify-.gitignore
+2022-11-17 13:21:25 -0500 Steven Kight <sgk0711@gmail.com> 76e2d33 Clean-lines-in-use-case-diagram-and-modify-sprint-backlog
+2022-11-16 22:33:42 -0500 Steven Kight <sgk0711@gmail.com> cdf6606 Merge-branch-main-of-https-github.com-StevenKight-CollectiblesManager
+2022-11-16 22:33:39 -0500 Steven Kight <sgk0711@gmail.com> 66b88df Re-add-missing-resource
+2022-11-16 22:00:22 -0500 Steven Kight <65129934+StevenKight@users.noreply.github.com> b3384f7 Create-README.md
+2022-11-16 21:58:31 -0500 Steven Kight <sgk0711@gmail.com> e2e1334 Reformat-repository-structure
+2022-11-16 21:52:50 -0500 Steven Kight <65129934+StevenKight@users.noreply.github.com> 1c4de24 Create-.gitignore
+2022-11-16 13:50:48 -0500 gavcop <gavin.coppola@outlook.com> 218aa72 User-Case-Diagram-to-Resources
+2022-11-16 13:03:16 -0500 gavcop <gavin.coppola@outlook.com> 9233c31 Adds-WireFrame-to-Resources
+2022-11-16 12:31:41 -0500 Steven Kight <sgk0711@gmail.com> b2a000b Support-Mac-OSX-SQLite
+2022-11-16 12:15:44 -0500 Steven Kight <sgk0711@gmail.com> 2376ead Mac-Support
+2022-11-16 11:03:36 -0500 Steven Kight <sgk0711@gmail.com> 5a603b5 Fix-testing
+2022-11-16 10:56:38 -0500 Steven Kight <sgk0711@gmail.com> 2301928 Adjust-file-structure-and-add-logins
+2022-11-16 10:39:50 -0500 Steven Kight <sgk0711@gmail.com> 9266ad0 Fix-Project-Setup
+2022-11-15 10:16:23 -0500 Steven Kight <sgk0711@gmail.com> 0a85581 Maven-Verify-Test
+2022-11-15 10:14:35 -0500 Steven Kight <sgk0711@gmail.com> 93dcfb2 Alter-Dependency
+2022-11-14 20:59:55 -0500 Steven Kight <sgk0711@gmail.com> 76820a4 Implement-Maven
+2022-11-13 23:54:37 -0500 Steven Kight <sgk0711@gmail.com> 8263f48 Refactor-naming-conventions
+2022-11-13 23:45:33 -0500 Steven Kight <sgk0711@gmail.com> a52ff49 Update-Sprint-Backlog-Burndown.xlsx
+2022-11-13 23:40:35 -0500 Steven Kight <sgk0711@gmail.com> c762f9f Include-backlogs
+2022-11-13 23:12:49 -0500 Steven Kight <sgk0711@gmail.com> a26214d Fix-test-and-minor-bugs
+2022-11-13 19:13:29 -0500 Steven Kight <sgk0711@gmail.com> c103b72 Implement-Tests-of-Model
+2022-11-13 10:40:25 -0500 Steven Kight <sgk0711@gmail.com> 6378b22 Collectible-tests
+2022-11-13 10:40:15 -0500 Steven Kight <sgk0711@gmail.com> b7cd14c Refactoring
+2022-11-13 09:14:02 -0500 Steven Kight <sgk0711@gmail.com> ab6e726 Small-cleanup
+2022-11-10 10:34:06 -0500 Steven Kight <sgk0711@gmail.com> 227e756 View-adjustments-and-fixes
+2022-11-09 20:19:52 -0500 Steven Kight <sgk0711@gmail.com> 8a31d0a Added-error-display
+2022-11-09 19:19:15 -0500 Steven Kight <sgk0711@gmail.com> f0ce8be Implement-adding-a-new-collectible
+2022-11-09 16:43:23 -0500 Steven Kight <sgk0711@gmail.com> 10e13e8 Refactoring-and-minor-bug-fix
+2022-11-09 16:37:06 -0500 Steven Kight <sgk0711@gmail.com> 412652b Delete-database.db
+2022-11-09 16:34:56 -0500 Steven Kight <sgk0711@gmail.com> 3578e76 Implement-Database
+2022-11-09 16:34:45 -0500 Steven Kight <sgk0711@gmail.com> 81d8c87 Implement-View-System
