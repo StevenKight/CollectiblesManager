@@ -31,9 +31,7 @@ public class GroupManager extends BaseManager {
 	public static Collection<Group> getUserGroups() throws SQLException {
 
 		if (groups == null || groups.size() != 0) {
-			groups = new ArrayList<Group>();
-			collection = new Group("Main");
-			groups.add(collection);
+			resetGroups();
 		}
 
 		try (Connection connection = connectDatabase()) {
@@ -54,8 +52,19 @@ public class GroupManager extends BaseManager {
 		loadUserInformation();
 		return groups;
 	}
+
+	private static void resetGroups() {
+		groups = new ArrayList<Group>();
+		collection = new Group("Main");
+		groups.add(collection);
+	}
 	
-	public Group getCurrentGroup() {
+	/**
+	 * Gets the group that is currently active.
+	 * 
+	 * @return The currently active group.
+	 */
+	public static Group getCurrentGroup() {
 		return collection;
 	}
 
@@ -147,12 +156,7 @@ public class GroupManager extends BaseManager {
 		String groupBefore = collection.getName();
 		getUserGroups();
 
-		for (Group group : groups) {
-			if (group.getName().equals(groupBefore)) {
-				changeCollection(group.getName());
-				break;
-			}
-		}
+		changeCollection(groupBefore);
 	}
 
 	/**
@@ -168,11 +172,7 @@ public class GroupManager extends BaseManager {
 		resetSequencing();
 
 		if (containsCollectible(newCollectible, groupName)) {
-
-			if (collection.getCollectibles().contains(null)) {
-				collection.removeCollectible(null);
-			}
-
+			removeNull();
 			return false;
 		}
 
@@ -188,7 +188,17 @@ public class GroupManager extends BaseManager {
 			stmt.setString(3, String.valueOf(newCollectible.getID()));
 			stmt.executeUpdate();
 		}
+		
+		deleteEmptyGroup(groupName);
 
+		getUserGroups();
+		changeCollection(groupName);
+
+		return true;
+	}
+
+	private static void deleteEmptyGroup(String groupName) throws SQLException {
+		String sql;
 		sql = Utilities.SQLStrings.DELETE_EMPTY_GROUP;
 		try (Connection connection = connectDatabase(); PreparedStatement stmt = connection.prepareStatement(sql);) {
 
@@ -196,17 +206,12 @@ public class GroupManager extends BaseManager {
 			stmt.setString(2, groupName);
 			stmt.executeUpdate();
 		}
+	}
 
-		getUserGroups();
-
-		for (Group group : groups) {
-			if (group.getName().equals(groupName)) {
-				changeCollection(group.getName());
-				break;
-			}
+	private static void removeNull() {
+		if (collection.getCollectibles().contains(null)) {
+			collection.removeCollectible(null);
 		}
-
-		return true;
 	}
 
 	/**
@@ -258,12 +263,7 @@ public class GroupManager extends BaseManager {
 			addUserGroup(groupName);
 			getUserGroups();
 
-			for (Group group : groups) {
-				if (group.getName().equals(groupName)) {
-					changeCollection(group.getName());
-					break;
-				}
-			}
+			changeCollection(groupName);
 		}
 
 		return true;
