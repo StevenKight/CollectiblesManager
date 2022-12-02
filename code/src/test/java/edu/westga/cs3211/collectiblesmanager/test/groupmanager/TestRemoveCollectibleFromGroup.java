@@ -69,8 +69,6 @@ class TestRemoveCollectibleFromGroup {
 		assertEquals(this.sizeBefore, GroupManager.getUserCollection().size());
 	}
 	
-	// TODO False tests
-
 	private void addItems(int amount) throws SQLException {
 		
 		for (int i = 0; i < amount; i++) {
