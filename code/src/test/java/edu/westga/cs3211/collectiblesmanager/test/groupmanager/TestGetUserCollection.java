@@ -40,7 +40,7 @@ class TestGetUserCollection {
 	
 	@Test
 	void testOneCollectibles() throws SQLException {
-		LoginManager.authorize("Jonathan", "Corley");
+		LoginManager.authorize("test one", "Testing1");
 		GroupManager.getUserGroups();
 		
 		Collectible collectible = new Collectible("Pikachu", Condition.GOOD, 2020);
@@ -54,7 +54,7 @@ class TestGetUserCollection {
 	
 	@Test
 	void testMultipleCollectibles() throws SQLException {
-		LoginManager.authorize("Steven", "Kight");
+		LoginManager.authorize("test two", "Testing1");
 		GroupManager.getUserGroups();
 
 		Collectible collectible1 = new Collectible("Mewtwo", Condition.MINT, 2017);
@@ -79,9 +79,7 @@ class TestGetUserCollection {
 			Collectible actualCollectible = actual.get(i);
 			Collectible expectedCollectible = expected.get(i);
 			
-			assertEquals(expectedCollectible.getName(), actualCollectible.getName());
-			assertEquals(expectedCollectible.getCondition(), actualCollectible.getCondition());
-			assertEquals(expectedCollectible.getYear(), actualCollectible.getYear());
+			assertEquals(expectedCollectible, actualCollectible);
 		}
 	}
 

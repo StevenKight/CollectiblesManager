@@ -172,7 +172,7 @@ public class GroupManager extends BaseManager {
 			return false;
 		}
 
-		if (!containsCollectible(newCollectible, "Main")) {
+		if (!checkCollectibleExistance(newCollectible)) {
 			addCollectible(newCollectible);
 		}
 
@@ -200,10 +200,6 @@ public class GroupManager extends BaseManager {
 				changeCollection(group.getName());
 				break;
 			}
-		}
-
-		if (collection.getCollectibles().contains(null)) {
-			collection.removeCollectible(null);
 		}
 
 		return true;
@@ -317,22 +313,6 @@ public class GroupManager extends BaseManager {
 	}
 
 	/**
-	 * Gets the allowed values for the condition of a collectible.
-	 * 
-	 * @return A collection of possible condition values.
-	 */
-	public static Collection<String> getAllowedConditions() {
-
-		Collection<String> conditions = new ArrayList<String>();
-
-		conditions.add(Condition.BAD.getValue());
-		conditions.add(Condition.GOOD.getValue());
-		conditions.add(Condition.MINT.getValue());
-
-		return conditions;
-	}
-
-	/**
 	 * Checks if a group contains a collectible in the database
 	 * 
 	 * @param collectible the collectible to check
@@ -410,6 +390,15 @@ public class GroupManager extends BaseManager {
 	private static boolean checkGroupExistance(String groupName) throws SQLException {
 		for (Group group : groups) {
 			if (group.getName().equals(groupName)) {
+				return true;
+			}
+		}
+		return false;
+	}
+	
+	private static boolean checkCollectibleExistance(Collectible collectible) throws SQLException {
+		for (Collectible current : groups.get(0).getCollectibles()) {
+			if (current.getID() == collectible.getID()) {
 				return true;
 			}
 		}

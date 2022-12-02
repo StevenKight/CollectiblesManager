@@ -4,7 +4,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Collection;
 
@@ -18,6 +20,7 @@ import edu.westga.cs3211.collectiblesmanager.model.Collectible;
 import edu.westga.cs3211.collectiblesmanager.model.Condition;
 import edu.westga.cs3211.collectiblesmanager.model.GroupManager;
 import edu.westga.cs3211.collectiblesmanager.model.LoginManager;
+import edu.westga.cs3211.collectiblesmanager.model.Utilities;
 
 class TestGetCollectible {
 
@@ -56,7 +59,29 @@ class TestGetCollectible {
 		Collectible newCollectibleOne = new Collectible("Test One", Condition.MINT, 2021);
 		GroupManager.addCollectible(newCollectibleOne);
 
-		assertEquals(newCollectibleOne, GroupManager.getCollectible(25));
+		assertEquals(newCollectibleOne, GroupManager.getCollectible(getMaxId()));
+	}
+	
+	private int getMaxId() throws SQLException {
+		Collection<Integer> ids = new ArrayList<Integer>();
+		try (Connection connection = BaseManager.connectDatabase()) {
+
+			Statement stmt = connection.createStatement();
+			ResultSet rs = stmt.executeQuery(Utilities.SQLStrings.SELECT_COLLECTIBLE_ID);
+
+			while (rs.next()) {
+				ids.add(rs.getInt("ID"));
+			}
+		}
+		
+		int max = Integer.MIN_VALUE;
+		for (int value : ids) {
+			if (value > max) {
+				max = value;
+			}
+		}
+		
+		return max;
 	}
 
 }

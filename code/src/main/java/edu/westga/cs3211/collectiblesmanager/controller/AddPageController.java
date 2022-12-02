@@ -3,6 +3,7 @@ package edu.westga.cs3211.collectiblesmanager.controller;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.time.Year;
+import java.util.ArrayList;
 
 import edu.westga.cs3211.collectiblesmanager.model.Collectible;
 import edu.westga.cs3211.collectiblesmanager.model.Condition;
@@ -70,7 +71,13 @@ public class AddPageController extends BaseController {
 	}
 
 	private void setupConditionComboBox() {
-		this.collectibleCondition.setItems(FXCollections.observableArrayList(GroupManager.getAllowedConditions()));
+		
+		ArrayList<String> conditions = new ArrayList<String>();
+		for (Condition value : Condition.values()) {
+			conditions.add(value.getValue());
+		}
+		
+		this.collectibleCondition.setItems(FXCollections.observableArrayList(conditions));
 	}
 
 	private void setupYearComboBox() {
