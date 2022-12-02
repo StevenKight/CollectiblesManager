@@ -54,6 +54,10 @@ public class GroupManager extends BaseManager {
 		loadUserInformation();
 		return groups;
 	}
+	
+	public Group getCurrentGroup() {
+		return collection;
+	}
 
 	/**
 	 * Adds a group to the database
@@ -301,15 +305,17 @@ public class GroupManager extends BaseManager {
 	 * Changes the collection
 	 * 
 	 * @param groupSelected selected group
+	 * @return boolean true if it group changed, false if not
 	 */
-	public static void changeCollection(String groupSelected) {
+	public static boolean changeCollection(String groupSelected) {
 
 		for (Group group : groups) {
 			if (group.getName().equals(groupSelected)) {
 				collection = group;
-				break;
+				return true;
 			}
 		}
+		return false;
 	}
 
 	/**
