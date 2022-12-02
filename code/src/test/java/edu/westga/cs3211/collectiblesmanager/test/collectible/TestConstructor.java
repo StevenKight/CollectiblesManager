@@ -29,11 +29,13 @@ class TestConstructor {
 		assertThrows(IllegalArgumentException.class, () -> {
 			new Collectible("test", Condition.valueOf(condition), 1965);
 		});
-
-		assertThrows(NullPointerException.class, () -> {
-			new Collectible("test", Condition.valueOf(null), 1965);
+	}
+	
+	@Test
+	void testNullCondition() {
+		assertThrows(IllegalArgumentException.class, () -> {
+			new Collectible("test", null, 1965);
 		});
-
 	}
 
 	@ParameterizedTest

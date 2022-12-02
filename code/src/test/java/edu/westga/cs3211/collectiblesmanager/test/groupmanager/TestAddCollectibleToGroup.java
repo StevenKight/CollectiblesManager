@@ -62,7 +62,6 @@ class TestAddCollectibleToGroup {
 		
 		ArrayList<Collectible> afterAdding = (ArrayList<Collectible>) GroupManager.getUserCollection();
 		assertEquals(1, afterAdding.size());
-		
 		assertTrue(afterAdding.contains(newCollectibleOne));
 	}
 	
@@ -82,7 +81,6 @@ class TestAddCollectibleToGroup {
 		
 		ArrayList<Collectible> afterAdding = (ArrayList<Collectible>) GroupManager.getUserCollection();
 		assertEquals(2, afterAdding.size());
-		
 		assertTrue(afterAdding.contains(newCollectibleOne));
 		assertTrue(afterAdding.contains(newCollectibleTwo));
 	}
@@ -109,11 +107,12 @@ class TestAddCollectibleToGroup {
 		
 		ArrayList<Collectible> afterAdding = (ArrayList<Collectible>) GroupManager.getUserCollection();
 		assertEquals(3, afterAdding.size());
-		
 		assertTrue(afterAdding.contains(newCollectibleOne));
 		assertTrue(afterAdding.contains(newCollectibleTwo));
 		assertTrue(afterAdding.contains(newCollectibleThree));
 	}
+	
+	// TODO Test adding duplicate
 	
 	private void removeCollectibles(Collectible collectible) throws SQLException {
 		String sql = "DELETE FROM Collectible WHERE collName = '" + collectible.getName() + "'";
