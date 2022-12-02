@@ -18,7 +18,6 @@ class TestRemoveCollectible {
 	@BeforeAll
 	static void setupEach() {
 		testGroup = new Group("Test");
-		
 		testCollectible1 = new Collectible("TestItem1", Condition.BAD, 2022);
 		testCollectible2 = new Collectible("TestItem2", Condition.BAD, 2022);
 		

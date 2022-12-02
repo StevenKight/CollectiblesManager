@@ -380,13 +380,6 @@ public class GroupManager extends BaseManager {
 		}
 	}
 
-	/**
-	 * Checks if a group exists with the given group name
-	 * 
-	 * @param groupName the group to check
-	 * @return boolean true if it exists, false if not
-	 * @throws SQLException
-	 */
 	private static boolean checkGroupExistance(String groupName) throws SQLException {
 		for (Group group : groups) {
 			if (group.getName().equals(groupName)) {
